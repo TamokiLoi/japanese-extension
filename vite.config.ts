@@ -123,6 +123,17 @@ const pwa = VitePWA({
     navigateFallbackDenylist: [/^\/japanese-extension\/audio-preview(?:\/|$)/],
     runtimeCaching: [
       {
+        // Stroke paths are split by JLPT level and loaded only when a user
+        // opens the writing panel for a Kanji. Cache each small set after use
+        // so that level remains available offline without growing install size.
+        urlPattern: /\/kanji-strokes\/n[1-5]\.json$/i,
+        handler: "StaleWhileRevalidate",
+        options: {
+          cacheName: "kanji-stroke-data",
+          expiration: { maxEntries: 5, maxAgeSeconds: 180 * 24 * 60 * 60 },
+        },
+      },
+      {
         urlPattern: /\/japanese-extension\/assets\/.*\.(?:js|css|woff2?)$/,
         handler: "StaleWhileRevalidate",
         options: {

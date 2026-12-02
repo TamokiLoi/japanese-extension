@@ -156,6 +156,71 @@
 
 .kanji-redesign .kanji-meta-row strong { color: #314a5b; }
 
+.kanji-redesign .kanji-stroke-poc {
+  --kanji-accent: #3986b5;
+  --kanji-accent-dark: #236994;
+  --kanji-bg: #f0f8fd;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #d5e9f5;
+  border-left: 5px solid var(--kanji-accent);
+  padding: 12px;
+}
+.kanji-stroke-heading, .kanji-stroke-title-row, .kanji-stroke-progress-row,
+.kanji-stroke-controls, .kanji-practice-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.kanji-stroke-toggle { display: flex; width: 100%; min-width: 0; align-items: center; gap: 10px; border: 0; background: transparent; padding: 0; color: #31546d; text-align: left; cursor: pointer; }
+.kanji-stroke-toggle-icon { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border: 1px solid #c8e0ee; border-radius: 9px; background: #fff; color: #317dab; }
+.kanji-stroke-toggle-copy { display: grid; min-width: 0; flex: 1; gap: 2px; }
+.kanji-stroke-toggle-copy strong { color: #236994; font-size: 13px; font-weight: 800; }
+.kanji-stroke-toggle-copy small { color: #718493; font-size: 10px; }
+.kanji-stroke-toggle > svg { flex: 0 0 auto; color: #698294; transition: transform 160ms ease; }
+.kanji-stroke-toggle > svg.is-expanded { transform: rotate(180deg); }
+.kanji-stroke-panel { margin-top: 10px; border-top: 1px solid #dbeaf4; padding-top: 9px; }
+.kanji-stroke-loading { display: flex; min-height: 110px; align-items: center; justify-content: center; gap: 8px; color: #647d8e; font-size: 12px; }
+.kanji-stroke-loading svg { animation: kanji-stroke-spin .9s linear infinite; }
+@keyframes kanji-stroke-spin { to { transform: rotate(360deg); } }
+.kanji-stroke-error { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 18px 8px; color: #8c4a37; font-size: 11px; text-align: center; }
+.kanji-stroke-error button { border: 1px solid #e3c1b3; border-radius: 7px; background: #fff; padding: 5px 8px; color: #8c4a37; font-size: 10px; font-weight: 700; }
+.kanji-stroke-title-row { flex-wrap: wrap; border-top: 1px solid #dbeaf4; padding-top: 8px; }
+.kanji-stroke-title-row > div:first-child { display: flex; align-items: baseline; gap: 8px; }
+.kanji-stroke-title-row strong { color: #174f78; font-family: "Noto Serif JP", "Yu Mincho", serif; font-size: 21px; line-height: 1; }
+.kanji-stroke-title-row span { color: #536d80; font-size: 11px; }
+.kanji-stroke-count-note { margin: 5px 0 0; color: #9b6944; font-size: 10px; }
+.kanji-stroke-mode { display: flex; gap: 3px; border-radius: 9px; background: #e3eff7; padding: 3px; }
+.kanji-stroke-mode button { display: inline-flex; align-items: center; gap: 4px; border: 0; border-radius: 7px; background: transparent; padding: 5px 8px; color: #547085; font-size: 10px; font-weight: 700; }
+.kanji-stroke-mode button.is-active { background: #fff; color: #236994; box-shadow: 0 1px 3px #1e3a4a1a; }
+.kanji-stroke-canvas-wrap, .kanji-practice-canvas-wrap { position: relative; display: grid; place-items: center; width: min(180px, 52vw); aspect-ratio: 1; margin: 8px auto; border: 1px solid #dce8f0; border-radius: 14px; background: #fff; }
+.kanji-stroke-glyph, .kanji-practice-glyph { display: block; width: 100%; height: 100%; overflow: visible; }
+.kanji-stroke-drawing { animation: kanji-stroke-draw 580ms ease-out both; }
+@keyframes kanji-stroke-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.kanji-stroke-progress-row { color: #536d80; font-size: 10px; }
+.kanji-stroke-progress-row > span { flex: 0 0 auto; white-space: nowrap; }
+.kanji-stroke-progress-row > div { display: flex; min-width: 0; flex: 1 1 auto; justify-content: flex-end; gap: 3px; overflow: hidden; }
+.kanji-stroke-progress-row i { width: 16px; min-width: 2px; height: 4px; flex: 1 1 8px; max-width: 16px; border-radius: 999px; background: #d7e1e8; }
+.kanji-stroke-progress-row i.is-done { background: #3986b5; }
+.kanji-stroke-controls { justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+.kanji-stroke-controls button, .kanji-practice-controls button { display: inline-flex; min-height: 31px; align-items: center; justify-content: center; gap: 4px; border: 1px solid #ccdae4; border-radius: 8px; background: #fff; padding: 5px 8px; color: #3e596d; font-size: 10px; font-weight: 700; }
+.kanji-stroke-controls button.is-primary { border-color: #327eaa; background: #327eaa; color: #fff; }
+.kanji-stroke-controls button.is-icon { width: 31px; padding: 5px; }
+.kanji-stroke-controls button:disabled { cursor: not-allowed; opacity: .45; }
+.kanji-practice-canvas-wrap { width: min(220px, 58vw); border-style: dashed; border-color: #93b5c9; background: #fff; cursor: crosshair; }
+.kanji-practice-hint { position: absolute; bottom: 7px; border-radius: 999px; background: #ffffffd9; padding: 2px 7px; color: #7990a0; font-size: 9px; pointer-events: none; }
+.kanji-practice-controls { justify-content: flex-start; flex-wrap: wrap; }
+.kanji-practice-controls > span { margin-left: auto; color: #6b7e8d; font-size: 10px; }
+.kanji-stroke-attribution { margin: 8px 0 0 !important; color: #8999a4 !important; font-size: 9px !important; text-align: right; }
+@media (max-width: 420px) {
+  .kanji-stroke-poc { padding: 10px; }
+  .kanji-stroke-attribution { text-align: center; }
+  .kanji-stroke-title-row { align-items: flex-start; }
+  .kanji-stroke-mode { margin-left: auto; }
+  .kanji-stroke-controls button { min-height: 34px; }
+}
+
 .kanji-redesign .kanji-extra {
   display: block;
 }

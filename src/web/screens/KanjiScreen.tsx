@@ -48,6 +48,7 @@ import { ActiveFilters } from "../components/ActiveFilters.tsx";
 import { FilterSheet, FilterGroup, FilterChipOption } from "../components/FilterSheet.tsx";
 import { LoadingScreen } from "../components/LoadingScreen.tsx";
 import { KanjiMnemonicChoice } from "../components/KanjiMnemonicChoice.tsx";
+import { KanjiStrokeWritingPoc } from "../components/KanjiStrokeWritingPoc.tsx";
 import "../../kanji-card-layout.css";
 
 const KanjiMapScreen = lazy(() => import("./KanjiMapScreen.tsx").then((module) => ({ default: module.KanjiMapScreen })));
@@ -683,6 +684,7 @@ export function KanjiScreen({
                 <Network size={13} /> Xem Kanji Map
               </button>
             </section>
+            <KanjiStrokeWritingPoc key={k.id} kanji={k} />
             <KanjiMnemonicChoice kanji={k} />
             <Suspense fallback={null}><KanjiBookResources kanji={k} onOpenVocab={onOpenVocab} /></Suspense>
             {k.meanings.en.length > 0 ? (
