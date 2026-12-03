@@ -77,12 +77,12 @@ export function KanjiStrokeWritingPoc({ kanji }: Props) {
   }, [expanded, kanji.character, kanji.level, loadAttempt]);
 
   useEffect(() => {
-    if (!playing) return;
-    if (activeStroke >= strokes.length - 1) {
-      setPlaying(false);
-      return;
-    }
-    const timer = window.setTimeout(() => setActiveStroke((previous) => previous + 1), 620);
+    if (!playing || strokes.length === 0) return;
+    const completedCycle = activeStroke >= strokes.length - 1;
+    const timer = window.setTimeout(
+      () => setActiveStroke((previous) => completedCycle ? 0 : previous + 1),
+      620,
+    );
     return () => window.clearTimeout(timer);
   }, [activeStroke, playing, strokes.length]);
 
@@ -139,7 +139,7 @@ export function KanjiStrokeWritingPoc({ kanji }: Props) {
         <span className="kanji-stroke-toggle-icon"><BookOpenCheck size={16} /></span>
         <span className="kanji-stroke-toggle-copy">
           <strong>Cách viết Kanji</strong>
-          <small>{kanji.strokeCount ? `${kanji.strokeCount} nét` : "Xem thứ tự nét và tập viết"} · mở để tự chạy</small>
+          <small>{kanji.strokeCount ? `${kanji.strokeCount} nét` : "Xem thứ tự nét và tập viết"} · tự chạy lặp lại</small>
         </span>
         <ChevronDown className={expanded ? "is-expanded" : ""} size={18} />
       </button>
