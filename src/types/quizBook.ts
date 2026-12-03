@@ -11,6 +11,10 @@ export interface QuizBookQuestion {
   book: string;
   category: QuizBookCategory;
   question: string;
+  // Translation of the question stem, shown after the learner answers.
+  questionVi?: string;
+  // Optional source exercise label (e.g. Darakwon's exercise number).
+  sourceGroup?: string;
   questionFurigana?: ReadingBodySegment[];
   options: string[];
   // Vietnamese glosses aligned with each Japanese answer choice. Shown after
@@ -31,6 +35,7 @@ export interface QuizBookQuestion {
   // passage is duplicated onto each question rather than modeled as a
   // separate parent entity.
   passage?: string;
+  passageVi?: string;
   passageFurigana?: ReadingBodySegment[];
 }
 
@@ -38,6 +43,8 @@ export interface QuizBookDataset {
   meta: {
     schemaVersion: string;
     bookLabel: string;
+    // Optional catalog ID for registering this dataset in the book picker.
+    bookId?: string;
     level: JlptLevel;
     count: number;
     droppedUnresolved: number;

@@ -2,6 +2,8 @@
 import dethiCacNamRaw from "../data/dethi-n3-cac-nam.json";
 import dethiN1CacNamRaw from "../data/dethi-n1-cac-nam.json";
 import dethiN2MockRaw from "../data/dethi-n2-hankeut-mock-01.json";
+import dethiN2Mock02Raw from "../data/dethi-n2-hankeut-mock-02.json";
+import dethiN2BookDrillsRaw from "../data/dethi-n2-hankeut-drills-chapters45.json";
 import deN3SetRaw from "../data/de-n3-set-01.json";
 import deN3Set02Raw from "../data/de-n3-set-02.json";
 import deN3Set03Raw from "../data/de-n3-set-03.json";
@@ -14,10 +16,13 @@ import deN3Set09Raw from "../data/de-n3-set-09.json";
 import deN3Set10Raw from "../data/de-n3-set-10.json";
 import type { DeThiDataset, DeThiExam } from "../types/dethi.ts";
 
+export const N2_BOOK_DRILLS: DeThiDataset[] = [dethiN2BookDrillsRaw as unknown as DeThiDataset];
+
 export const JLPT_DATASETS: DeThiDataset[] = [
   dethiCacNamRaw as unknown as DeThiDataset,
   dethiN1CacNamRaw as unknown as DeThiDataset,
   dethiN2MockRaw as unknown as DeThiDataset,
+  dethiN2Mock02Raw as unknown as DeThiDataset,
   deN3SetRaw as unknown as DeThiDataset,
   deN3Set02Raw as unknown as DeThiDataset,
   deN3Set03Raw as unknown as DeThiDataset,

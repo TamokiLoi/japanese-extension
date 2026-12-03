@@ -4,7 +4,7 @@ import readingN3TaisakuRaw from "../data/reading-n3-taisaku.json";
 import mocktestN3ShinkanzenRaw from "../data/mocktest-n3-shinkanzen.json";
 import readingN3Dokkai55Raw from "../data/reading-n3-dokkai55.json";
 import readingN3Dokkai115Raw from "../data/reading-n3-dokkai115.json";
-import { JLPT_DATASETS } from "./dethiCatalog.ts";
+import { JLPT_DATASETS, N2_BOOK_DRILLS } from "./dethiCatalog.ts";
 import { collectJlptReading } from "../lib/jlptReading.ts";
 import readingNewsRaw from "../data/reading-news.json";
 import readingAiStoriesRaw from "../data/reading-ai-stories.json";
@@ -18,7 +18,7 @@ const taisakuDataset = readingN3TaisakuRaw as unknown as ReadingDataset;
 const mocktestShinkanzenDataset = mocktestN3ShinkanzenRaw as unknown as ReadingDataset;
 const dokkai55Dataset = readingN3Dokkai55Raw as unknown as ReadingDataset;
 const dokkai115Dataset = readingN3Dokkai115Raw as unknown as ReadingDataset;
-const jlptExamsDataset: ReadingDataset = { passages: collectJlptReading(JLPT_DATASETS) };
+const jlptExamsDataset: ReadingDataset = { passages: collectJlptReading([...JLPT_DATASETS, ...N2_BOOK_DRILLS]) };
 const readingNewsDataset = readingNewsRaw as unknown as ReadingDataset;
 const readingAiStoriesDataset = readingAiStoriesRaw as unknown as ReadingDataset;
 export const ALL_READING: ReadingPassage[] = [
@@ -88,6 +88,7 @@ export const BOOK_LABELS: Record<ReadingBook, string> = {
   dokkai115: "N3 Đọc Hiểu 115 Bài",
   "jlpt-exam": "Đề JLPT",
   "de-n3": "10 đề N3",
+  "n2-hankeut": "Tổng ôn N2 · Darakwon",
   news: "Báo Nhật",
   custom: "Nội dung tự thêm",
   "ai-story": "Truyện AI",
@@ -101,6 +102,7 @@ export const BOOK_DIFFICULTY_NOTE: Record<ReadingBook, string> = {
   dokkai115: "sách Trung Quốc, đủ 4 dạng bài chuẩn đề thi",
   "jlpt-exam": "đề thật theo từng kỳ thi và dạng câu hỏi",
   "de-n3": "bộ đề luyện N3 theo từng dạng câu hỏi",
+  "n2-hankeut": "bài đọc theo dạng và đề thi thử trong sách",
   news: "bài báo Nhật đã biên soạn để luyện đọc",
   custom: "đoạn văn, câu chuyện hoặc đường dẫn bạn gửi",
   "ai-story": "truyện tiếng Nhật do AI biên soạn kèm tham khảo học tập",
@@ -117,7 +119,7 @@ export const AVAILABLE_LENGTHS: ReadingLength[] = (
 const LEVEL_ORDER: JlptLevel[] = ["N5", "N4", "N3", "N2", "N1"];
 export const AVAILABLE_LEVELS: JlptLevel[] = LEVEL_ORDER.filter((level) => ALL_READING.some((p) => p.level === level));
 
-const BOOK_ORDER: ReadingBook[] = ["speedmaster", "shinkanzen", "taisaku", "dokkai55", "dokkai115", "jlpt-exam", "de-n3", "news", "custom"];
+const BOOK_ORDER: ReadingBook[] = ["speedmaster", "shinkanzen", "taisaku", "dokkai55", "dokkai115", "jlpt-exam", "de-n3", "n2-hankeut", "news", "custom"];
 export const AVAILABLE_BOOKS: ReadingBook[] = BOOK_ORDER.filter((book) => ALL_READING.some((p) => p.book === book));
 export interface ReadingExamFilterOption {
   id: string;

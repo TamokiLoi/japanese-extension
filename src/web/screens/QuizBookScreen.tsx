@@ -611,6 +611,8 @@ function QuestionView({
 
         {answered !== null ? (
           <div className="mt-4 space-y-3 border-t border-neutral-100 pt-3 text-sm">
+            {q.passageVi ? <div className="whitespace-pre-line rounded-lg bg-neutral-50 p-3 leading-relaxed text-neutral-600">{q.passageVi}</div> : null}
+            {q.questionVi ? <div className="font-medium text-neutral-700">{q.questionVi}</div> : null}
             {q.explanation ? <div className="text-neutral-600">{q.explanation}</div> : null}
             {q.notes.length ? (
               <div>

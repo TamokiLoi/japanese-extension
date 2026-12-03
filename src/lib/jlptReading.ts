@@ -40,6 +40,10 @@ function inferLength(passage: string, level: string, problemGroup: string): Read
   // Apply the exam's task type before length/keyword heuristics, which misclassify some of these passages.
   if (level === "N3" && problemGroup === "問題6") return "long";
   if (level === "N3" && problemGroup === "問題7") return "info-search";
+  if (level === "N2" && problemGroup === "問題10") return "short";
+  if (level === "N2" && ["問題11", "問題12"].includes(problemGroup)) return "medium";
+  if (level === "N2" && problemGroup === "問題13") return "long";
+  if (level === "N2" && problemGroup === "問題14") return "info-search";
 
   const compactLength = passage.replace(/\s/gu, "").length;
   const lines = passage.split(/\r?\n/u).map((line) => line.trim()).filter(Boolean);
@@ -88,13 +92,15 @@ export function collectJlptReading(datasets: readonly DeThiDataset[]): ReadingPa
   for (const dataset of datasets) {
     for (const exam of [...dataset.exams].sort((left, right) => right.id.localeCompare(left.id))) {
       const isMockN3Set = exam.source === "de-n3";
-      if (exam.source !== "cac-nam" && !isMockN3Set) continue;
+      const isHankeut = exam.source === "n2-hankeut";
+      if (exam.source !== "cac-nam" && !isMockN3Set && !isHankeut) continue;
       for (const paper of exam.papers) {
-        if (!paper.label.includes("読解")) continue;
+        if (!paper.label.includes("読解") && !(isHankeut && ["language-reading", "dokkai"].includes(paper.id))) continue;
 
         const groups = new Map<string, PassageGroup>();
         for (let index = 0; index < paper.questions.length; index++) {
           const question = paper.questions[index];
+          if (isHankeut && !/^問題1[0-4]$/u.test(question.problemGroup)) continue;
           const passage = resolvePassage(paper, index);
           if (!passage) continue;
           const key = `${question.problemGroup}\u0000${passage}`;
@@ -133,8 +139,8 @@ export function collectJlptReading(datasets: readonly DeThiDataset[]): ReadingPa
             id,
             level: dataset.meta.level,
             length: inferLength(group.passage, dataset.meta.level, group.problemGroup),
-            book: isMockN3Set ? "de-n3" : "jlpt-exam",
-            topic: isMockN3Set ? `${exam.examLabel} · ${group.problemGroup}` : topic,
+            book: isHankeut ? "n2-hankeut" : isMockN3Set ? "de-n3" : "jlpt-exam",
+            topic: isMockN3Set || isHankeut ? `${exam.examLabel} · ${group.problemGroup}` : topic,
             examId: exam.id,
             examLabel: exam.examLabel,
             estimatedMinutes: Math.max(2, Math.ceil(group.passage.replace(/\s/gu, "").length / 400) + questionCount),

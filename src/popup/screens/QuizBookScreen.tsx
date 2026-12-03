@@ -427,6 +427,8 @@ function QuestionView({
 
         {answered !== null ? (
           <>
+            {q.passageVi ? <div className="reading-question-vi">{q.passageVi}</div> : null}
+            {q.questionVi ? <div className="reading-question-vi">{q.questionVi}</div> : null}
             {q.explanation ? <div className="reading-question-vi">{q.explanation}</div> : null}
             {q.notes.length ? <div className="reading-explanation">{q.notes.join(" · ")}</div> : null}
             <button className="reading-reset-btn" title="Làm lại từ đầu" onClick={handleReset}>

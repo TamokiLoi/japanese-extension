@@ -52,7 +52,7 @@ import listeningCacNam202012Raw from "../data/listening-cacnam-2020-12.json";
 // này khỏi quy tắc audio-only của 問題3/4/5: các lựa chọn nghĩa tiếng Việt là
 // dữ liệu quiz tự sinh, không hề được đọc trong audio.
 import listeningKaiwa100cauRaw from "../data/listening-kaiwa-100cau.json";
-import { ALL_EXAMS } from "./dethiCatalog.ts";
+import { ALL_EXAMS, N2_BOOK_DRILLS } from "./dethiCatalog.ts";
 import type { ListeningDataset, ListeningQuestion, ListeningTaskType } from "../types/listening.ts";
 import { storageGet, storageSet } from "../platform/storage";
 
@@ -168,6 +168,36 @@ const completeShinkanzenQuestions = shinkanzenDataset.questions.filter(
 
 const completeDethi202512Questions = dethi202512Dataset.questions;
 
+const n2BookListeningSources = [
+  ...ALL_EXAMS.filter((exam) => exam.source === "n2-hankeut"),
+  ...N2_BOOK_DRILLS.flatMap((dataset) => dataset.exams),
+];
+const n2BookTaskTypes = ["kadai", "point", "gaiyou", "sokuji", "sougou"] as const;
+const n2BookListeningQuestions: ListeningQuestion[] = n2BookListeningSources.flatMap((exam) =>
+  (exam.papers.find((paper) => paper.id === "choukai")?.questions ?? []).flatMap((question) => {
+    const taskType = n2BookTaskTypes[Number(question.problemGroup.match(/\d+/u)?.[0]) - 1];
+    if (question.correctIndex === null || !question.listeningAudioUrl || !taskType) return [];
+    return [{
+      id: `${exam.id}-q${String(question.number).padStart(2, "0")}`,
+      level: "N2",
+      book: exam.id,
+      taskType,
+      audioUrl: question.listeningAudioUrl,
+      scenario: "",
+      scenarioVi: "",
+      turns: buildTranscriptTurns(question.transcript, question.transcriptVi),
+      question: question.question,
+      questionVi: question.questionVi ?? "",
+      options: question.options,
+      optionsVi: question.optionsVi ?? [],
+      optionsInAudio: question.listeningDelivery === "prompt-and-options-spoken",
+      correctIndex: question.correctIndex,
+      explanation: question.explanation ?? "",
+      dictationDisabled: true,
+    }];
+  }),
+);
+
 export const ALL_LISTENING: ListeningQuestion[] = [
   ...soumatomeDataset.questions,
   ...speedmasterDataset.questions,
@@ -193,6 +223,7 @@ export const ALL_LISTENING: ListeningQuestion[] = [
   ...dethiN1July2026Dataset.questions,
   ...dethiN3July2026Dataset.questions,
   ...deN3ExamListeningQuestions,
+  ...n2BookListeningQuestions,
   // N3 T12/2020 remains a 6/28 pilot and stays out of the book filter until
   // its complete listening section has been converted.
   ...kaiwa100cauDataset.questions,
@@ -204,7 +235,7 @@ export const ALL_LISTENING: ListeningQuestion[] = [
 const jlptExamListeningBooks = new Set(
   ALL_LISTENING
     .map((question) => question.book)
-    .filter((book) => /^dethi-/u.test(book) || /^de-n3-\d{2}$/u.test(book) || /^cacnam-n[13]-\d{4}-\d{2}$/u.test(book)),
+    .filter((book) => /^dethi-/u.test(book) || /^de-n3-\d{2}$/u.test(book) || /^cacnam-n[13]-\d{4}-\d{2}$/u.test(book) || /^n2-hankeut-/u.test(book)),
 );
 
 export function isJlptExamListeningBook(book: string): boolean {
@@ -256,6 +287,7 @@ export const BOOK_LABELS: Record<string, string> = {
   "dethi-n3-2026-07": "Đề thi thật N3 T7/2026 (28 câu nghe)",
   "cacnam-2020-12": "Đề thi thật N3 T12/2020 (聴解, 6/28 câu -- Mondai 1)",
   "kaiwa-100cau": "100 câu giao tiếp thường ngày (Kaiwa)",
+  ...Object.fromEntries(n2BookListeningSources.map((exam) => [exam.id, `Darakwon N2 · ${exam.examLabel}`])),
   ...Object.fromEntries(Array.from({ length: 10 }, (_, index) => {
     const setNumber = String(index + 1).padStart(2, "0");
     return [`de-n3-${setNumber}`, `Đề luyện thi N3 · Đề ${setNumber}`] as const;
@@ -268,6 +300,7 @@ const BOOK_ORDER: string[] = [
   "soumatome",
   "speedmaster",
   "shinkanzen",
+  ...n2BookListeningSources.map((exam) => exam.id),
   ...Array.from({ length: 10 }, (_, index) => `de-n3-${String(index + 1).padStart(2, "0")}`),
   "dethi-n3-2026-07",
   "dethi-n1-2026-07",
