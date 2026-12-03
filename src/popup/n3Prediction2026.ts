@@ -4,12 +4,32 @@ import { ALL_EXAMS } from "./dethiCatalog.ts";
 
 export const N3_PREDICTION_SOURCE = "du-doan-2026";
 
-const questions: DeThiQuestion[] = prediction.questions.map((question) => ({
-  ...question,
-  problemGroup: "問題1",
-  points: 1,
-  passage: null,
-}));
+const sourceQuestionsByKey = new Map<string, DeThiQuestion>();
+for (const exam of ALL_EXAMS) {
+  if (exam.level !== "N3" || !["cac-nam", "de-n3"].includes(exam.source)) continue;
+  for (const paper of exam.papers) {
+    if (paper.id !== "moji-goi" || paper.gradingAvailable === false) continue;
+    for (const question of paper.questions) {
+      const key = matchKey(question);
+      if (key && !sourceQuestionsByKey.has(key)) sourceQuestionsByKey.set(key, question);
+    }
+  }
+}
+
+const questions: DeThiQuestion[] = prediction.questions.map((question) => {
+  const sourceQuestion = matchKey(question) ? sourceQuestionsByKey.get(matchKey(question)!) : undefined;
+  return {
+    ...question,
+    questionVi: question.questionVi ?? sourceQuestion?.questionVi,
+    questionFurigana: question.questionFurigana ?? sourceQuestion?.questionFurigana,
+    optionsVi: question.optionsVi ?? sourceQuestion?.optionsVi,
+    optionExplanations: question.optionExplanations ?? sourceQuestion?.optionExplanations,
+    explanation: question.explanation ?? sourceQuestion?.explanation,
+    problemGroup: "問題1",
+    points: 1,
+    passage: null,
+  };
+});
 
 export const N3_PREDICTION_EXAM: DeThiExam = {
   id: "n3-prediction-2026-kanji",

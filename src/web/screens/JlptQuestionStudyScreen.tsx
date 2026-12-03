@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, RotateCcw, BookOpenText } from "lucide-react";
 import { ALL_EXAMS } from "../../popup/dethiCatalog.ts";
 import { N3_PREDICTION_EXAM, N3_PREDICTION_PROGRESS_KEYS, N3_PREDICTION_SOURCE } from "../../popup/n3Prediction2026.ts";
@@ -293,9 +293,15 @@ export function JlptQuestionStudyScreen({
   const [shuffleQuestions, setShuffleQuestions] = useState(false);
   const [shuffleOptions, setShuffleOptions] = useState(false);
   const [requireAnswer, setRequireAnswer] = useState(true);
+  const [autoNextOnCorrect, setAutoNextOnCorrect] = useState(false);
   const [progress, setProgress] = useState<JlptQuestionPracticeProgress | null>(null);
   const [savingQuestionId, setSavingQuestionId] = useState<string | null>(null);
   const [selectionRestored, setSelectionRestored] = useState(Boolean(targetId));
+  const autoNextTimerRef = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (autoNextTimerRef.current !== null) window.clearTimeout(autoNextTimerRef.current);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -354,11 +360,19 @@ export function JlptQuestionStudyScreen({
   const selectedQuestion = selectedQuestionId ? sessionQuestions.find((item) => item.key === selectedQuestionId) : undefined;
 
   function openQuestion(item: PracticeQuestion) {
+    if (autoNextTimerRef.current !== null) {
+      window.clearTimeout(autoNextTimerRef.current);
+      autoNextTimerRef.current = null;
+    }
     setSelectedQuestionId(item.key);
     if (isBank) window.scrollTo(0, 0);
   }
 
   function backToList() {
+    if (autoNextTimerRef.current !== null) {
+      window.clearTimeout(autoNextTimerRef.current);
+      autoNextTimerRef.current = null;
+    }
     setSelectedQuestionId(null);
     if (isBank) window.scrollTo(0, 0);
   }
@@ -371,6 +385,18 @@ export function JlptQuestionStudyScreen({
       const attempt = await recordJlptQuestionPracticeAnswer(item.key, selectedIndex, item.question.correctIndex);
       setProgress((current) => ({ ...(current ?? {}), [item.key]: attempt }));
       setRoundAnswers((current) => current === null ? null : { ...current, [item.key]: attempt });
+      const currentIndex = sessionQuestions.findIndex((candidate) => candidate.key === item.key);
+      const nextItem = sessionQuestions[currentIndex + 1];
+      if (autoNextOnCorrect && attempt.status === "correct" && nextItem) {
+        autoNextTimerRef.current = window.setTimeout(() => {
+          autoNextTimerRef.current = null;
+          setSelectedQuestionId((current) => {
+            if (current !== item.key) return current;
+            if (isBank) window.scrollTo(0, 0);
+            return nextItem.key;
+          });
+        }, 2000);
+      }
     } finally {
       setSavingQuestionId(null);
     }
@@ -407,6 +433,14 @@ export function JlptQuestionStudyScreen({
         onBack={backToList}
         onOpen={openQuestion}
         onAnswer={(index) => chooseAnswer(selectedQuestion, index)}
+        autoNextOnCorrect={autoNextOnCorrect}
+        onAutoNextOnCorrectChange={(enabled) => {
+          setAutoNextOnCorrect(enabled);
+          if (!enabled && autoNextTimerRef.current !== null) {
+            window.clearTimeout(autoNextTimerRef.current);
+            autoNextTimerRef.current = null;
+          }
+        }}
         onRedo={roundAnswers === null ? () => redoQuestion(selectedQuestion) : undefined}
         previous={previous}
         next={next}
@@ -652,6 +686,8 @@ function QuestionDetail({
   onBack,
   onOpen,
   onAnswer,
+  autoNextOnCorrect,
+  onAutoNextOnCorrectChange,
   onRedo,
   previous,
   next,
@@ -670,6 +706,8 @@ function QuestionDetail({
   onBack: () => void;
   onOpen: (item: PracticeQuestion) => void;
   onAnswer: (index: number) => void;
+  autoNextOnCorrect: boolean;
+  onAutoNextOnCorrectChange: (enabled: boolean) => void;
   onRedo?: () => void;
   previous?: PracticeQuestion;
   next?: PracticeQuestion;
@@ -691,9 +729,7 @@ function QuestionDetail({
     (_, index) => index,
   );
   const displayedCorrectIndex = displayedOptions.indexOf(question.correctIndex);
-  const optionExplanations = question.optionExplanations;
-  const officialExam = item.exam.source === "cac-nam";
-  const furiganaVisible = showFurigana && (answered || (!isBank && !officialExam));
+  const furiganaVisible = showFurigana;
   const passageHasTable = !!passage && findMarkdownPipeTables(passage.text).length > 0;
   const hasFurigana = !!question.questionFurigana?.length || (!passageHasTable && !!passage?.furigana?.length) || !!question.optionsFurigana?.some((segments) => segments?.length);
   const categoryLabel = { goi: "Goi - Kanji & Tango", grammar: "Bunpo", reading: "Đọc hiểu", listening: "Nghe hiểu" }[item.category];
@@ -729,7 +765,7 @@ function QuestionDetail({
         items={paletteItems}
       />
 
-      {hasFurigana && (!isBank || answered) ? (
+      {hasFurigana ? (
         <button
           type="button"
           aria-pressed={showFurigana}
@@ -790,7 +826,12 @@ function QuestionDetail({
               >
                 <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full border border-current/20 text-xs text-neutral-400">{displayIndex + 1}</span>
                 {renderFuriganaText(option, question.optionsFurigana?.[optionIndex] ?? undefined, furiganaVisible, [question.underlineForms?.[optionIndex], question.underline])}
-                {answered && question.optionsVi?.[optionIndex] ? <span className="mt-1 block pl-8 text-xs font-normal text-neutral-500">{question.optionsVi[optionIndex]}</span> : null}
+                {answered && (question.optionsVi?.[optionIndex] || question.optionExplanations?.[optionIndex]) ? (
+                  <span className="mt-1 block space-y-1 pl-8 text-xs font-normal text-neutral-500">
+                    {question.optionsVi?.[optionIndex] ? <span className="block"><strong className="font-semibold">Nghĩa: </strong>{question.optionsVi[optionIndex]}</span> : null}
+                    {question.optionExplanations?.[optionIndex] ? <span className="block"><strong className="font-semibold">Giải thích: </strong>{question.optionExplanations[optionIndex]}</span> : null}
+                  </span>
+                ) : null}
               </button>
             );
           })}
@@ -814,9 +855,7 @@ function QuestionDetail({
             ) : null}
             <QuestionExplanationBlock
               explanation={question.explanation}
-              optionExplanations={optionExplanations ? displayedOptions.map((index) => optionExplanations[index]) : undefined}
-              correctIndex={displayedCorrectIndex}
-              showMissing={!orderingReconstruction}
+              showMissing={!orderingReconstruction && !question.optionExplanations?.some((text) => text?.trim())}
               className={orderingReconstruction ? "mt-3 border-t border-neutral-200/70 pt-3" : "mt-2"}
             />
             {question.answerSourceNote ? <p className="mt-3 rounded-lg bg-amber-50 p-2 text-xs leading-relaxed text-amber-700">{question.answerSourceNote}</p> : null}
@@ -837,6 +876,20 @@ function QuestionDetail({
           {isBank && !next ? "Về danh sách" : "Câu sau"} <ChevronRight size={16} />
         </button>
       </div>
+      {next ? (
+        <label className="mt-3 flex cursor-pointer items-start gap-2 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-sm text-neutral-600">
+          <input
+            type="checkbox"
+            checked={autoNextOnCorrect}
+            onChange={(event) => onAutoNextOnCorrectChange(event.currentTarget.checked)}
+            className="mt-0.5 accent-rose-600"
+          />
+          <span>
+            <span className="block font-semibold">Tự chuyển câu khi trả lời đúng</span>
+            <span className="block text-xs text-neutral-400">Chuyển sau 2 giây để bạn kịp xem giải thích.</span>
+          </span>
+        </label>
+      ) : null}
     </div>
   );
 }
