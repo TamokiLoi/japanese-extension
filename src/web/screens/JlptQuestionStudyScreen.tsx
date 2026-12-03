@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, RotateCcw, BookOpenText } from "lucide-react";
 import { ALL_EXAMS } from "../../popup/dethiCatalog.ts";
+import { N3_PREDICTION_EXAM, N3_PREDICTION_PROGRESS_KEYS, N3_PREDICTION_SOURCE } from "../../popup/n3Prediction2026.ts";
 import {
   clearJlptQuestionPracticeAnswer,
   loadJlptQuestionPracticeProgress,
@@ -45,10 +46,11 @@ type ExamQuestionSets = Record<QuestionCategory, PracticeQuestion[]> & {
   exam: DeThiExam;
 };
 
-const SOURCE_ORDER = ["cac-nam", "de-n3"];
+const SOURCE_ORDER = ["cac-nam", "de-n3", N3_PREDICTION_SOURCE];
 const SOURCE_LABELS: Record<string, string> = {
   "cac-nam": "Đề JLPT theo kỳ",
   "de-n3": "10 đề N3",
+  [N3_PREDICTION_SOURCE]: "Dự đoán đề 2026",
 };
 const ALL_TERMS = "all-terms";
 const ALL_SOURCES = "all-sources";
@@ -166,7 +168,9 @@ function buildExamQuestionSets(exam: DeThiExam, bankCategory?: QuestionCategory)
       const optionCount = question.optionsImage ? question.optionCount ?? 0 : question.options.length;
       if (question.correctIndex === null || !Number.isInteger(question.correctIndex) || question.correctIndex < 0 || question.correctIndex >= optionCount) return;
       const item: PracticeQuestion = {
-        key: `${exam.id}::${paper.id}::${question.number}::${paperIndex}`,
+        key: exam.source === N3_PREDICTION_SOURCE
+          ? N3_PREDICTION_PROGRESS_KEYS[question.number] ?? `${exam.id}::${paper.id}::${question.number}::${paperIndex}`
+          : `${exam.id}::${paper.id}::${question.number}::${paperIndex}`,
         category,
         exam,
         paper,
@@ -256,13 +260,16 @@ export function JlptQuestionStudyScreen({
       const index = SOURCE_ORDER.indexOf(source);
       return index < 0 ? SOURCE_ORDER.length : index;
     };
-    return [...ALL_EXAMS]
+    const exams = isBank
+      ? [...ALL_EXAMS, ...(bank === "n3-goi" ? [N3_PREDICTION_EXAM] : [])]
+      : [...ALL_EXAMS];
+    return exams
       .filter((exam) => !isBank || (exam.level === "N3" && SOURCE_ORDER.includes(exam.source)))
       .sort((a, b) => sourceRank(a.source) - sourceRank(b.source) || (a.source === "de-n3"
         ? a.id.localeCompare(b.id, undefined, { numeric: true })
         : b.id.localeCompare(a.id)))
       .map((exam) => buildExamQuestionSets(exam, config?.category));
-  }, [config, isBank]);
+  }, [bank, config, isBank]);
   const initialItem = targetId
     ? catalog.flatMap((set) => [...set.goi, ...set.grammar]).find((item) => item.key === targetId)
     : undefined;
@@ -334,9 +341,14 @@ export function JlptQuestionStudyScreen({
   const selectedBankExams = isBank ? examsForSource.filter((set) => examId === ALL_TERMS || set.exam.id === examId) : [];
   const allExamsLabel = source === "cac-nam" ? "Tất cả kỳ thi" : "Tất cả đề";
   const questions = isBank
-    ? selectedBankExams
-      .flatMap((set) => set[bankCategory])
-      .filter((item) => matchesBankType(item.question, bankType))
+    ? (() => {
+      const selected = selectedBankExams
+        .flatMap((set) => set[bankCategory])
+        .filter((item) => matchesBankType(item.question, bankType));
+      if (source !== ALL_SOURCES || bank !== "n3-goi") return selected;
+      const existingKeys = new Set(selected.filter((item) => item.exam.source !== N3_PREDICTION_SOURCE).map((item) => item.key));
+      return selected.filter((item) => item.exam.source !== N3_PREDICTION_SOURCE || !existingKeys.has(item.key));
+    })()
     : selectedExam?.[category] ?? [];
   const sessionQuestions = isBank ? bankSession : questions;
   const selectedQuestion = selectedQuestionId ? sessionQuestions.find((item) => item.key === selectedQuestionId) : undefined;

@@ -1,6 +1,7 @@
 // Content registry only; no storage, lookup, or UI dependencies.
 import dethiCacNamRaw from "../data/dethi-n3-cac-nam.json";
 import dethiN1CacNamRaw from "../data/dethi-n1-cac-nam.json";
+import dethiN2MockRaw from "../data/dethi-n2-hankeut-mock-01.json";
 import deN3SetRaw from "../data/de-n3-set-01.json";
 import deN3Set02Raw from "../data/de-n3-set-02.json";
 import deN3Set03Raw from "../data/de-n3-set-03.json";
@@ -16,6 +17,7 @@ import type { DeThiDataset, DeThiExam } from "../types/dethi.ts";
 export const JLPT_DATASETS: DeThiDataset[] = [
   dethiCacNamRaw as unknown as DeThiDataset,
   dethiN1CacNamRaw as unknown as DeThiDataset,
+  dethiN2MockRaw as unknown as DeThiDataset,
   deN3SetRaw as unknown as DeThiDataset,
   deN3Set02Raw as unknown as DeThiDataset,
   deN3Set03Raw as unknown as DeThiDataset,
@@ -28,7 +30,7 @@ export const JLPT_DATASETS: DeThiDataset[] = [
   deN3Set10Raw as unknown as DeThiDataset,
 ];
 
-// Same ordering as before: N3, then N1, newest first within each level.
+// Newest first within each dataset.
 export const ALL_EXAMS: DeThiExam[] = JLPT_DATASETS.flatMap((dataset) =>
   dataset.exams.map((exam) => ({ ...exam, level: dataset.meta.level }))
     .sort((a, b) => b.id.localeCompare(a.id)),

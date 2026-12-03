@@ -128,6 +128,9 @@ export interface DeThiQuestion {
   listeningAudioUrl?: string;
   listeningPrompt?: string;
   listeningPromptVi?: string;
+  // Keep spoken material hidden while taking the exam. Review uses the full
+  // prompt, answer choices and transcript stored on the question.
+  listeningDelivery?: "prompt-spoken" | "prompt-and-options-spoken";
   listeningPromptFurigana?: { word: string; reading: string }[];
   transcriptTurns?: ListeningTurn[];
   // Script for post-submit listening review. Unverified spans are called out

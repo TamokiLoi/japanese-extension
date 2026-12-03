@@ -1566,7 +1566,9 @@ function TakingView({
               <div className="mt-4 flex items-start gap-2 whitespace-pre-line text-lg leading-relaxed font-semibold text-neutral-800">
                 <span className="mt-0.5 shrink-0 rounded-md bg-neutral-100 px-2 py-0.5 text-sm font-bold text-neutral-600">{question.number}.</span>
                 <div className="min-w-0 flex-1">
-                  <QuestionText text={formatExamQuestion(question.question, question.problemGroup)} underline={readingQuestionUnderline(question.question, question.underline, passage)} />
+                  {question.listeningDelivery ? "Nghe rồi chọn đáp án đúng" : (
+                    <QuestionText text={formatExamQuestion(question.question, question.problemGroup)} underline={readingQuestionUnderline(question.question, question.underline, passage)} />
+                  )}
                 </div>
               </div>
               {question.questionImage ? (
@@ -1602,13 +1604,13 @@ function TakingView({
                       <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${
                         answered === oi ? "border-rose-300 text-rose-600" : "border-neutral-300 text-neutral-400"
                       }`}>{oi + 1}</span>
-                      <span className="min-w-0 flex-1 whitespace-normal">
+                      {question.listeningDelivery !== "prompt-and-options-spoken" ? <span className="min-w-0 flex-1 whitespace-normal">
                         <QuestionText
                           text={opt}
                           underline={optionUnderline(question.problemGroup, question.question, question.underlineForms, opt)}
                           keepUnderlineTogether
                         />
-                      </span>
+                      </span> : null}
                     </button>
                   ))}
                 </div>
