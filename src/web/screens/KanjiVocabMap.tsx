@@ -17,6 +17,8 @@ type Pan = { x: number; y: number };
 type PanGesture = { pointerId: number; startX: number; startY: number; startPan: Pan; moved: boolean };
 type VocabNodeGroup = { label: string; cards: VocabCard[] };
 type MapPreview = { type: "word"; label: string } | { type: "center" } | null;
+type HoverTooltip = { type: "word"; index: number } | { type: "center" } | null;
+type HoverTooltipPosition = { left: number; top: number; placement: "above" | "below" | "side" | "right" | "left" };
 
 function rectCenter(rect: DOMRect): Point {
   return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
@@ -98,8 +100,11 @@ export function KanjiVocabMap({
   const [isPanning, setIsPanning] = useState(false);
   const [isMobileLayout, setIsMobileLayout] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches);
   const [selection, setSelection] = useState<MapPreview>(null);
+  const [hoverTooltip, setHoverTooltip] = useState<HoverTooltip>(null);
+  const [hoverTooltipPosition, setHoverTooltipPosition] = useState<HoverTooltipPosition | null>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
+  const hoverTooltipRef = useRef<HTMLDivElement>(null);
   const zoomRef = useRef(1);
   const panRef = useRef<Pan>({ x: 0, y: 0 });
   const panGestureRef = useRef<PanGesture | null>(null);
@@ -117,10 +122,16 @@ export function KanjiVocabMap({
     updateZoom(1);
     updatePan({ x: 0, y: 0 });
   };
+  const handleHoverTooltipLeave = (event: ReactPointerEvent<HTMLElement>) => {
+    const nextTarget = event.relatedTarget;
+    if (nextTarget instanceof Node && hoverTooltipRef.current?.contains(nextTarget)) return;
+    if (nextTarget instanceof Element && nextTarget.closest(".goi-map-word-node, .goi-map-center")) return;
+    setHoverTooltip(null);
+  };
   const handleCanvasPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
     if (panGestureRef.current) return;
-    if (!(event.target instanceof Element) || event.target.closest("button, .goi-map-center, .goi-map-zoom-controls")) return;
+    if (!(event.target instanceof Element) || event.target.closest("button, .goi-map-center, .goi-map-zoom-controls, .goi-map-hover-tooltip")) return;
     panGestureRef.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -176,6 +187,7 @@ export function KanjiVocabMap({
   useEffect(() => {
     setPage(0);
     setSelection(null);
+    setHoverTooltip(null);
   }, [kanji.character, query]);
 
   useEffect(() => {
@@ -187,6 +199,7 @@ export function KanjiVocabMap({
 
   useEffect(() => {
     setSelection(null);
+    setHoverTooltip(null);
   }, [currentPage]);
 
   useEffect(() => {
@@ -196,6 +209,10 @@ export function KanjiVocabMap({
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
+
+  useEffect(() => {
+    if (isMobileLayout) setHoverTooltip(null);
+  }, [isMobileLayout]);
 
   useEffect(() => {
     if (!selection) return;
@@ -252,6 +269,97 @@ export function KanjiVocabMap({
       window.removeEventListener("resize", update);
     };
   }, [kanji.character, visibleWords]);
+
+  useLayoutEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !hoverTooltip || isMobileLayout) {
+      setHoverTooltipPosition(null);
+      return;
+    }
+
+    if (hoverTooltip.type === "word" && !visibleWords[hoverTooltip.index]) {
+      setHoverTooltipPosition(null);
+      return;
+    }
+
+    const canvasRect = canvas.getBoundingClientRect();
+    const anchor = hoverTooltip.type === "center"
+      ? canvas.querySelector<HTMLElement>(".goi-map-center")
+      : canvas.querySelector<HTMLElement>(`[data-map-index="${hoverTooltip.index}"]`);
+    const tooltip = hoverTooltipRef.current;
+    if (!anchor || !tooltip) return;
+
+    const anchorRect = anchor.getBoundingClientRect();
+    const anchorCenter = {
+      x: anchorRect.left + anchorRect.width / 2 - canvasRect.left,
+      y: anchorRect.top + anchorRect.height / 2 - canvasRect.top,
+    };
+    const anchorSize = { width: anchorRect.width, height: anchorRect.height };
+    const tooltipSize = { width: tooltip.offsetWidth, height: tooltip.offsetHeight };
+    const preferred = hoverTooltip.type === "center"
+      ? "above"
+      : nodePoint(hoverTooltip.index, visibleWords.length).x < 28
+        ? "right"
+        : nodePoint(hoverTooltip.index, visibleWords.length).x > 72
+          ? "left"
+          : nodePoint(hoverTooltip.index, visibleWords.length).y < 24
+            ? "below"
+            : "above";
+    const placements: HoverTooltipPosition["placement"][] = [preferred, "above", "below", "side", "right", "left"]
+      .filter((placement, index, all) => all.indexOf(placement) === index);
+    const controls = canvas.querySelector<HTMLElement>(".goi-map-zoom-controls")?.getBoundingClientRect();
+    const controlRect = controls && {
+      left: controls.left - canvasRect.left,
+      top: controls.top - canvasRect.top,
+      right: controls.right - canvasRect.left,
+      bottom: controls.bottom - canvasRect.top,
+    };
+    const otherNodes = Array.from(canvas.querySelectorAll<HTMLElement>(".goi-map-center, .goi-map-word-node"))
+      .filter((node) => node !== anchor)
+      .map((node) => {
+        const rect = node.getBoundingClientRect();
+        return {
+          left: rect.left - canvasRect.left,
+          top: rect.top - canvasRect.top,
+          right: rect.right - canvasRect.left,
+          bottom: rect.bottom - canvasRect.top,
+        };
+      });
+    const candidates = placements.map((placement, order) => {
+      const left = placement === "side"
+        ? anchorCenter.x + anchorSize.width / 2 + 8
+        : placement === "right"
+          ? anchorCenter.x - anchorSize.width / 2
+          : placement === "left"
+            ? anchorCenter.x + anchorSize.width / 2
+            : anchorCenter.x;
+      const top = placement === "below"
+        ? anchorCenter.y + anchorSize.height / 2 + 7
+        : placement === "side"
+          ? anchorCenter.y - anchorSize.height / 2
+          : anchorCenter.y - anchorSize.height / 2 - 7;
+      const rect = {
+        left: placement === "above" || placement === "below" ? left - tooltipSize.width / 2
+          : placement === "left" ? left - tooltipSize.width : left,
+        top: placement === "above" || placement === "right" || placement === "left" ? top - tooltipSize.height : top,
+        right: 0,
+        bottom: 0,
+      };
+      rect.right = rect.left + tooltipSize.width;
+      rect.bottom = rect.top + tooltipSize.height;
+      const overlapArea = (other: typeof rect) => Math.max(0, Math.min(rect.right, other.right) - Math.max(rect.left, other.left))
+        * Math.max(0, Math.min(rect.bottom, other.bottom) - Math.max(rect.top, other.top));
+      const controlsOverlap = controlRect ? overlapArea(controlRect) : 0;
+      const nodesOverlap = otherNodes.reduce((total, node) => total + overlapArea(node), 0);
+      const overflow = Math.max(0, -rect.left) + Math.max(0, -rect.top)
+        + Math.max(0, rect.right - canvasRect.width) + Math.max(0, rect.bottom - canvasRect.height);
+      return { placement, left, top, score: controlsOverlap * 10000 + nodesOverlap * 10 + overflow * 1000 + order / 100 };
+    }).sort((a, b) => a.score - b.score)[0];
+
+    setHoverTooltipPosition(candidates
+      ? { left: candidates.left, top: candidates.top, placement: candidates.placement }
+      : null);
+  }, [hoverTooltip, isMobileLayout, pan, zoom, geometry.width, geometry.height, useEllipses, visibleWords]);
 
   const centerMeaning = kanji.meanings.vi[0] || kanji.meanings.viDraft?.[0] || "";
   const previewGroup = selection?.type === "word" ? visibleWords.find((group) => group.label === selection.label) : undefined;
@@ -333,13 +441,16 @@ export function KanjiVocabMap({
                 setSelection((current) => current?.type === "center" ? null : { type: "center" });
               }
             }}
+            onPointerEnter={(event) => {
+              if (!isMobileLayout && event.pointerType === "mouse") setHoverTooltip({ type: "center" });
+            }}
+            onPointerLeave={handleHoverTooltipLeave}
+            onFocus={() => {
+              if (!isMobileLayout) setHoverTooltip({ type: "center" });
+            }}
+            onBlur={() => setHoverTooltip(null)}
           >
             <span className="goi-map-center-circle">{kanji.character}</span>
-            <span className="goi-map-center-tooltip" role="tooltip">
-              <strong>{formatHanViet(kanji.hanViet, "Chưa có Hán Việt")}</strong>
-              <span>{kanji.readings.on[0] || kanji.readings.kun[0] || "Chưa có cách đọc"}</span>
-              <small>{centerMeaning || "Chưa có nghĩa"}</small>
-            </span>
           </div>
 
           {visibleWords.map((word, index) => {
@@ -361,20 +472,19 @@ export function KanjiVocabMap({
                 className={`goi-map-word-node is-${tone}${useEllipses ? " is-many" : " is-few"} ${tooltipPlacement}`}
                 style={{ left: `${point.x}%`, top: `${point.y}%` }}
                 onClick={() => selectWordGroup(word)}
+                onPointerEnter={(event) => {
+                  if (!isMobileLayout && event.pointerType === "mouse") setHoverTooltip({ type: "word", index });
+                }}
+                onPointerLeave={handleHoverTooltipLeave}
+                onFocus={() => {
+                  if (!isMobileLayout) setHoverTooltip({ type: "word", index });
+                }}
+                onBlur={() => setHoverTooltip(null)}
                 aria-expanded={isMobileLayout || word.cards.length > 1 ? isSelected : undefined}
                 aria-label={accessibleLabel}
               >
                 <span className={`goi-map-word-shape length-${Math.min(length, 4)}`} style={{ animationDelay: `${index * 0.18}s` }}>
                   <strong>{word.label}</strong>
-                </span>
-                <span className="goi-map-tooltip" aria-hidden="true">
-                  {word.cards.map((card) => (
-                    <span className="goi-map-tooltip-entry" key={card.id}>
-                      <strong>{card.word}</strong>
-                      <span>{card.reading || "Chưa có cách đọc"} · {formatHanViet(card.hanViet, "Chưa có Hán Việt")}</span>
-                      <small>{card.meaningVi.split(/[;；。]/)[0]?.trim() || "Chưa có nghĩa"}</small>
-                    </span>
-                  ))}
                 </span>
               </button>
             );
@@ -391,6 +501,31 @@ export function KanjiVocabMap({
               <Focus size={14} /> Căn giữa
             </button>
           </div>
+          {!isMobileLayout && hoverTooltip && (
+            <div className="goi-map-tooltip-layer">
+              <div
+                ref={hoverTooltipRef}
+                className={`goi-map-hover-tooltip is-${hoverTooltipPosition?.placement || "above"}`}
+                style={{ left: hoverTooltipPosition?.left ?? 0, top: hoverTooltipPosition?.top ?? 0 }}
+                aria-hidden="true"
+                onPointerLeave={handleHoverTooltipLeave}
+              >
+                {hoverTooltip.type === "center" ? (
+                  <>
+                    <strong>{formatHanViet(kanji.hanViet, "Chưa có Hán Việt")}</strong>
+                    <span>{kanji.readings.on[0] || kanji.readings.kun[0] || "Chưa có cách đọc"}</span>
+                    <small>{centerMeaning || "Chưa có nghĩa"}</small>
+                  </>
+                ) : visibleWords[hoverTooltip.index]?.cards.map((card) => (
+                  <span className="goi-map-tooltip-entry" key={card.id}>
+                    <strong>{card.word}</strong>
+                    <span>{card.reading || "Chưa có cách đọc"} · {formatHanViet(card.hanViet, "Chưa có Hán Việt")}</span>
+                    <small>{card.meaningVi.split(/[;；。]/)[0]?.trim() || "Chưa có nghĩa"}</small>
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
         {selection && (
           <div

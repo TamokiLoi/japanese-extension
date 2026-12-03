@@ -63,6 +63,9 @@ export function KanjiStrokeWritingPoc({ kanji }: Props) {
         }
         const loaded = pathData.map((d, index) => ({ number: index + 1, d }));
         setStrokes(loaded);
+        setActiveStroke(-1);
+        setMode("watch");
+        setPlaying(true);
         setStrokeStatus("ready");
       })
       .catch(() => {
@@ -136,7 +139,7 @@ export function KanjiStrokeWritingPoc({ kanji }: Props) {
         <span className="kanji-stroke-toggle-icon"><BookOpenCheck size={16} /></span>
         <span className="kanji-stroke-toggle-copy">
           <strong>Cách viết Kanji</strong>
-          <small>{kanji.strokeCount ? `${kanji.strokeCount} nét` : "Xem thứ tự nét và tập viết"} · chạm để mở</small>
+          <small>{kanji.strokeCount ? `${kanji.strokeCount} nét` : "Xem thứ tự nét và tập viết"} · mở để tự chạy</small>
         </span>
         <ChevronDown className={expanded ? "is-expanded" : ""} size={18} />
       </button>
