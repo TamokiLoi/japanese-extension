@@ -1,4 +1,5 @@
 import { storageGet, storageSet } from "../platform/storage";
+import { recordStudyDay } from "./progressState.ts";
 
 export type JlptQuestionPracticeStatus = "correct" | "wrong";
 
@@ -37,6 +38,7 @@ export async function recordJlptQuestionPracticeAnswer(
     answeredAt: Date.now(),
   };
   await updateProgress((progress) => ({ ...progress, [questionId]: attempt }));
+  await recordStudyDay();
   return attempt;
 }
 
@@ -58,8 +60,10 @@ export async function saveJlptQuestionPracticeSelection(selection: JlptQuestionP
 
 export interface JlptQuestionStudyFilters {
   source: string;
-  questionType: string;
-  examId: string;
+  questionType?: string;
+  examId?: string;
+  questionTypes?: string[];
+  examIds?: string[];
 }
 
 function studyFiltersKey(bank: string): string {

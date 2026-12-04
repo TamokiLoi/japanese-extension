@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ChevronLeft, ChevronRight, RotateCcw, BookOpenText } from "lucide-react";
+import { ArrowLeft, BookOpenText, ChevronDown, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { ALL_EXAMS } from "../../popup/dethiCatalog.ts";
 import { N3_PREDICTION_EXAM, N3_PREDICTION_PROGRESS_KEYS, N3_PREDICTION_SOURCE } from "../../popup/n3Prediction2026.ts";
 import {
@@ -99,11 +99,106 @@ function shuffled<T>(items: readonly T[]): T[] {
   return result;
 }
 
-function matchesBankType(question: DeThiQuestion, type: string): boolean {
+function matchesBankType(question: DeThiQuestion, types: string[]): boolean {
+  if (!types.length) return false;
+  if (types.includes("all")) return true;
   const group = groupNumber(question);
-  if (type === "all") return true;
-  if (type === "kanji") return group === 1 || group === 2;
-  return String(group) === type;
+  return types.some((type) => type === "kanji" ? group === 1 || group === 2 : String(group) === type);
+}
+
+function toggleMultiFilter(current: string[], value: string, allValue: string, availableValues: string[]): string[] {
+  if (value === allValue) return current.includes(allValue) ? [] : [allValue];
+  if (current.includes(allValue)) return availableValues.filter((item) => item !== value);
+  const next = current.includes(value) ? current.filter((item) => item !== value) : [...current, value];
+  return next.length === availableValues.length ? [allValue] : next;
+}
+
+function MultiSelectFilter({
+  label,
+  allValue,
+  allLabel,
+  pluralLabel,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  allValue: string;
+  allLabel: string;
+  pluralLabel: string;
+  options: Array<{ value: string; label: string }>;
+  value: string[];
+  onChange: (value: string[]) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const allSelected = value.includes(allValue);
+  const selectedLabels = options.filter((option) => value.includes(option.value)).map((option) => option.label);
+  const summary = allSelected
+    ? allLabel
+    : selectedLabels.length === 0
+      ? "Chưa chọn"
+      : selectedLabels.length === 1
+        ? selectedLabels[0]
+        : `${selectedLabels.length} ${pluralLabel} đã chọn`;
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (event.target instanceof Node && !containerRef.current?.contains(event.target)) setOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutsidePointer, true);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsidePointer, true);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
+
+  const availableValues = options.map((option) => option.value);
+  return (
+    <div ref={containerRef} className="relative">
+      <div className="text-xs font-semibold text-neutral-500">{label}</div>
+      <button
+        type="button"
+        aria-label={`${label}: ${summary}`}
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+        className={`mt-1.5 flex h-11 w-full items-center justify-between gap-2 rounded-xl border bg-white px-3 text-left text-sm font-medium text-neutral-800 outline-none hover:bg-neutral-50 focus-visible:border-rose-300 focus-visible:ring-3 focus-visible:ring-rose-500/20 ${open ? "border-rose-300 ring-3 ring-rose-500/20" : "border-neutral-200"}`}
+      >
+        <span className="truncate">{summary}</span>
+        <ChevronDown size={16} className={`shrink-0 text-neutral-400 transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open ? (
+        <div className="absolute inset-x-0 top-full z-40 mt-1 max-h-72 overflow-y-auto rounded-xl border border-neutral-200 bg-white p-1.5 shadow-xl">
+          <label className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-neutral-700 hover:bg-rose-50">
+            <input
+              type="checkbox"
+              checked={allSelected}
+              onChange={() => onChange(toggleMultiFilter(value, allValue, allValue, availableValues))}
+              className="size-4 rounded accent-rose-500"
+            />
+            <span>{allLabel}</span>
+          </label>
+          <div className="my-1 border-t border-neutral-100" />
+          {options.map((option) => (
+            <label key={option.value} className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-neutral-700 hover:bg-neutral-50">
+              <input
+                type="checkbox"
+                checked={allSelected || value.includes(option.value)}
+                onChange={() => onChange(toggleMultiFilter(value, option.value, allValue, availableValues))}
+                className="size-4 rounded accent-rose-500"
+              />
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
 }
 
 function findStudyPassage({ paper, paperIndex, question }: PracticeQuestion) {
@@ -283,9 +378,10 @@ export function JlptQuestionStudyScreen({
   const [source, setSource] = useState(initialSource);
   const [category, setCategory] = useState<QuestionCategory>(initialCategory);
   const [examId, setExamId] = useState(initialExam);
+  const [bankExamIds, setBankExamIds] = useState<string[]>([ALL_TERMS]);
   const [selectedQuestionId, setSelectedQuestionId] = useState<string | null>(initialItem?.key ?? null);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-  const [bankType, setBankType] = useState("all");
+  const [bankTypes, setBankTypes] = useState<string[]>(["all"]);
   const [page, setPage] = useState(0);
   const [bankSession, setBankSession] = useState<PracticeQuestion[]>([]);
   const [roundAnswers, setRoundAnswers] = useState<JlptQuestionPracticeProgress | null>(null);
@@ -323,15 +419,28 @@ export function JlptQuestionStudyScreen({
         const matchingSets = catalog.filter((set) =>
           (validSource === ALL_SOURCES || set.exam.source === validSource) && set[bankCategory].length > 0,
         );
-        const validExamId = bankFilters.examId === ALL_TERMS || matchingSets.some((set) => set.exam.id === bankFilters.examId)
-          ? bankFilters.examId
-          : ALL_TERMS;
-        const validQuestionType = config?.types.some((type) => type.value === bankFilters.questionType)
-          ? bankFilters.questionType
-          : "all";
+        const savedExamIds = bankFilters.examIds ?? [bankFilters.examId ?? ALL_TERMS];
+        const validExamIds = savedExamIds.filter((id) => id === ALL_TERMS || matchingSets.some((set) => set.exam.id === id));
+        const restoredExamIds = savedExamIds.includes(ALL_TERMS)
+          ? [ALL_TERMS]
+          : savedExamIds.length === 0
+            ? []
+            : validExamIds.length === matchingSets.length && matchingSets.length > 0
+              ? [ALL_TERMS]
+              : validExamIds.length > 0 ? validExamIds : [ALL_TERMS];
+        const availableTypes = config?.types.map((type) => type.value) ?? [];
+        const savedTypes = bankFilters.questionTypes ?? [bankFilters.questionType ?? "all"];
+        const validTypes = savedTypes.filter((type) => availableTypes.includes(type));
+        const restoredTypes = savedTypes.includes("all")
+          ? ["all"]
+          : savedTypes.length === 0
+            ? []
+            : validTypes.length === availableTypes.filter((type) => type !== "all").length && validTypes.length > 0
+              ? ["all"]
+              : validTypes.length > 0 ? validTypes : ["all"];
         setSource(validSource);
-        setExamId(validExamId);
-        setBankType(validQuestionType);
+        setBankExamIds(restoredExamIds);
+        setBankTypes(restoredTypes);
       } else if (!isBank && !targetId && selection) {
         const restoredExam = selection.examId ? catalog.find((set) => set.exam.id === selection.examId) : undefined;
         const restoredCategory = selection.category === "goi" || selection.category === "grammar" ? selection.category : undefined;
@@ -351,11 +460,11 @@ export function JlptQuestionStudyScreen({
   useEffect(() => {
     if (!selectionRestored || targetId) return;
     if (isBank) {
-      if (bank) saveJlptQuestionStudyFilters(bank, { source, questionType: bankType, examId });
+      if (bank) saveJlptQuestionStudyFilters(bank, { source, questionTypes: bankTypes, examIds: bankExamIds });
       return;
     }
     saveJlptQuestionPracticeSelection({ source, category, examId });
-  }, [source, category, examId, bankType, selectionRestored, isBank, bank, targetId]);
+  }, [source, category, examId, bankTypes, bankExamIds, selectionRestored, isBank, bank, targetId]);
 
   useEffect(() => {
     onCurrentItemChange?.(selectedQuestionId ?? undefined);
@@ -372,13 +481,13 @@ export function JlptQuestionStudyScreen({
   );
   const examOptions = examsForSource.map((set) => ({ value: set.exam.id, label: set.exam.examLabel }));
   const selectedExam = examsForSource.find((set) => set.exam.id === examId) ?? examsForSource[0];
-  const selectedBankExams = isBank ? examsForSource.filter((set) => examId === ALL_TERMS || set.exam.id === examId) : [];
+  const selectedBankExams = isBank ? examsForSource.filter((set) => bankExamIds.includes(ALL_TERMS) || bankExamIds.includes(set.exam.id)) : [];
   const allExamsLabel = source === "cac-nam" ? "Tất cả kỳ thi" : "Tất cả đề";
   const questions = isBank
     ? (() => {
       const selected = selectedBankExams
         .flatMap((set) => set[bankCategory])
-        .filter((item) => matchesBankType(item.question, bankType));
+        .filter((item) => matchesBankType(item.question, bankTypes));
       if (source !== ALL_SOURCES || bank !== "n3-goi") return selected;
       const existingKeys = new Set(selected.filter((item) => item.exam.source !== N3_PREDICTION_SOURCE).map((item) => item.key));
       return selected.filter((item) => item.exam.source !== N3_PREDICTION_SOURCE || !existingKeys.has(item.key));
@@ -539,7 +648,8 @@ export function JlptQuestionStudyScreen({
   function changeSource(nextSource: string) {
     const nextExam = isBank ? undefined : catalog.find((set) => set.exam.source === nextSource && set[category].length > 0);
     setSource(nextSource);
-    setExamId(isBank ? ALL_TERMS : nextExam?.exam.id ?? "");
+    if (isBank) setBankExamIds([ALL_TERMS]);
+    else setExamId(nextExam?.exam.id ?? "");
     setSelectedQuestionId(null);
     setPage(0);
     setStatusFilter("all");
@@ -547,6 +657,20 @@ export function JlptQuestionStudyScreen({
 
   function changeExam(nextExamId: string) {
     setExamId(nextExamId);
+    setSelectedQuestionId(null);
+    setPage(0);
+    setStatusFilter("all");
+  }
+
+  function changeBankExamIds(nextExamIds: string[]) {
+    setBankExamIds(nextExamIds);
+    setSelectedQuestionId(null);
+    setPage(0);
+    setStatusFilter("all");
+  }
+
+  function changeBankTypes(nextTypes: string[]) {
+    setBankTypes(nextTypes);
     setSelectedQuestionId(null);
     setPage(0);
     setStatusFilter("all");
@@ -597,37 +721,40 @@ export function JlptQuestionStudyScreen({
           </Select>
         </div>
         {config ? (
-          <div>
-            <div className="text-xs font-semibold text-neutral-500">Dạng câu hỏi</div>
-            <Select items={config.types} value={bankType} onValueChange={(value) => {
-              if (value === null) return;
-              setBankType(value);
-              setPage(0);
-            }}>
-              <SelectTrigger aria-label={`Dạng câu hỏi ${config.title}`} className="mt-1.5 h-11 w-full rounded-xl px-3 text-left font-medium shadow-none">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {config.types.map((type) => <SelectItem key={type.value} value={type.value}>{type.label}</SelectItem>)}
-              </SelectContent>
-            </Select>
-          </div>
+          <MultiSelectFilter
+            label="Dạng câu hỏi"
+            allValue="all"
+            allLabel="Tất cả dạng"
+            pluralLabel="dạng"
+            options={config.types.filter((type) => type.value !== "all")}
+            value={bankTypes}
+            onChange={changeBankTypes}
+          />
         ) : null}
         <div>
-          <div className="text-xs font-semibold text-neutral-500">{isBank && source === "cac-nam" ? "Kỳ thi" : "Kỳ thi / bộ đề"}</div>
-          <Select
-            items={isBank ? [{ value: ALL_TERMS, label: allExamsLabel }, ...examOptions] : examOptions}
-            value={isBank ? examId : selectedExam?.exam.id ?? ""}
-            onValueChange={(value) => value !== null && changeExam(value)}
-          >
-            <SelectTrigger aria-label="Chọn kỳ thi hoặc bộ đề JLPT" className="mt-1.5 h-11 w-full rounded-xl px-3 text-left font-medium shadow-none">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {isBank ? <SelectItem value={ALL_TERMS}>{allExamsLabel}</SelectItem> : null}
-              {examsForSource.map((set) => <SelectItem key={set.exam.id} value={set.exam.id}>{set.exam.examLabel}</SelectItem>)}
-            </SelectContent>
-          </Select>
+          {isBank ? (
+            <MultiSelectFilter
+              label={source === "cac-nam" ? "Kỳ thi" : "Bộ đề"}
+              allValue={ALL_TERMS}
+              allLabel={allExamsLabel}
+              pluralLabel={source === "cac-nam" ? "kỳ thi" : "bộ đề"}
+              options={examOptions}
+              value={bankExamIds}
+              onChange={changeBankExamIds}
+            />
+          ) : (
+            <>
+              <div className="text-xs font-semibold text-neutral-500">Kỳ thi / bộ đề</div>
+              <Select items={examOptions} value={selectedExam?.exam.id ?? ""} onValueChange={(value) => value !== null && changeExam(value)}>
+                <SelectTrigger aria-label="Chọn kỳ thi hoặc bộ đề JLPT" className="mt-1.5 h-11 w-full rounded-xl px-3 text-left font-medium shadow-none">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {examsForSource.map((set) => <SelectItem key={set.exam.id} value={set.exam.id}>{set.exam.examLabel}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </>
+          )}
         </div>
       </div>
       {!isBank ? <p className="mt-1 text-xs text-neutral-400">Hai lựa chọn này chỉ lọc danh sách ôn Goi và Bunpo bên dưới.</p> : null}
