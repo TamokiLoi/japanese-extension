@@ -19,7 +19,13 @@
       "underline": "冷えて",
       "correctIndex": 1,
       "questionVi": "Vì đồ uống vẫn chưa lạnh, xin vui lòng đợi thêm một chút nữa.",
-      "explanation": "Từ gạch dưới là 冷えて, đọc theo ngữ cảnh là ひえて, mang nghĩa là trở nên lạnh / nguội đi (đối với đồ ăn, thức uống)."
+      "explanation": "Từ gạch dưới là 冷えて, đọc theo ngữ cảnh là ひえて, mang nghĩa là trở nên lạnh / nguội đi (đối với đồ ăn, thức uống).",
+      "optionExplanations": [
+        "Sai vì もえて là 燃えて (cháy), không phù hợp với ngữ cảnh đồ uống chưa lạnh.",
+        "Đúng vì 冷えて đọc là ひえて, mang nghĩa đồ ăn thức uống trở nên mát hoặc lạnh.",
+        "Sai vì にえて là 煮えて (nấu chín / nhừ), trái ngược với nghĩa chưa lạnh.",
+        "Sai vì うえて là 飢えて (đói khát) hoặc 植えて (trồng cây), không dùng cho trạng thái của đồ uống."
+      ]
     },
     {
       "number": 100,
@@ -33,7 +39,13 @@
       "underline": "早退",
       "correctIndex": 2,
       "questionVi": "Vì tình trạng cơ thể không được tốt lắm nên tôi đã về sớm.",
-      "explanation": "Từ gạch dưới là 早退, đọc theo âm Hán-Nhật là そうたい, mang nghĩa là về sớm (khỏi cơ quan, trường học)."
+      "explanation": "Từ gạch dưới là 早退, đọc theo âm Hán-Nhật là そうたい, mang nghĩa là về sớm (khỏi cơ quan, trường học).",
+      "optionExplanations": [
+        "Sai vì cách đọc そうてい không phải là âm đọc chính xác của từ 早退.",
+        "Sai vì âm mủm/biến âm ぞうたい không đúng với cách phát âm của từ này.",
+        "Đúng vì 早退 được đọc chuẩn xác theo âm Hán-Nhật là そうたい (về sớm).",
+        "Sai vì cách đọc ぞうてい không tồn tại cho từ 早退."
+      ]
     },
     {
       "number": 101,
@@ -47,7 +59,13 @@
       "underline": "下線",
       "correctIndex": 3,
       "questionVi": "Xin hãy gạch chân dưới những từ quan trọng.",
-      "explanation": "Từ gạch dưới là 下線, đọc theo âm Hán-Nhật là かせん, mang nghĩa là gạch dưới (đường kẻ dưới chữ)."
+      "explanation": "Từ gạch dưới là 下線, đọc theo âm Hán-Nhật là かせん, mang nghĩa là gạch dưới (đường kẻ dưới chữ).",
+      "optionExplanations": [
+        "Sai vì cách đọc げぜん không đúng với quy tắc phát âm Hán-Nhật của từ 下線.",
+        "Sai vì かぜん là cách đọc sai âm tiết của từ này.",
+        "Sai vì げせん không đúng với từ chỉ đường kẻ chân chữ.",
+        "Đúng vì 下線 đọc chuẩn xác theo âm Hán-Nhật là かせん (gạch dưới)."
+      ]
     },
     {
       "number": 102,
@@ -61,7 +79,13 @@
       "underline": "転んだ",
       "correctIndex": 2,
       "questionVi": "Hình như lúc bị ngã tôi đã làm vỡ nó mất rồi.",
-      "explanation": "Từ gạch dưới là 転んだ, đọc theo ngữ cảnh là ころんだ, mang nghĩa là ngã, té ngã."
+      "explanation": "Từ gạch dưới là 転んだ, đọc theo ngữ cảnh là ころんだ, mang nghĩa là ngã, té ngã.",
+      "optionExplanations": [
+        "Sai vì はこんだ là 運んだ (vận chuyển, khuân vác), không phù hợp với tình huống ngã.",
+        "Sai vì ふんだ là 踏んだ (dẫm, đạp lên), sai nghĩa so với câu.",
+        "Đúng vì 転んだ đọc là ころんだ, mang nghĩa bị ngã hoặc té.",
+        "Sai vì つつんだ là 包んだ (bọc, gói), không liên quan đến hành động ngã."
+      ]
     },
     {
       "number": 103,
@@ -75,7 +99,13 @@
       "underline": "主要",
       "correctIndex": 0,
       "questionVi": "Chủ đề chính của bài giảng ngày hôm nay có hai cái.",
-      "explanation": "Từ gạch dưới là 主要, đọc theo âm Hán-Nhật là しゅよう, mang nghĩa là chủ yếu, quan trọng nhất."
+      "explanation": "Từ gạch dưới là 主要, đọc theo âm Hán-Nhật là しゅよう, mang nghĩa là chủ yếu, quan trọng nhất.",
+      "optionExplanations": [
+        "Đúng vì 主要 đọc chuẩn xác theo âm Hán-Nhật là しゅよう (chính, chủ yếu).",
+        "Sai vì âm じゅよう là cách đọc sai, dễ nhầm với từ khác như 需要 (nhu cầu).",
+        "Sai vì しゅよ thiếu âm tiết kéo dài ở phần sau.",
+        "Sai vì じゅよ vừa sai âm đầu vừa sai âm đuôi."
+      ]
     },
     {
       "number": 104,
@@ -89,7 +119,13 @@
       "underline": "過去",
       "correctIndex": 0,
       "questionVi": "Ngay cả bây giờ, thỉnh thoảng tôi vẫn nhớ về chuyện quá khứ.",
-      "explanation": "Từ gạch dưới là 過去, đọc theo âm Hán-Nhật là かこ, mang nghĩa là quá khứ, thời gian trước đây."
+      "explanation": "Từ gạch dưới là 過去, đọc theo âm Hán-Nhật là かこ, mang nghĩa là quá khứ, thời gian trước đây.",
+      "optionExplanations": [
+        "Đáp án đúng là かこ, đây là cách đọc chính xác của từ 過去 mang nghĩa là quá khứ.",
+        "Cách đọc かきょ không phải là cách đọc đúng của từ 過去 trong ngữ cảnh này.",
+        "Cách đọc かこう không chính xác cho từ 過去, dù có những từ khác đọc là かこう.",
+        "Cách đọc かきょう không phù hợp với chữ Hán 過去."
+      ]
     },
     {
       "number": 105,
@@ -103,7 +139,13 @@
       "underline": "直接",
       "correctIndex": 2,
       "questionVi": "Tôi đã nói chuyện trực tiếp với Trưởng phòng Nakamura.",
-      "explanation": "Từ gạch dưới là 直接, đọc theo âm Hán-Nhật là ちょくせつ, mang nghĩa là trực tiếp."
+      "explanation": "Từ gạch dưới là 直接, đọc theo âm Hán-Nhật là ちょくせつ, mang nghĩa là trực tiếp.",
+      "optionExplanations": [
+        "Cách đọc ちょくぜつ không chính xác cho từ 直接 trong tiếng Nhật.",
+        "Cách đọc ちょうせつ thường dùng cho chữ Hán 調節 (điều tiết), không hợp với 直接.",
+        "Đáp án đúng là ちょくせつ, đây là cách đọc chuẩn xác của từ 直接 mang nghĩa là trực tiếp.",
+        "Cách đọc ちょうぜつ không phải là cách đọc đúng của từ 直接."
+      ]
     },
     {
       "number": 106,
@@ -117,7 +159,13 @@
       "underline": "燃えません",
       "correctIndex": 3,
       "questionVi": "Cái này không cháy ngay được đâu.",
-      "explanation": "Từ gạch dưới là 燃えません, đọc theo ngữ cảnh là もえません, mang nghĩa là cháy (thể phủ định của 燃える)."
+      "explanation": "Từ gạch dưới là 燃えません, đọc theo ngữ cảnh là もえません, mang nghĩa là cháy (thể phủ định của 燃える).",
+      "optionExplanations": [
+        "Động từ にえません (煮えません) có nghĩa là được nấu chín, không phù hợp với nghĩa cháy.",
+        "Động từ ひえません (冷えません) có nghĩa là bị lạnh đi, không khớp với ngữ cảnh này.",
+        "Động từ きえません (消えません) có nghĩa là tắt hoặc biến mất, không phải là cháy.",
+        "Đáp án đúng là もえません, dạng phủ định của 燃える mang nghĩa là cháy."
+      ]
     },
     {
       "number": 107,
@@ -131,7 +179,13 @@
       "underline": "位置",
       "correctIndex": 3,
       "questionVi": "Xin hãy đỗ xe ở vị trí này.",
-      "explanation": "Từ gạch dưới là 位置, đọc theo âm Hán-Nhật là いち, mang nghĩa là vị trí."
+      "explanation": "Từ gạch dưới là 位置, đọc theo âm Hán-Nhật là いち, mang nghĩa là vị trí.",
+      "optionExplanations": [
+        "Cách đọc とじ không đúng cho chữ Hán 位置.",
+        "Cách đọc いじ thường dùng cho chữ Hán 維持 (duy trì) hoặc 意志 (ý chí), không phải 位置.",
+        "Cách đọc とち thường dùng cho 土地 (đất đai), không phù hợp ở đây.",
+        "Đáp án đúng là いち, đây là cách đọc chính xác của từ 位置 mang nghĩa là vị trí."
+      ]
     },
     {
       "number": 108,
@@ -145,7 +199,13 @@
       "underline": "計算",
       "correctIndex": 2,
       "questionVi": "Tôi đã làm xong phép tính nên hãy xem giúp tôi nhé.",
-      "explanation": "Từ gạch dưới là 計算, đọc theo âm Hán-Nhật là けいさん, mang nghĩa là tính toán."
+      "explanation": "Từ gạch dưới là 計算, đọc theo âm Hán-Nhật là けいさん, mang nghĩa là tính toán.",
+      "optionExplanations": [
+        "Cách đọc けいかく tương ứng với chữ Hán 計画 (kế hoạch), không phải 計算.",
+        "Cách đọc けいざん phát âm không chuẩn xác cho từ 計算 trong tiếng Nhật.",
+        "Đáp án đúng là けいさん, đây là cách đọc chính xác của từ 計算 mang nghĩa là tính toán.",
+        "Cách đọc けいがく không tồn tại cho từ 計算."
+      ]
     },
     {
       "number": 109,
@@ -159,7 +219,13 @@
       "underline": "回して",
       "correctIndex": 0,
       "questionVi": "Vì dùng máy tính suốt nên tôi đã mỏi, bèn cử động cánh tay.",
-      "explanation": "Từ \"回して\" đọc là \"まわして\", nghĩa là quay, xoay hoặc cử động tròn. Trong ngữ cảnh này là xoay cánh tay để giảm mỏi."
+      "explanation": "Từ \"回して\" đọc là \"まわして\", nghĩa là quay, xoay hoặc cử động tròn. Trong ngữ cảnh này là xoay cánh tay để giảm mỏi.",
+      "optionExplanations": [
+        "Đáp án đúng là まわして, mang nghĩa là quay hoặc xoay tròn cánh tay để giảm mỏi.",
+        "Động từ おして (押して) có nghĩa là ấn hoặc đẩy, không phù hợp với hành động xoay tay.",
+        "Động từ おろして (下ろして/降ろして) có nghĩa là hạ xuống, không khớp với ngữ cảnh.",
+        "Động từ のばして (伸ばして) có nghĩa là duỗi ra, mặc dù có thể dùng khi mỏi nhưng không khớp với từ 回して trong câu."
+      ]
     },
     {
       "number": 110,
@@ -173,7 +239,13 @@
       "underline": "禁煙",
       "correctIndex": 3,
       "questionVi": "Ở đây là khu vực cấm hút thuốc.",
-      "explanation": "Từ \"禁煙\" đọc là \"きんえん\", nghĩa là cấm hút thuốc. Âm ghép gồm \"禁\" (きん - cấm) và \"煙\" (えん - khói/thuốc)."
+      "explanation": "Từ \"禁煙\" đọc là \"きんえん\", nghĩa là cấm hút thuốc. Âm ghép gồm \"禁\" (きん - cấm) và \"煙\" (えん - khói/thuốc).",
+      "optionExplanations": [
+        "Phương án きねん là cách đọc sai âm Hán Việt của từ này và không có nghĩa trong ngữ cảnh này.",
+        "Phương án きえん không đúng vì phát âm này không tồn tại cho từ 禁煙.",
+        "Phương án きんねん có âm đọc giống nhưng nghĩa là cận niên (những năm gần đây), không phù hợp với chữ 禁.",
+        "Phương án きんえん là đáp án đúng, được ghép từ 禁 (きん) và 煙 (えん) mang nghĩa cấm hút thuốc."
+      ]
     },
     {
       "number": 111,
@@ -187,7 +259,13 @@
       "underline": "結んで",
       "correctIndex": 1,
       "questionVi": "Xin hãy thắt (buộc) cho thật đẹp.",
-      "explanation": "Từ \"結んで\" đọc là \"むすんで\", nghĩa là buộc, thắt hoặc kết nối."
+      "explanation": "Từ \"結んで\" đọc là \"むすんで\", nghĩa là buộc, thắt hoặc kết nối.",
+      "optionExplanations": [
+        "Phương án たたんで là thểTE của たたむ mang nghĩa gấp gọn quần áo, giấy tờ, không phù hợp với ngữ cảnh thắt hoặc buộc.",
+        "Phương án むすんで là đáp án đúng, là thểTE của むすぶ mang nghĩa buộc, thắt hoặc kết nối.",
+        "Phương án つつんで là thểTE của つつむ mang nghĩa gói, bọc, không phải là thắt lại.",
+        "Phương án ならんで là thểTE của ならぶ mang nghĩa xếp hàng, không khớp với ý nghĩa của câu."
+      ]
     },
     {
       "number": 112,
@@ -201,7 +279,13 @@
       "underline": "手術",
       "correctIndex": 0,
       "questionVi": "Không cần phẫu thuật cũng sẽ khỏi bệnh nên bạn hãy yên tâm nhé.",
-      "explanation": "Từ \"手術\" đọc là \"しゅじゅつ\", nghĩa là phẫu thuật. Âm ghép gồm \"手\" (しゅ) và \"術\" (じゅつ)."
+      "explanation": "Từ \"手術\" đọc là \"しゅじゅつ\", nghĩa là phẫu thuật. Âm ghép gồm \"手\" (しゅ) và \"術\" (じゅつ).",
+      "optionExplanations": [
+        "Phương án しゅじゅつ là đáp án đúng, là cách đọc chuẩn của từ 手術 chỉ việc phẫu thuật y tế.",
+        "Phương án てじゅつ không phải là cách đọc đúng của từ này trong tiếng Nhật.",
+        "Phương án しゅしゅつ bị biến âm sai ở phần sau, không tồn tại trong từ vựng.",
+        "Phương án てしゅつ là cách đọc sai âm On-yomi của chữ Hán trong từ này."
+      ]
     },
     {
       "number": 113,
@@ -215,7 +299,13 @@
       "underline": "塩",
       "correctIndex": 2,
       "questionVi": "Muối thì ở trong nhà bếp.",
-      "explanation": "Từ \"塩\" đọc là \"しお\", nghĩa là muối ăn."
+      "explanation": "Từ \"塩\" đọc là \"しお\", nghĩa là muối ăn.",
+      "optionExplanations": [
+        "Phương án あぶら có nghĩa là dầu ăn, không phù hợp với chữ Hán 塩 chỉ gia vị mặn.",
+        "Phương án まめ có nghĩa là đậu/hạt đậu, không phải là muối ăn.",
+        "Phương án しお là đáp án đúng, là từ chỉ muối ăn tương ứng với chữ Hán 塩.",
+        "Phương án こめ có nghĩa là gạo, không khớp với ngữ cảnh nhà bếp và loại gia vị này."
+      ]
     },
     {
       "number": 114,
@@ -229,7 +319,13 @@
       "underline": "命令",
       "correctIndex": 3,
       "questionVi": "Anh ấy đã ra lệnh cho con chó.",
-      "explanation": "Từ \"命令\" đọc là \"めいれい\", nghĩa là mệnh lệnh, ra lệnh. Âm ghép gồm \"命\" (めい) và \"令\" (れい)."
+      "explanation": "Từ \"命令\" đọc là \"めいれい\", nghĩa là mệnh lệnh, ra lệnh. Âm ghép gồm \"命\" (めい) và \"令\" (れい).",
+      "optionExplanations": [
+        "Phương án めれん là cách phát âm sai và không có nghĩa.",
+        "Phương án めいれん đọc sai âm tiết ở phía sau, không đúng quy tắc phát âm chữ Hán.",
+        "Phương án めれい bị thiếu âm kéo dài ở phần đầu, không chính xác.",
+        "Phương án めいれい là đáp án đúng, là cách đọc chuẩn của từ 命令 gồm 命 (めい) và 令 (れい)."
+      ]
     },
     {
       "number": 115,
@@ -243,7 +339,13 @@
       "underline": "恋しい",
       "correctIndex": 0,
       "questionVi": "Trong bức thư được viết những tâm tư nhớ nhung người mình yêu thương.",
-      "explanation": "Từ \"恋しい\" đọc là \"こいしい\", nghĩa là nhớ nhung, yêu thương, ao ước."
+      "explanation": "Từ \"恋しい\" đọc là \"こいしい\", nghĩa là nhớ nhung, yêu thương, ao ước.",
+      "optionExplanations": [
+        "Phương án こいしい là đáp án đúng, mang nghĩa nhớ nhung, yêu thương đối với người ở xa hoặc người mình yêu.",
+        "Phương án したしい có nghĩa là thân thiết, gần gũi, không diễn tả đúng cảm xúc mong nhớ sâu sắc trong câu.",
+        "Phương án なつかしい có nghĩa là hoài niệm, nhớ về quá khứ nhưng không diễn tả cảm giác luyến ái như 恋しい.",
+        "Phương án やさしい có nghĩa là hiền lành hoặc dễ dàng, không phù hợp với ngữ cảnh thể hiện tình cảm."
+      ]
     },
     {
       "number": 116,
@@ -257,7 +359,13 @@
       "underline": "機械",
       "correctIndex": 1,
       "questionVi": "Máy móc đã bị hỏng.",
-      "explanation": "Từ \"機械\" đọc là \"きかい\", nghĩa là máy móc, thiết bị. Âm ghép gồm \"機\" (き) và \"械\" (かい)."
+      "explanation": "Từ \"機械\" đọc là \"きかい\", nghĩa là máy móc, thiết bị. Âm ghép gồm \"機\" (き) và \"械\" (かい).",
+      "optionExplanations": [
+        "Lựa chọn \"ぎかい\" là cách đọc sai âm Hán Việt của từ này. Từ 機械 không đọc với âm đục ở phần đầu.",
+        "Đáp án đúng là \"きかい\", được ghép từ \"機\" (き) và \"械\" (かい) mang nghĩa là máy móc, thiết bị.",
+        "Lựa chọn \"きけい\" đọc sai phần âm đọc của chữ \"械\" và không tạo thành từ vựng có nghĩa trong ngữ cảnh này.",
+        "Lựa chọn \"ぎけい\" sai cả âm đầu lẫn âm tiết phía sau, không phải là cách đọc chuẩn của từ 機械."
+      ]
     },
     {
       "number": 117,
@@ -271,7 +379,13 @@
       "underline": "休日",
       "correctIndex": 1,
       "questionVi": "Tháng này có nhiều ngày nghỉ.",
-      "explanation": "Từ \"休日\" đọc là \"きゅうじつ\", nghĩa là ngày nghỉ. Âm ghép gồm \"休\" (きゅう) và \"日\" (じつ)."
+      "explanation": "Từ \"休日\" đọc là \"きゅうじつ\", nghĩa là ngày nghỉ. Âm ghép gồm \"休\" (きゅう) và \"日\" (じつ).",
+      "optionExplanations": [
+        "Lựa chọn \"しゅくじつ\" thường dùng cho các ngày lễ quốc gia (祝日), không phải cách đọc thông thường của 休日.",
+        "Đáp án đúng là \"きゅうじつ\", được ghép từ \"休\" (きゅう) và \"日\" (じつ) mang nghĩa là ngày nghỉ.",
+        "Lựa chọn \"きゅうにち\" đọc sai âm On-yomi của chữ \"日\" trong từ này. Người Nhật không đọc là にち ở đây.",
+        "Lựa chọn \"しゅくにち\" là cách đọc không tồn tại trong tiếng Nhật do ghép sai âm."
+      ]
     },
     {
       "number": 118,
@@ -285,7 +399,13 @@
       "underline": "部分",
       "correctIndex": 2,
       "questionVi": "Xin hãy xem kỹ phần này.",
-      "explanation": "Từ \"部分\" đọc là \"ぶぶん\", nghĩa là phần, bộ phận. Âm ghép gồm \"部\" (ぶ) và \"分\" (ぶん)."
+      "explanation": "Từ \"部分\" đọc là \"ぶぶん\", nghĩa là phần, bộ phận. Âm ghép gồm \"部\" (ぶ) và \"分\" (ぶん).",
+      "optionExplanations": [
+        "Lựa chọn \"ぶふん\" phát âm sai âm ghép của chữ \"分\", không biến âm thành ふん trong từ này.",
+        "Lựa chọn \"ぶうぶん\" kéo dài âm không đúng quy tắc phát âm chuẩn của từ 部分.",
+        "Đáp án đúng là \"ぶぶん\", kết hợp đúng giữa \"部\" (ぶ) và \"分\" (ぶん) để chỉ phần hoặc bộ phận.",
+        "Lựa chọn \"ぶうふん\" vừa kéo dài âm vừa đọc sai âm đục, không phải là cách đọc chuẩn."
+      ]
     },
     {
       "number": 119,
@@ -299,7 +419,13 @@
       "underline": "疑って",
       "correctIndex": 3,
       "questionVi": "Có vẻ như anh Ikeda đang nghi ngờ anh Kimura.",
-      "explanation": "Từ 「疑って」 đọc là 「うたがって」, mang nghĩa nghi ngờ, ngờ vực."
+      "explanation": "Từ 「疑って」 đọc là 「うたがって」, mang nghĩa nghi ngờ, ngờ vực.",
+      "optionExplanations": [
+        "Lựa chọn \"しかって\" là thể -te của động từ 叱る (mắng), không phù hợp với ngữ cảnh câu.",
+        "Lựa chọn \"こわがって\" là thể -te của 怖がる (sợ hãi), sai nghĩa so với từ gốc.",
+        "Lựa chọn \"きらって\" là thể -te của 嫌う (ghét), không đúng với chữ Hán 疑った.",
+        "Đáp án đúng là \"うたがって\", thể -te của 疑う mang nghĩa nghi ngờ, ngờ vực."
+      ]
     },
     {
       "number": 120,
@@ -313,7 +439,13 @@
       "underline": "得意",
       "correctIndex": 0,
       "questionVi": "Hình như anh Nakajima giỏi môn toán.",
-      "explanation": "Từ 「得意」 đọc là 「とくい」, mang nghĩa giỏi, thế mạnh."
+      "explanation": "Từ 「得意」 đọc là 「とくい」, mang nghĩa giỏi, thế mạnh.",
+      "optionExplanations": [
+        "Đáp án đúng là \"とくい\", đọc đúng âm On-yomi của từ 得意 mang nghĩa giỏi hoặc thế mạnh.",
+        "Lựa chọn \"とうい\" đọc thiếu âm tiết ở phần sau, không phải cách đọc của từ này.",
+        "Lựa chọn \"どくい\" đọc sai âm đục ở chữ cái đầu tiên, không chuẩn xác.",
+        "Lựa chọn \"どうい\" có thể nhầm lẫn với từ 同意 (đồng ý) nhưng sai nghĩa và cách đọc với 得意."
+      ]
     },
     {
       "number": 121,
@@ -327,7 +459,13 @@
       "underline": "卒業",
       "correctIndex": 1,
       "questionVi": "Con trai tôi sẽ tốt nghiệp vào năm sau.",
-      "explanation": "Từ 「卒業」 đọc là 「そつぎょう」, mang nghĩa tốt nghiệp."
+      "explanation": "Từ 「卒業」 đọc là 「そつぎょう」, mang nghĩa tốt nghiệp.",
+      "optionExplanations": [
+        "Lựa chọn \"さつきょう\" đọc sai hoàn toàn cả âm đầu lẫn âm tiết phía sau của từ 卒業.",
+        "Đáp án đúng là \"そつぎょう\", được đọc chuẩn xác theo âm Hán Nhật mang nghĩa tốt nghiệp.",
+        "Lựa chọn \"そつきょう\" phát âm sai âm tiết thứ hai, không biến âm thành きょう.",
+        "Lựa chọn \"さつぎょう\" đọc sai phần âm đầu của chữ 卒, không đúng quy tắc."
+      ]
     },
     {
       "number": 122,
@@ -341,7 +479,13 @@
       "underline": "相談",
       "correctIndex": 3,
       "questionVi": "Tôi đã bàn bạc với giáo viên về việc du học.",
-      "explanation": "Từ 「相談」 đọc là 「そうだん」, mang nghĩa thảo luận, trao đổi, tư vấn."
+      "explanation": "Từ 「相談」 đọc là 「そうだん」, mang nghĩa thảo luận, trao đổi, tư vấn.",
+      "optionExplanations": [
+        "Lựa chọn 1 sai vì \"しょうたん\" không phải là cách đọc đúng của từ kanji này.",
+        "Lựa chọn 2 sai vì \"しょうだん\" phát âm sai âm tiết đầu và trường âm.",
+        "Lựa chọn 3 sai vì \"そうたん\" phát âm sai âm tiết ở phần sau.",
+        "Lựa chọn 4 chính xác vì từ 相談 được đọc là そうだん, mang nghĩa thảo luận, trao đổi."
+      ]
     },
     {
       "number": 123,
@@ -355,7 +499,13 @@
       "underline": "確か",
       "correctIndex": 0,
       "questionVi": "Tôi chắc chắn đã cất vào trong cặp rồi.",
-      "explanation": "Từ 「確か」 đọc là 「たしか」, mang nghĩa đích thực, chắc chắn."
+      "explanation": "Từ 「確か」 đọc là 「たしか」, mang nghĩa đích thực, chắc chắn.",
+      "optionExplanations": [
+        "Lựa chọn 1 chính xác vì từ 確か được đọc là たしか, mang nghĩa đích thực, chắc chắn.",
+        "Lựa chọn 2 sai vì しずか dùng để chỉ tính từ tĩnh lặng, không phải cách đọc của từ này.",
+        "Lựa chọn 3 sai vì \"たじか\" biến đổi sai âm đọc.",
+        "Lựa chọn 4 sai vì \"しすか\" không tồn tại cách đọc này cho từ vựng trong câu."
+      ]
     },
     {
       "number": 124,
@@ -369,7 +519,13 @@
       "underline": "遊ぶ",
       "correctIndex": 1,
       "questionVi": "Có thể nghe thấy tiếng trẻ em đang chơi đùa.",
-      "explanation": "Từ 「遊ぶ」 đọc là 「あそぶ」, mang nghĩa chơi, vui chơi."
+      "explanation": "Từ 「遊ぶ」 đọc là 「あそぶ」, mang nghĩa chơi, vui chơi.",
+      "optionExplanations": [
+        "Lựa chọn 1 sai vì よぶ có nghĩa là gọi, không khớp với chữ Hán 遊.",
+        "Lựa chọn 2 chính xác vì từ 遊ぶ được đọc là あそぶ, mang nghĩa chơi, vui chơi.",
+        "Lựa chọn 3 sai vì まなぶ có nghĩa là học, dùng cho chữ Hán 学.",
+        "Lựa chọn 4 sai vì さけぶ có nghĩa là hét, gào, không khớp với nghĩa trong câu."
+      ]
     },
     {
       "number": 125,
@@ -383,7 +539,13 @@
       "underline": "制服",
       "correctIndex": 2,
       "questionVi": "Mọi nhân viên trong cửa hàng đều mặc đồng phục giống nhau.",
-      "explanation": "Từ 「制服」 đọc là 「せいふく」, mang nghĩa đồng phục."
+      "explanation": "Từ 「制服」 đọc là 「せいふく」, mang nghĩa đồng phục.",
+      "optionExplanations": [
+        "Lựa chọn 1 sai vì ようふく có nghĩa là âu phục, quần áo phương Tây.",
+        "Lựa chọn 2 sai vì \"せいふう\" phát âm sai phần đuôi so với chữ Hán 制服.",
+        "Lựa chọn 3 chính xác vì từ 制服 được đọc là せいふく, mang nghĩa đồng phục.",
+        "Lựa chọn 4 sai vì ようふう có nghĩa là kiểu phương Tây, không phải đồng phục."
+      ]
     },
     {
       "number": 126,
@@ -397,7 +559,13 @@
       "underline": "換えて",
       "correctIndex": 0,
       "questionVi": "Anh Suzuki đã đổi/thay giúp tôi.",
-      "explanation": "Từ 「換えて」 đọc là 「かえて」, mang nghĩa đổi, thay thế."
+      "explanation": "Từ 「換えて」 đọc là 「かえて」, mang nghĩa đổi, thay thế.",
+      "optionExplanations": [
+        "Lựa chọn 1 chính xác vì từ 換えて đọc là かえて, mang nghĩa đổi, thay thế.",
+        "Lựa chọn 2 sai vì くわえて có nghĩa là thêm vào (êm 加えて), không hợp nghĩa.",
+        "Lựa chọn 3 sai vì つかまえて có nghĩa là bắt lấy, tóm lấy.",
+        "Lựa chọn 4 sai vì つたえて có nghĩa là truyền đạt, thông báo."
+      ]
     },
     {
       "number": 127,
@@ -411,7 +579,13 @@
       "underline": "血圧",
       "correctIndex": 2,
       "questionVi": "Hình như huyết áp cao hơn so với trước.",
-      "explanation": "Từ 「血圧」 đọc là 「けつあつ」, mang nghĩa huyết áp."
+      "explanation": "Từ 「血圧」 đọc là 「けつあつ」, mang nghĩa huyết áp.",
+      "optionExplanations": [
+        "Lựa chọn 1 sai vì \"ちど\" không phải là cách đọc đúng của cụm từ này.",
+        "Lựa chọn 2 sai vì \"けつど\" đọc sai phần âm tiết phía sau.",
+        "Lựa chọn 3 chính xác vì từ 血圧 được đọc là けつあつ, mang nghĩa huyết áp.",
+        "Lựa chọn 4 sai vì \"ちあつ\" đọc sai âm đọc của chữ Hán đầu tiên."
+      ]
     },
     {
       "number": 128,
@@ -425,7 +599,13 @@
       "underline": "改札",
       "correctIndex": 3,
       "questionVi": "Hãy gặp nhau ở trước cửa soát vé nhé.",
-      "explanation": "Từ 「改札」 đọc là 「かいさつ」, mang nghĩa cửa soát vé, việc kiểm tra vé."
+      "explanation": "Từ 「改札」 đọc là 「かいさつ」, mang nghĩa cửa soát vé, việc kiểm tra vé.",
+      "optionExplanations": [
+        "Cách đọc けいせつ là cách đọc sai cho từ này và không tồn tại trong ngữ cảnh cửa soát vé.",
+        "Cách đọc けいさつ là cách đọc của từ 警察 (cảnh sát), không phù hợp với từ 改札 ở đây.",
+        "Cách đọc かいせつ là cách đọc của từ 解説 (giải thích), không phải là cách đọc của cửa soát vé.",
+        "Đáp án đúng. Từ 改札 đọc là かいさつ, mang nghĩa cửa soát vé, việc kiểm tra vé."
+      ]
     },
     {
       "number": 129,
@@ -439,7 +619,13 @@
       "underline": "遅く",
       "correctIndex": 0,
       "questionVi": "Tôi đã bị muộn hơn so với lần trước.",
-      "explanation": "Từ gạch dưới là 遅く, đọc là おそく, mang nghĩa là trễ, muộn."
+      "explanation": "Từ gạch dưới là 遅く, đọc là おそく, mang nghĩa là trễ, muộn.",
+      "optionExplanations": [
+        "Đáp án đúng. Từ gạch dưới là 遅く, đọc là おそく, mang nghĩa là trễ, muộn.",
+        "Cách đọc きたなく là dạng trạng từ của từ bẩn (汚い), không phù hợp với ngữ nghĩa của câu.",
+        "Cách đọc みじかく là dạng trạng từ của ngắn (短い), không phải là cách đọc hay nghĩa của từ này.",
+        "Cách đọc とおく là dạng trạng từ của xa (遠い), sai nghĩa so với từ gốc trong câu."
+      ]
     },
     {
       "number": 130,
@@ -467,7 +653,13 @@
       "underline": "調査",
       "correctIndex": 1,
       "questionVi": "Kỳ nghỉ hè tôi dự định sẽ đi khảo sát.",
-      "explanation": "Từ gạch dưới là 調査, đọc là ちょうさ, mang nghĩa là điều tra, khảo sát."
+      "explanation": "Từ gạch dưới là 調査, đọc là ちょうさ, mang nghĩa là điều tra, khảo sát.",
+      "optionExplanations": [
+        "Cách đọc ちょうさつ là cách đọc sai âm và không có nghĩa trong tiếng Nhật.",
+        "Đáp án đúng. Từ gạch dưới là 調査, đọc là ちょうさ, mang nghĩa là điều tra, khảo sát.",
+        "Cách đọc かんさ là cách đọc của từ 監査 (kiểm toán), không khớp với từ 調査.",
+        "Cách đọc かんさつ là cách đọc của từ 観察 (quan sát), không phải là cách đọc chuẩn của từ 調査."
+      ]
     },
     {
       "number": 132,
@@ -481,7 +673,13 @@
       "underline": "郵便",
       "correctIndex": 3,
       "questionVi": "Sáng nay bưu phẩm đã được gửi tới.",
-      "explanation": "Từ gạch dưới là 郵便, đọc là ゆうびん, mang nghĩa là bưu điện, thư tín."
+      "explanation": "Từ gạch dưới là 郵便, đọc là ゆうびん, mang nghĩa là bưu điện, thư tín.",
+      "optionExplanations": [
+        "Cách đọc ゆべん là cách đọc sai âm, không tồn tại trong từ vựng này.",
+        "Cách đọc ゆぴん là cách đọc bị biến âm sai, không chính xác theo quy tắc âm Hán Nhật.",
+        "Cách đọc ゆうべん là cách đọc của từ 雄弁 (hùng biện), sai nghĩa với từ bưu phẩm.",
+        "Đáp án đúng. Từ gạch dưới là 郵便, đọc là ゆうびん, mang nghĩa là bưu điện, thư tín."
+      ]
     },
     {
       "number": 133,
@@ -495,7 +693,13 @@
       "underline": "腰",
       "correctIndex": 2,
       "questionVi": "Tôi đã được bôi thuốc vào phần eo.",
-      "explanation": "Từ gạch dưới là 腰, đọc là こし, mang nghĩa là eo, hông."
+      "explanation": "Từ gạch dưới là 腰, đọc là こし, mang nghĩa là eo, hông.",
+      "optionExplanations": [
+        "Từ むね có nghĩa là ngực, không phải là vị trí được nhắc tới trong câu.",
+        "Từ かた có nghĩa là vai, không khớp với bộ phận cơ thể cần bôi thuốc ở đây.",
+        "Đáp án đúng. Từ gạch dưới là 腰, đọc là こし, mang nghĩa là eo, hông.",
+        "Từ くび có nghĩa là cổ, không phù hợp với ngữ cảnh bôi thuốc vào phần eo."
+      ]
     },
     {
       "number": 134,
@@ -509,7 +713,13 @@
       "underline": "方角",
       "correctIndex": 0,
       "questionVi": "Vừa đi vừa không biết phương hướng luôn.",
-      "explanation": "Từ gạch dưới là 方角, đọc là ほうがく, mang nghĩa là phương hướng."
+      "explanation": "Từ gạch dưới là 方角, đọc là ほうがく, mang nghĩa là phương hướng.",
+      "optionExplanations": [
+        "Đáp án đúng. Từ gạch dưới là 方角, đọc là ほうがく, mang nghĩa là phương hướng.",
+        "Từ ほうこう là hướng đi (方向), tuy liên quan đến hướng nhưng chữ Hán trong câu yêu cầu đọc là ほうがく.",
+        "Cách đọc ほうかく là cách đọc không đúng cho từ 方角 trong ngữ cảnh này.",
+        "Cách đọc ほうごう không phải là cách đọc chính xác cho từ 方角."
+      ]
     },
     {
       "number": 135,
@@ -523,7 +733,13 @@
       "underline": "包んで",
       "correctIndex": 2,
       "questionVi": "Bạn có thể gói cái này lại giúp tôi được không?",
-      "explanation": "Từ gạch dưới là 包んで, đọc là つつんで, mang nghĩa là gói, bọc."
+      "explanation": "Từ gạch dưới là 包んで, đọc là つつんで, mang nghĩa là gói, bọc.",
+      "optionExplanations": [
+        "むすんで là cách đọc sai của từ kanji này; nó tương ứng với 結んで (buộc, thắt), không phù hợp với ngữ cảnh gói đồ.",
+        "あんで là cách đọc sai; nó tương ứng với 編んで (đan), không dùng cho hành động gói quà.",
+        "つつんで là đáp án đúng; đây là cách đọc chính xác của từ 包んで, mang ý nghĩa là gói, bọc.",
+        "はこんで là cách đọc sai; nó tương ứng với 運んで (vận chuyển), không khớp với nghĩa trong câu."
+      ]
     },
     {
       "number": 136,
@@ -537,7 +753,13 @@
       "underline": "昼食",
       "correctIndex": 3,
       "questionVi": "Sau bữa trưa là chuyến tham quan nhà máy.",
-      "explanation": "Từ gạch dưới là 昼食, đọc là ちゅうしょく, mang nghĩa là bữa trưa."
+      "explanation": "Từ gạch dưới là 昼食, đọc là ちゅうしょく, mang nghĩa là bữa trưa.",
+      "optionExplanations": [
+        "しょうしょく là cách đọc sai âm Hán Việt của từ này, không tồn tại trong từ vựng tiếng Nhật phổ thông.",
+        "ちょうしょく là cách đọc sai; đây là 朝食 (bữa sáng), không phù hợp với ngữ cảnh 昼食 (bữa trưa).",
+        "しゅうしょく là cách đọc sai âm đọc của từ này; nó tương ứng với 就職 (tìm việc) hoặc 修正 (chỉnh sửa) tùy chữ Hán.",
+        "ちゅうしょく là đáp án đúng; từ 昼食 được đọc là ちゅうしょく, mang nghĩa là bữa trưa."
+      ]
     },
     {
       "number": 137,
@@ -579,7 +801,13 @@
       "underline": "上品",
       "correctIndex": 0,
       "questionVi": "Đó là một người thanh lịch nhỉ.",
-      "explanation": "Từ 上品 được đọc là じょうひん, mang ý nghĩa thanh lịch, tao nhã. Âm ghép 上 (じょう) kết hợp với 品 (ひん)."
+      "explanation": "Từ 上品 được đọc là じょうひん, mang ý nghĩa thanh lịch, tao nhã. Âm ghép 上 (じょう) kết hợp với 品 (ひん).",
+      "optionExplanations": [
+        "じょうひん là đáp án đúng; từ 上品 kết hợp âm ghép 上 (じょう) với 品 (ひん), mang ý nghĩa thanh lịch, tao nhã.",
+        "じょうびん là cách đọc sai âm đọc ở phần phía sau (びん thay vì ひん), không đúng chuẩn tiếng Nhật.",
+        "じょひん là cách đọc sai âm tiết đầu tiên (じょ thay vì じょう), làm thay đổi cách phát âm chuẩn của từ.",
+        "じょぴん là cách đọc sai cả âm đầu lẫn âm cuối, không phải là từ có nghĩa trong tiếng Nhật."
+      ]
     },
     {
       "number": 140,
@@ -943,7 +1171,13 @@
       "underline": "生えた",
       "correctIndex": 0,
       "questionVi": "Những bông hoa đẹp đang nở trên đám cỏ mọc ở trong vườn.",
-      "explanation": "Từ gạch dưới 生えた đọc là はえた, là dạng chia thể ta của động từ mọc, sinh trưởng 生える."
+      "explanation": "Từ gạch dưới 生えた đọc là はえた, là dạng chia thể ta của động từ mọc, sinh trưởng 生える.",
+      "optionExplanations": [
+        "はえた là đáp án đúng; đây là dạng chia thể ta của động từ 生える (mọc, sinh trưởng) phù hợp với bối cảnh cỏ mọc.",
+        "せいえた là cách chia sai ngữ pháp vì 生える là động từ nhóm 2, không thể chia trực tiếp như vậy.",
+        "しようえた là hình thức chia sai hoàn toàn, không tuân theo quy tắc chia động từ tiếng Nhật.",
+        "うえた là dạng chia ta của 植える (trồng), có nghĩa là trồng cây chứ không dùng cho cỏ tự mọc."
+      ]
     },
     {
       "number": 167,
@@ -1013,7 +1247,13 @@
       "underline": "丸い",
       "correctIndex": 1,
       "questionVi": "Tôi muốn có một chiếc ghế nhỏ và tròn.",
-      "explanation": "Từ \"丸い\" đọc là \"まるい\", có nghĩa là \"tròn\". Đây là tính từ đuôi i."
+      "explanation": "Từ \"丸い\" đọc là \"まるい\", có nghĩa là \"tròn\". Đây là tính từ đuôi i.",
+      "optionExplanations": [
+        "くろい là tính từ chỉ màu đen, không phù hợp với nghĩa miêu tả hình dáng của chiếc ghế.",
+        "まるい là đáp án đúng; đây là cách đọc chính xác của kanji 丸い, có nghĩa là tròn.",
+        "あおい là tính từ chỉ màu xanh lam hoặc xanh lá, không liên quan đến hình thù cái ghế.",
+        "かるい là tính từ có nghĩa là nhẹ, không khớp với ngữ cảnh miêu tả đồ vật nhỏ và tròn."
+      ]
     },
     {
       "number": 172,
@@ -1195,7 +1435,13 @@
       "underline": "復習",
       "correctIndex": 2,
       "questionVi": "Vì tôi đã ôn tập mỗi ngày nên đã làm tốt hơn.",
-      "explanation": "Từ \"復習\" đọc là \"ふくしゅう\", có nghĩa là ôn tập bài học."
+      "explanation": "Từ \"復習\" đọc là \"ふくしゅう\", có nghĩa là ôn tập bài học.",
+      "optionExplanations": [
+        "ふうしゅう là cách đọc phát âm sai nguyên âm, không phải là cách đọc chuẩn của từ này.",
+        "れんしゅう là từ 練習 (luyện tập), có nghĩa khác với việc ôn lại bài cũ ở nhà.",
+        "ふくしゅう là đáp án đúng; từ 復習 có nghĩa là ôn tập bài học, phù hợp với ngữ cảnh học tập mỗi ngày.",
+        "れいしゅう là cách đọc sai âm tiết đầu, không tồn tại trong từ vựng này."
+      ]
     },
     {
       "number": 185,
@@ -1335,7 +1581,13 @@
       "underline": "月末",
       "correctIndex": 1,
       "questionVi": "Hãy đến đây vào cuối tháng nhé.",
-      "explanation": "Từ gạch dưới 月末 đọc là げつまつ, có nghĩa là cuối tháng. Âm Hán Việt là Nguyệt Mạt."
+      "explanation": "Từ gạch dưới 月末 đọc là げつまつ, có nghĩa là cuối tháng. Âm Hán Việt là Nguyệt Mạt.",
+      "optionExplanations": [
+        "Cách đọc げつもつ không tồn tại trong tiếng Nhật cho từ 月末.",
+        "Đáp án đúng là げつまつ, đọc theo âm On'yomi của hai chữ Hán 月 và 末, chỉ cuối tháng.",
+        "Cách đọc がつまつ sai âm đọc của chữ 月 (phải đọc là げつ khi đứng một mình hoặc trong từ ghép này).",
+        "Cách đọc がつもつ sai cả âm đọc của 月 lẫn 末."
+      ]
     },
     {
       "number": 195,
@@ -1546,7 +1798,13 @@
       "underline": "石油",
       "correctIndex": 2,
       "questionVi": "Nước tôi đang nhập khẩu dầu mỏ.",
-      "explanation": "Từ \"石油\" đọc là \"せきゆ\", có nghĩa là dầu mỏ, dầu hỏa. Âm ghép \"石\" (seki) và \"油\" (yu)."
+      "explanation": "Từ \"石油\" đọc là \"せきゆ\", có nghĩa là dầu mỏ, dầu hỏa. Âm ghép \"石\" (seki) và \"油\" (yu).",
+      "optionExplanations": [
+        "Cách đọc いしゅ không đúng với quy tắc phát âm của từ 石油.",
+        "Cách đọc せきう bị sai âm đọc ở chữ 油 (phải là ゆ thay vì う).",
+        "Đáp án đúng là せきゆ, đây là cách đọc chuẩn xác của từ 石油 (thạch du) chỉ dầu mỏ.",
+        "Cách đọc いしう sai cả hai âm đọc của từ này."
+      ]
     },
     {
       "number": 210,

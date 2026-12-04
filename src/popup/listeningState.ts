@@ -136,7 +136,9 @@ const deN3ExamListeningQuestions: ListeningQuestion[] = ALL_EXAMS
         audioEndSec: question.audioEndSec,
         scenario: "",
         scenarioVi: "",
-        turns: buildTranscriptTurns(transcript, question.transcriptVi),
+        turns: question.transcriptTurns?.length
+          ? question.transcriptTurns
+          : buildTranscriptTurns(transcript, question.transcriptVi),
         question: question.question,
         questionFurigana: toListeningFurigana(question.questionFurigana),
         questionVi: question.questionVi?.startsWith("Chưa có MP3") ? "" : question.questionVi ?? "",

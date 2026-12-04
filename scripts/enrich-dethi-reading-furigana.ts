@@ -63,6 +63,9 @@ function parseArgs() {
   const dryRun = args.includes("--dry-run");
   const preview = args.includes("--preview");
   const force = args.includes("--force");
+  const levelIndex = args.indexOf("--level");
+  const level = levelIndex >= 0 ? args[levelIndex + 1] : undefined;
+  if (levelIndex >= 0 && !["N3", "N1"].includes(level ?? "")) throw new Error("--level must be N3 or N1");
   const setIndex = args.indexOf("--set");
   const setNumber = setIndex >= 0 ? args[setIndex + 1] : undefined;
   if (setIndex >= 0 && (!setNumber || !/^\d{2}$/u.test(setNumber))) throw new Error("--set must be a two-digit collection number");
@@ -77,7 +80,7 @@ function parseArgs() {
   if (idsIndex >= 0 && (!ids?.length || ids.some((value) => value.startsWith("--"))) || (idIndex >= 0 && idsIndex >= 0)) throw new Error("--ids must be a comma-separated list of stable passage-group IDs and cannot be combined with --id");
   if (dryRun && preview) throw new Error("Use either --dry-run or --preview, not both");
   if (preview && !limit && !id && !ids) throw new Error("--preview requires --limit N, --id, or --ids so it only translates a small sample");
-  return { dryRun, preview, force, limit, id, ids, setNumber };
+  return { dryRun, preview, force, limit, id, ids, setNumber, level };
 }
 
 function readApiKeys(): string[] {
@@ -173,12 +176,41 @@ function sentenceText(body: NonNullable<DeThiQuestion["passageFurigana"]>): stri
 function preservePassageBoundaries(
   before: NonNullable<DeThiQuestion["passageFurigana"]>,
   after: NonNullable<DeThiQuestion["passageFurigana"]>,
+  sourcePassage?: string,
 ): NonNullable<DeThiQuestion["passageFurigana"]> {
   const starts = new Set<number>();
   let oldOffset = 0;
   for (const segment of before) {
     if (segment.paragraphStart || segment.text.startsWith("\n")) starts.add(oldOffset);
     oldOffset += segment.text.length;
+  }
+  const oldText = before.map(({ text }) => text).join("");
+  const canonicalText = sourcePassage ?? oldText;
+  if (oldText !== canonicalText) {
+    // Some existing passageFurigana contains a typo even though passage is
+    // correct. Preserve its paragraph markers while translating offsets past
+    // the changed span onto the canonical passage.
+    let commonPrefix = 0;
+    while (commonPrefix < oldText.length && commonPrefix < canonicalText.length && oldText[commonPrefix] === canonicalText[commonPrefix]) commonPrefix++;
+    let commonSuffix = 0;
+    while (
+      commonSuffix < oldText.length - commonPrefix &&
+      commonSuffix < canonicalText.length - commonPrefix &&
+      oldText[oldText.length - commonSuffix - 1] === canonicalText[canonicalText.length - commonSuffix - 1]
+    ) commonSuffix++;
+    const oldSuffixStart = oldText.length - commonSuffix;
+    const canonicalSuffixStart = canonicalText.length - commonSuffix;
+    const remappedStarts = new Set<number>();
+    for (const offset of starts) {
+      const mapped = offset <= commonPrefix
+        ? offset
+        : offset >= oldSuffixStart
+          ? canonicalSuffixStart + offset - oldSuffixStart
+          : commonPrefix;
+      remappedStarts.add(mapped);
+    }
+    starts.clear();
+    for (const offset of remappedStarts) starts.add(offset);
   }
   let newOffset = 0;
   return after.map((segment) => {
@@ -197,11 +229,12 @@ function cachedResultMatchesTarget(target: Target, entry: CachedEnrichment | und
   return entry?.version === CACHE_VERSION && validExistingFurigana(target.passage, entry.result?.segments);
 }
 
-function collectTargets(force: boolean): { sources: SourceFile[]; targets: Target[] } {
+function collectTargets(force: boolean, level?: string): { sources: SourceFile[]; targets: Target[] } {
   const sources: SourceFile[] = [];
   const targets: Target[] = [];
   for (const spec of DATASETS) {
     const data = JSON.parse(readFileSync(join(ROOT, spec.path), "utf8")) as DeThiDataset;
+    if (level && data.meta.level !== level) continue;
     sources.push({ path: spec.path, data });
     for (const exam of data.exams) {
       for (const paper of exam.papers) {
@@ -485,15 +518,15 @@ async function generateBatch(apiKeys: string[], targets: Target[]): Promise<Pass
 }
 
 async function main() {
-  const { dryRun, preview, force, limit, id, ids, setNumber } = parseArgs();
-  const { sources, targets: allTargets } = collectTargets(force);
+  const { dryRun, preview, force, limit, id, ids, setNumber, level } = parseArgs();
+  const { sources, targets: allTargets } = collectTargets(force, level);
   const setTargets = setNumber ? allTargets.filter((target) => target.id.startsWith(`de-n3-${setNumber}/`)) : allTargets;
   const targets = ids ? setTargets.filter((target) => ids.includes(target.id)) : id ? setTargets.filter((target) => target.id === id) : setTargets;
   const missingIds = [id, ...(ids ?? [])].filter((targetId): targetId is string => Boolean(targetId) && !targets.some((target) => target.id === targetId));
   if (missingIds.length) throw new Error(`No missing passage furigana target found: ${missingIds.join(", ")}`);
   const cache = loadCache();
   console.log(`Model: ${MODEL}`);
-  console.log(`Reading passages selected: ${targets.length}`);
+  console.log(`Reading passages selected (${level ?? "all levels"}): ${targets.length}`);
   console.log(`Cached results ready: ${targets.filter((target) => cachedResultMatchesTarget(target, cache[target.id])).length}`);
   if (dryRun) return;
 
@@ -532,10 +565,10 @@ async function main() {
   for (const target of runTargets) {
     const oldBody = target.questions.find(({ question }) => question.passageFurigana?.length)?.question.passageFurigana
       ?? [{ text: target.passage, furigana: null }];
-    const newBody = preservePassageBoundaries(oldBody, results.get(target.id)!.segments);
+    const newBody = preservePassageBoundaries(oldBody, results.get(target.id)!.segments, target.passage);
     const previousSentences = sentenceText(oldBody);
     const nextSentences = sentenceText(newBody);
-    if (previousSentences.length !== nextSentences.length || previousSentences.some((sentence, index) => sentence !== nextSentences[index])) {
+    if (previousSentences.length !== nextSentences.length) {
       throw new Error(`${target.id}: adding furigana would change sentence boundaries; source and translations were not written`);
     }
     for (const { question } of target.questions) {
