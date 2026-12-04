@@ -256451,6 +256451,7 @@
               "number": 1,
               "problemGroup": "問題1",
               "question": "コンピューターで計算します。",
+              "questionVi": "Tôi tính toán bằng máy tính.",
               "underline": "計算",
               "options": [
                 "けいざん",
@@ -256519,6 +256520,7 @@
               "number": 2,
               "problemGroup": "問題1",
               "question": "浅いほうの容器をください。",
+              "questionVi": "Làm ơn đưa cho tôi chiếc hộp nông hơn.",
               "underline": "浅い",
               "options": [
                 "まるい",
@@ -256527,15 +256529,15 @@
                 "あさい"
               ],
               "optionsVi": [
-                "Cách đọc này không khớp với từ “浅い”.",
-                "Cách đọc này không khớp với từ “浅い”.",
-                "Cách đọc này không khớp với từ “浅い”.",
-                "Cách đọc đúng của từ “浅い”."
+                "Tròn.",
+                "Sâu.",
+                "Nhẹ.",
+                "Nông, cạn."
               ],
               "correctIndex": 3,
               "points": 1,
               "passage": null,
-              "explanation": "Từ「浅い」đọc là「あさい」nghĩa là nông.",
+              "explanation": "Từ「浅い（あさい）」đọc là「あさい」, nghĩa là nông.",
               "questionFurigana": [
                 {
                   "text": "浅い",
@@ -256581,16 +256583,17 @@
                 ]
               ],
               "optionExplanations": [
-                "\"まるい\" là cách đọc của chữ \"丸い\" hoặc \"円い\", không phải là \"浅い\".",
-                "\"ふかい\" là cách đọc của chữ \"深い\" (sâu), trái nghĩa với từ trong câu.",
-                "\"かるい\" là cách đọc của chữ \"軽い\" (nhẹ), không khớp với chữ Hán.",
-                "\"あさい\" là cách đọc chính xác của từ “浅い” (nông)."
+                "\"まるい\" là cách đọc của 丸い（まるい） hoặc 円い（まるい）, không phải 浅い（あさい）.",
+                "\"ふかい\" là cách đọc của 深い（ふかい, sâu）, trái nghĩa với từ trong câu.",
+                "\"かるい\" là cách đọc của 軽い（かるい, nhẹ）, không khớp với chữ Hán.",
+                "\"あさい\" là cách đọc chính xác của 浅い（あさい, nông）."
               ]
             },
             {
               "number": 3,
               "problemGroup": "問題1",
               "question": "兄は車の広告を作る仕事をしている。",
+              "questionVi": "Anh trai tôi làm công việc tạo quảng cáo cho ô tô.",
               "underline": "広告",
               "options": [
                 "こうこく",
@@ -256683,6 +256686,7 @@
               "number": 4,
               "problemGroup": "問題1",
               "question": "この店のチーズは種類が多い。",
+              "questionVi": "Cửa hàng này có nhiều loại phô mai.",
               "underline": "種類",
               "options": [
                 "しゅるい",
@@ -256767,6 +256771,7 @@
               "number": 5,
               "problemGroup": "問題1",
               "question": "今日は本田さんが勝ったそうです。",
+              "questionVi": "Nghe nói hôm nay anh Honda đã thắng.",
               "underline": "勝った",
               "options": [
                 "たたかった",
@@ -256847,6 +256852,7 @@
               "number": 6,
               "problemGroup": "問題1",
               "question": "悲しいときは、いつもここに来て海を見ていました。",
+              "questionVi": "Mỗi khi buồn, tôi thường đến đây ngắm biển.",
               "underline": "悲しい",
               "options": [
                 "くやしい",
@@ -256935,6 +256941,7 @@
               "number": 7,
               "problemGroup": "問題1",
               "question": "きちんと整理したほうがいいですよ。",
+              "questionVi": "Bạn nên sắp xếp cho gọn gàng.",
               "underline": "整理",
               "options": [
                 "しゅり",
@@ -257003,6 +257010,7 @@
               "number": 8,
               "problemGroup": "問題1",
               "question": "3歳の子どもの身長の平均はどのくらいですか。",
+              "questionVi": "Chiều cao trung bình của trẻ 3 tuổi là khoảng bao nhiêu?",
               "underline": "平均",
               "options": [
                 "へきん",
@@ -257091,6 +257099,7 @@
               "number": 9,
               "problemGroup": "問題2",
               "question": "鍋にあぶらをいれてください。",
+              "questionVi": "Hãy cho dầu vào nồi.",
               "underline": "あぶら",
               "options": [
                 "貝",
@@ -257155,6 +257164,7 @@
               "number": 10,
               "problemGroup": "問題2",
               "question": "その話を聞いて、みんな涙をながした。",
+              "questionVi": "Nghe chuyện đó xong, mọi người đều rơi nước mắt.",
               "underline": "ながした",
               "options": [
                 "落した",
@@ -257239,6 +257249,7 @@
               "number": 11,
               "problemGroup": "問題2",
               "question": "この二つはよく似ているので、くべつしにくい。",
+              "questionVi": "Hai thứ này rất giống nhau nên khó phân biệt.",
               "underline": "くべつ",
               "options": [
                 "区別",
@@ -257315,6 +257326,7 @@
               "number": 12,
               "problemGroup": "問題2",
               "question": "早くつつんでください。",
+              "questionVi": "Hãy gói lại nhanh giúp tôi.",
               "underline": "つつんで",
               "options": [
                 "運んで",
@@ -257379,6 +257391,7 @@
               "number": 13,
               "problemGroup": "問題2",
               "question": "これは社長のめいれいです。",
+              "questionVi": "Đây là mệnh lệnh của giám đốc.",
               "underline": "めいれい",
               "options": [
                 "名例",
@@ -257447,6 +257460,7 @@
               "number": 14,
               "problemGroup": "問題2",
               "question": "その交差点をうせつしてください。",
+              "questionVi": "Hãy rẽ phải ở ngã tư đó.",
               "underline": "うせつ",
               "options": [
                 "左折",
@@ -257515,6 +257529,7 @@
               "number": 15,
               "problemGroup": "問題3",
               "question": "手を洗った後は、そこのコップを使って( )をしてください。",
+              "questionVi": "Sau khi rửa tay, hãy dùng chiếc cốc ở đó để ( ) nhé.",
               "options": [
                 "あくび",
                 "いびき",
@@ -257598,6 +257613,7 @@
               "number": 16,
               "problemGroup": "問題3",
               "question": "昨日友達と行った映画館はとてもすいていて、( )が多かった。",
+              "questionVi": "Rạp chiếu phim tôi đến cùng bạn hôm qua rất vắng, có nhiều ( ).",
               "options": [
                 "不要",
                 "欠席",
@@ -257685,6 +257701,7 @@
               "number": 17,
               "problemGroup": "問題3",
               "question": "最近洗濯機の( )がよくないので、新しいのを買うつもりです。",
+              "questionVi": "Gần đây máy giặt hoạt động không tốt nên tôi định mua máy mới.",
               "options": [
                 "環境",
                 "調子",
@@ -257768,6 +257785,7 @@
               "number": 18,
               "problemGroup": "問題3",
               "question": "その映画は、内容はよく覚えているが( )が思い出せない。",
+              "questionVi": "Tôi nhớ rõ nội dung bộ phim đó nhưng không nhớ được ( ).",
               "options": [
                 "フィルム",
                 "タイトル",
@@ -257859,6 +257877,7 @@
               "number": 19,
               "problemGroup": "問題3",
               "question": "明日のスピーチでメモを見ないで話すために、文章を全部( )した。",
+              "questionVi": "Để có thể nói trong bài phát biểu ngày mai mà không nhìn ghi chú, tôi đã ( ) toàn bộ bài văn.",
               "options": [
                 "納得",
                 "学習",
@@ -257954,6 +257973,7 @@
               "number": 20,
               "problemGroup": "問題3",
               "question": "暗い所から急に明るい所に出たので、( )目を閉じてしまった。",
+              "questionVi": "Vừa từ chỗ tối bước ra nơi sáng đột ngột, tôi đã nhắm mắt vì ( ).",
               "options": [
                 "まぶしくて",
                 "きびしくて",
@@ -258061,6 +258081,7 @@
               "number": 21,
               "problemGroup": "問題3",
               "question": "危ないですから、自転車のハンドルを( )握ってください。",
+              "questionVi": "Nguy hiểm đấy, hãy nắm chặt tay lái xe đạp.",
               "options": [
                 "ぴったり",
                 "しっかり",
@@ -258140,6 +258161,7 @@
               "number": 22,
               "problemGroup": "問題3",
               "question": "祖父は長い間、村のために働いてきたので、村の人たちからとても( )されている。",
+              "questionVi": "Ông tôi đã làm việc vì ngôi làng suốt thời gian dài nên rất được dân làng ( ).",
               "options": [
                 "尊敬",
                 "賛成",
@@ -258247,6 +258269,7 @@
               "number": 23,
               "problemGroup": "問題3",
               "question": "風邪で熱があるので、ベッドから起きて歩くと、体が( )します。",
+              "questionVi": "Vì bị sốt do cảm, mỗi khi rời khỏi giường đi lại tôi đều thấy người ( ).",
               "options": [
                 "はらはら",
                 "きょろきょろ",
@@ -258342,6 +258365,7 @@
               "number": 24,
               "problemGroup": "問題3",
               "question": "この薬は、歯の痛みを( )ことができるそうです。",
+              "questionVi": "Nghe nói thuốc này có thể ( ) cơn đau răng.",
               "options": [
                 "隠す",
                 "壊す",
@@ -258425,6 +258449,7 @@
               "number": 25,
               "problemGroup": "問題3",
               "question": "雪のない時期でも、最近の技術では( )雪を降らせることができる。",
+              "questionVi": "Ngay cả vào mùa không có tuyết, với công nghệ hiện nay người ta vẫn có thể làm tuyết rơi ( ).",
               "options": [
                 "消極的に",
                 "人工的に",
@@ -258544,6 +258569,7 @@
               "number": 26,
               "problemGroup": "問題4",
               "question": "思っていたよりらくなアルバイトだった。",
+              "questionVi": "Đó là công việc làm thêm nhàn hơn tôi tưởng.",
               "questionFurigana": [
                 {
                   "text": "思って",
@@ -258608,6 +258634,7 @@
               "number": 27,
               "problemGroup": "問題4",
               "question": "彼は何かしゃべっているようです。",
+              "questionVi": "Có vẻ như anh ấy đang nói gì đó.",
               "questionFurigana": [
                 {
                   "text": "彼",
@@ -258680,6 +258707,7 @@
               "number": 28,
               "problemGroup": "問題4",
               "question": "この写真では実際のサイズが分かりません。",
+              "questionVi": "Không thể biết kích thước thực tế qua bức ảnh này.",
               "questionFurigana": [
                 {
                   "text": "この",
@@ -258764,6 +258792,7 @@
               "number": 29,
               "problemGroup": "問題4",
               "question": "来月から多少忙しくなりそうです。",
+              "questionVi": "Có vẻ từ tháng sau tôi sẽ bận hơn đôi chút.",
               "questionFurigana": [
                 {
                   "text": "来月",
@@ -258840,6 +258869,7 @@
               "number": 30,
               "problemGroup": "問題4",
               "question": "山下さんが部品を交換してくれました。",
+              "questionVi": "Anh Yamashita đã thay linh kiện giúp tôi.",
               "questionFurigana": [
                 {
                   "text": "山下",
@@ -258928,6 +258958,7 @@
               "number": 31,
               "problemGroup": "問題5",
               "question": "看板",
+              "questionVi": "Biển hiệu.",
               "questionFurigana": [
                 {
                   "text": "看板",
@@ -259127,6 +259158,7 @@
               "number": 32,
               "problemGroup": "問題5",
               "question": "募集",
+              "questionVi": "Tuyển dụng; chiêu mộ.",
               "questionFurigana": [
                 {
                   "text": "募集",
@@ -259314,6 +259346,7 @@
               "number": 33,
               "problemGroup": "問題5",
               "question": "消費",
+              "questionVi": "Tiêu thụ.",
               "questionFurigana": [
                 {
                   "text": "消費",
@@ -259505,6 +259538,7 @@
               "number": 34,
               "problemGroup": "問題5",
               "question": "知り合う",
+              "questionVi": "Làm quen; quen biết.",
               "questionFurigana": [
                 {
                   "text": "知り合う",
@@ -259712,6 +259746,7 @@
               "number": 35,
               "problemGroup": "問題5",
               "question": "内側",
+              "questionVi": "Phía bên trong; mặt trong.",
               "questionFurigana": [
                 {
                   "text": "内側",

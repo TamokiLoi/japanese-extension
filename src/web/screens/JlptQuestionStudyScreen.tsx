@@ -237,6 +237,17 @@ function groupNumber(question: DeThiQuestion): number {
   return match ? Number(match[0]) : -1;
 }
 
+function questionTypeLabel(item: PracticeQuestion): string {
+  const group = groupNumber(item.question);
+  const labels: Record<QuestionCategory, Record<number, string>> = {
+    goi: { 1: "Cách đọc Kanji", 2: "Chọn chữ Kanji", 3: "Từ theo ngữ cảnh", 4: "Từ gần nghĩa", 5: "Cách dùng từ" },
+    grammar: { 1: "Chọn mẫu ngữ pháp", 2: "Sắp xếp câu", 3: "Ngữ pháp trong đoạn văn" },
+    reading: { 4: "Đọc đoạn văn ngắn", 5: "Đọc đoạn văn vừa", 6: "Đọc đoạn văn dài", 7: "Tìm thông tin" },
+    listening: { 1: "Hiểu yêu cầu", 2: "Bắt ý chính", 3: "Hiểu tổng quan", 4: "Diễn đạt theo tình huống", 5: "Phản xạ nhanh" },
+  };
+  return labels[item.category][group] ?? item.question.problemGroup;
+}
+
 function questionCategory(paper: DeThiPaper, question: DeThiQuestion, bankCategory?: QuestionCategory): QuestionCategory | null {
   const group = groupNumber(question);
   if (paper.id === "moji-goi") return "goi";
@@ -920,18 +931,23 @@ function QuestionDetail({
         items={paletteItems}
       />
 
-      {hasFurigana ? (
-        <button
-          type="button"
-          aria-pressed={showFurigana}
-          onClick={() => setShowFurigana((value) => !value)}
-          className={`mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${showFurigana ? "bg-rose-50 text-rose-700" : "bg-neutral-100 text-neutral-500"}`}
-        >
-          <BookOpenText size={13} /> {showFurigana ? "Ẩn furigana" : "Hiện furigana"}
-        </button>
-      ) : null}
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+        <span className="inline-flex items-center rounded-full bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-700">
+          {questionTypeLabel(item)}
+        </span>
+        {hasFurigana ? (
+          <button
+            type="button"
+            aria-pressed={showFurigana}
+            onClick={() => setShowFurigana((value) => !value)}
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${showFurigana ? "bg-rose-50 text-rose-700" : "bg-neutral-100 text-neutral-500"}`}
+          >
+            <BookOpenText size={13} /> {showFurigana ? "Ẩn furigana" : "Hiện furigana"}
+          </button>
+        ) : null}
+      </div>
 
-      <Card className="mt-4 gap-0 rounded-2xl border-neutral-200 p-5 ring-0 sm:p-6">
+      <Card className="mt-3 gap-0 rounded-2xl border-neutral-200 p-3 ring-0 sm:p-6">
         {passage ? (
           <details open key={passage.text} className="mb-4 min-w-0 rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-sm text-neutral-700 sm:p-4">
             <summary className="cursor-pointer font-semibold">Đoạn văn</summary>
@@ -950,15 +966,19 @@ function QuestionDetail({
           </details>
         ) : null}
         {isListening ? <JlptBankListeningAudio key={item.key} question={question} paper={item.paper} /> : null}
-        <div className="flex items-start gap-3">
-          <span className="shrink-0 rounded-lg bg-neutral-100 px-2 py-1 text-sm font-bold text-neutral-600">{question.number}.</span>
-          <div className="whitespace-pre-line text-lg font-semibold leading-relaxed text-neutral-800">
+        <div className="flex items-start gap-2">
+          <span className="shrink-0 rounded-md bg-neutral-100 px-1.5 py-0.5 text-xs font-bold text-neutral-600">{question.number}.</span>
+          <div className="whitespace-pre-line text-base font-semibold leading-relaxed text-neutral-800 sm:text-lg">
             {isListening && !answered ? "Nghe rồi chọn đáp án" : renderFuriganaText(question.question, question.questionFurigana, furiganaVisible, [promptUnderline])}
           </div>
         </div>
-        {answered && question.questionVi ? <p className="mt-2 whitespace-pre-line pl-10 text-sm text-neutral-500">{question.questionVi}</p> : null}
+        {answered && question.questionVi ? (
+          <p className="mt-1 ml-8 whitespace-pre-line text-sm leading-relaxed text-neutral-500">
+            <span className="font-semibold text-sky-700">Dịch: </span>{question.questionVi}
+          </p>
+        ) : null}
 
-        <div className={`mt-5 grid gap-2 ${question.options.every((option) => option.length <= 14) ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}`}>
+        <div className={`mt-4 grid gap-1.5 ${question.options.every((option) => option.length <= 14) ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}`}>
           {displayedOptions.map((optionIndex, displayIndex) => {
             const rawOption = question.options[optionIndex] ?? "";
             const option = hideSpokenChoices || (isListening && rawOption.trim() === String(optionIndex + 1)) ? "" : rawOption;
@@ -977,12 +997,12 @@ function QuestionDetail({
                 key={optionIndex}
                 disabled={locked}
                 onClick={() => onAnswer(optionIndex)}
-                className={`min-h-12 rounded-xl border px-3 py-2.5 text-left text-sm font-medium text-neutral-800 transition-colors disabled:cursor-default ${optionClass}`}
+                className={`min-h-10 rounded-xl border px-2.5 py-2 text-left text-sm font-medium text-neutral-800 transition-colors disabled:cursor-default ${optionClass}`}
               >
                 <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full border border-current/20 text-xs text-neutral-400">{displayIndex + 1}</span>
                 {renderFuriganaText(option, question.optionsFurigana?.[optionIndex] ?? undefined, furiganaVisible, [question.underlineForms?.[optionIndex], question.underline])}
                 {answered && (question.optionsVi?.[optionIndex] || question.optionExplanations?.[optionIndex]) ? (
-                  <span className="mt-1 block space-y-1 pl-8 text-xs font-normal text-neutral-500">
+                  <span className="mt-1 hidden space-y-1 pl-8 text-xs font-normal text-neutral-500 sm:block">
                     {question.optionsVi?.[optionIndex] ? <span className="block"><strong className="font-semibold">Nghĩa: </strong>{question.optionsVi[optionIndex]}</span> : null}
                     {question.optionExplanations?.[optionIndex] ? <span className="block"><strong className="font-semibold">Giải thích: </strong>{question.optionExplanations[optionIndex]}</span> : null}
                   </span>
@@ -993,7 +1013,7 @@ function QuestionDetail({
         </div>
 
         {answered ? (
-          <div className={`mt-4 rounded-xl border p-4 text-sm ${status === "correct" ? "border-emerald-100 bg-emerald-50/50" : "border-rose-100 bg-rose-50/50"}`}>
+          <div className={`mt-3 rounded-xl border p-3 text-sm sm:p-4 ${status === "correct" ? "border-emerald-100 bg-emerald-50/50" : "border-rose-100 bg-rose-50/50"}`}>
             <p className={`font-bold ${status === "correct" ? "text-emerald-700" : "text-rose-700"}`}>
               {status === "correct" ? "Bạn trả lời đúng" : "Bạn trả lời chưa đúng"} · đáp án {displayedCorrectIndex + 1}
             </p>
@@ -1011,8 +1031,30 @@ function QuestionDetail({
             <QuestionExplanationBlock
               explanation={question.explanation}
               showMissing={!orderingReconstruction && !question.optionExplanations?.some((text) => text?.trim())}
-              className={orderingReconstruction ? "mt-3 border-t border-neutral-200/70 pt-3" : "mt-2"}
+              className="mt-3 border-t border-neutral-200/70 pt-3"
             />
+            {question.optionsVi?.some((text) => text?.trim()) || question.optionExplanations?.some((text) => text?.trim()) ? (
+              <details className="mt-2 border-t border-neutral-200/70 pt-2 text-sm text-neutral-700 sm:hidden">
+                <summary className="cursor-pointer font-semibold">Giải thích từng lựa chọn</summary>
+                <div className="mt-2 space-y-1.5">
+                  {displayedOptions.map((optionIndex, displayIndex) => {
+                    const optionText = question.options[optionIndex] ?? "";
+                    const isCorrect = optionIndex === question.correctIndex;
+                    return (
+                      <div key={optionIndex} className={`border-l-2 pl-2.5 ${isCorrect ? "border-emerald-400" : "border-neutral-200"}`}>
+                        <p className="font-semibold leading-snug text-neutral-700">
+                          <span className="mr-1.5 text-neutral-400">{displayIndex + 1}.</span>
+                          {renderFuriganaText(optionText, question.optionsFurigana?.[optionIndex] ?? undefined, furiganaVisible, [question.underlineForms?.[optionIndex], question.underline])}
+                          {isCorrect ? <span className="ml-2 text-xs font-bold text-emerald-700">Đáp án đúng</span> : null}
+                        </p>
+                        {question.optionsVi?.[optionIndex] ? <p className="mt-0.5 text-xs leading-snug text-neutral-500"><strong className="font-semibold">Nghĩa: </strong>{question.optionsVi[optionIndex]}</p> : null}
+                        {question.optionExplanations?.[optionIndex] ? <p className="mt-0.5 text-xs leading-snug text-neutral-500"><strong className="font-semibold">Giải thích: </strong>{question.optionExplanations[optionIndex]}</p> : null}
+                      </div>
+                    );
+                  })}
+                </div>
+              </details>
+            ) : null}
             {question.answerSourceNote ? <p className="mt-3 rounded-lg bg-amber-50 p-2 text-xs leading-relaxed text-amber-700">{question.answerSourceNote}</p> : null}
             {onRedo ? <button type="button" onClick={onRedo} className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-500 hover:text-rose-700">
               <RotateCcw size={13} /> Làm lại câu này
