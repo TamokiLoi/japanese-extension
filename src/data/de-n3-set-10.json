@@ -151,14 +151,14 @@
               ],
               "questionVi": "Tôi đang quan sát tình hình của em bé ở phòng bên cạnh qua camera.",
               "optionsVi": [
-                "よす",
-                "ようす",
-                "よし",
-                "ようし"
+                "様子（ようす）: tình hình; yosu không phải cách đọc của từ này",
+                "様子（ようす）: tình hình; cách đọc chọn là ようす",
+                "様子（ようす）: tình hình; yoshi không phải cách đọc của từ này",
+                "様子（ようす）: tình hình; youshi không phải cách đọc của từ này"
               ],
               "optionExplanations": [
                 "Lựa chọn này sai cách đọc kanji của từ.",
-                "Đáp án đúng vì 「様子」 được đọc chính xác là ようす.",
+                "Đáp án đúng vì 「様子（ようす）」 được đọc chính xác là ようす.",
                 "Lựa chọn này sai do không phải là cách đọc chuẩn của từ.",
                 "Lựa chọn này sai vì đọc nhầm sang âm khác không tồn tại trong từ này."
               ]
@@ -252,16 +252,16 @@
               ],
               "questionVi": "Năm nay, công ty lại bắt đầu tuyển dụng nhân viên mới.",
               "optionsVi": [
-                "ぼしゅう",
-                "ぼうしゅう",
-                "ほしゅう",
-                "ほうしゅう"
+                "募集（ぼしゅう）: tuyển dụng; cách đọc chọn là ぼしゅう",
+                "募集（ぼしゅう）: tuyển dụng; boushuu không phải cách đọc của từ này",
+                "募集（ぼしゅう）: tuyển dụng; hoshuu không phải cách đọc của từ này",
+                "募集（ぼしゅう）: tuyển dụng; houshuu không phải cách đọc của từ này"
               ],
               "optionExplanations": [
-                "「募集」 được đọc chính xác là ぼしゅう, mang nghĩa là tuyển dụng, hoàn toàn phù hợp với ngữ cảnh công ty bắt đầu tuyển nhân viên mới.",
+                "「募集（ぼしゅう）」 được đọc chính xác là ぼしゅう, mang nghĩa là tuyển dụng, hoàn toàn phù hợp với ngữ cảnh công ty bắt đầu tuyển nhân viên mới.",
                 "「ぼうしゅう」 là cách đọc sai âm Hán tự của từ này, không tồn tại trong tiếng Nhật.",
                 "「ほしゅう」 là cách đọc sai, mang nghĩa bồi thường hoặc bổ hâm/phụ đạo tùy theo chữ Hán khác, không khớp với từ này.",
-                "「ほうしゅう」 là cách đọc sai, thường ứng với chữ Hán thù lao (報酬), không phù hợp ở đây."
+                "ほうしゅう là cách đọc sai, thường ứng với chữ Hán thù lao (報酬（ほうしゅう）), không phù hợp ở đây."
               ]
             },
             {
@@ -341,14 +341,14 @@
               ],
               "questionVi": "Suối nước nóng đó nằm ở một nơi có phong cảnh rất đẹp.",
               "optionsVi": [
-                "けしき",
-                "けいしき",
-                "けいる",
-                "けいいる"
+                "景色（けしき）: phong cảnh; cách đọc chọn là けしき",
+                "景色（けしき）: phong cảnh; keishiki không phải cách đọc của từ này",
+                "景色（けしき）: phong cảnh; keiru không phải cách đọc của từ này",
+                "景色（けしき）: phong cảnh; keiiru không phải cách đọc của từ này"
               ],
               "optionExplanations": [
-                "「景色」 được đọc chính xác là けしき, mang nghĩa là phong cảnh, hoàn toàn phù hợp với ngữ cảnh miêu tả nơi có phong cảnh đẹp.",
-                "「けいしき」 là cách đọc sai, ứng với chữ Hán hình thức (形式), không phù hợp với ý nghĩa phong cảnh.",
+                "「景色（けしき）」 được đọc chính xác là けしき, mang nghĩa là phong cảnh, hoàn toàn phù hợp với ngữ cảnh miêu tả nơi có phong cảnh đẹp.",
+                "「けいしき」 là cách đọc sai, ứng với chữ Hán hình thức (形式（けいしき）), không phù hợp với ý nghĩa phong cảnh.",
                 "「けいる」 không phải là cách đọc chuẩn và không có nghĩa trong từ vựng tiếng Nhật.",
                 "「けいいる」 không phải là cách đọc đúng và không tồn tại trong tiếng Nhật."
               ]
@@ -443,7 +443,7 @@
                 "「かべ」 có nghĩa là bức tường, không phải là bề mặt sàn nhà được lau chùi.",
                 "「たな」 có nghĩa là giá sách hoặc cái kệ, không phù hợp với hành động dọn dẹp sàn nhà.",
                 "「にわ」 có nghĩa là cái sân, không nằm trong phòng để lau chùi bề mặt sàn.",
-                "「床」 được đọc là ゆか, mang nghĩa là sàn nhà, hoàn toàn khớp với ngữ cảnh làm sạch sàn phòng."
+                "「床（ゆか）」 được đọc là ゆか, mang nghĩa là sàn nhà, hoàn toàn khớp với ngữ cảnh làm sạch sàn phòng."
               ]
             },
             {
@@ -557,9 +557,9 @@
                 "tốn kém"
               ],
               "optionExplanations": [
-                "「まわって」 xuất phát từ từ 回る có nghĩa là xoay, quay vòng, không phù hợp với nghĩa lạc đường.",
-                "「とまって」 xuất phát từ từ 止まる có nghĩa là dừng lại, không tạo thành cụm từ chỉ việc bị lạc trên đường.",
-                "「迷って」 xuất phát từ từ 迷う đọc là まよう, mang nghĩa là lạc đường hoặc bối rối, hoàn toàn khớp với cụm từ 道に迷う trong câu.",
+                "「まわって」 xuất phát từ từ 回る（まわる） có nghĩa là xoay, quay vòng, không phù hợp với nghĩa lạc đường.",
+                "とまって xuất phát từ từ 止（と）まる có nghĩa là dừng lại, không tạo thành cụm từ chỉ việc bị lạc trên đường.",
+                "迷（まよ）って xuất phát từ từ 迷（まよ）う đọc là まよう, mang nghĩa là lạc đường hoặc bối rối, hoàn toàn khớp với cụm từ 道（みち）に迷（まよ）う trong câu.",
                 "「かかって」 xuất phát từ từ かかる có nghĩa là tốn kém hoặc treo, không phù hợp với ngữ cảnh đi đường."
               ]
             },
@@ -628,14 +628,14 @@
               ],
               "questionVi": "Nếu không nhanh lên, xe buýt sẽ xuất phát mất đấy.",
               "optionsVi": [
-                "しゅうはつ",
-                "しゅっぱつ",
-                "しゅうぱつ",
-                "しゅっばつ"
+                "出発（しゅっぱつ）: khởi hành; shuuhatsu không phải cách đọc của từ này",
+                "出発（しゅっぱつ）: khởi hành; cách đọc chọn là しゅっぱつ",
+                "出発（しゅっぱつ）: khởi hành; shuupatsu không phải cách đọc của từ này",
+                "出発（しゅっぱつ）: khởi hành; shubbatsu không phải cách đọc của từ này"
               ],
               "optionExplanations": [
-                "「しゅうはつ」 là cách phát âm sai âm ghép của từ 出発.",
-                "「出発」 được đọc chính xác là しゅっぱつ, mang nghĩa là khởi hành, xuất phát, hoàn toàn chính xác với ngữ cảnh xe buýt.",
+                "「しゅうはつ」 là cách phát âm sai âm ghép của từ 出発（しゅっぱつ）.",
+                "「出発（しゅっぱつ）」 được đọc chính xác là しゅっぱつ, mang nghĩa là khởi hành, xuất phát, hoàn toàn chính xác với ngữ cảnh xe buýt.",
                 "「しゅうぱつ」 là cách đọc thiếu âm nén (tsūsu) và sai âm tiết ở phần đầu.",
                 "「しゅっばつ」 là cách đọc sai phụ âm ở phần sau của từ."
               ]
@@ -731,10 +731,10 @@
                 "chia ra"
               ],
               "optionExplanations": [
-                "「流れて」 xuất phát từ động từ 流れる đọc là ながれる, mang nghĩa là chảy, hoàn toàn phù hợp với ngữ cảnh nước sông chảy từ núi xuống.",
-                "「うまれて」 xuất phát từ 生まれる có nghĩa là được sinh ra, không dùng cho nước sông.",
-                "「ゆれて」 xuất phát từ 揺れる có nghĩa là rung lắc, dao động, không khớp với dòng nước từ núi.",
-                "「わかれて」 xuất phát từ 別れる có nghĩa là chia tay, chia rẽ, không phù hợp với ngữ cảnh dòng nước chảy."
+                "「流れて（ながれて）」 xuất phát từ động từ 流れる（ながれる） đọc là ながれる, mang nghĩa là chảy, hoàn toàn phù hợp với ngữ cảnh nước sông chảy từ núi xuống.",
+                "「うまれて」 xuất phát từ 生まれる（うまれる） có nghĩa là được sinh ra, không dùng cho nước sông.",
+                "「ゆれて」 xuất phát từ 揺れる（ゆれる） có nghĩa là rung lắc, dao động, không khớp với dòng nước từ núi.",
+                "「わかれて」 xuất phát từ 別れる（わかれる） có nghĩa là chia tay, chia rẽ, không phù hợp với ngữ cảnh dòng nước chảy."
               ]
             },
             {
@@ -895,16 +895,16 @@
               ],
               "questionVi": "Kết quả bài kiểm tra sẽ được biết vào tuần tới.",
               "optionsVi": [
-                "決果",
-                "決課",
-                "結課",
-                "結果"
+                "決果（けっか）: kết quả; cách đọc chọn là けっか",
+                "決課（けっか）: quyết khóa; cách đọc chọn là けっか",
+                "結課（けっか）: kết khóa; cách đọc chọn là けっか",
+                "結果（けっか）"
               ],
               "optionExplanations": [
-                "「決果」 là từ không có trong tiếng Nhật.",
-                "「決課」 không phải là chữ Hán đúng cho từ này.",
-                "「結課」 không được sử dụng với cách đọc này.",
-                "「結果」 là kết quả, viết đúng chữ Hán và cách đọc cho từ chỉ kết quả bài kiểm tra."
+                "決果（けっか） không phải là từ vựng tồn tại trong tiếng Nhật.",
+                "決課（か） không phải là chữ Hán đúng cho từ này.",
+                "結課（か） không được sử dụng với cách đọc này.",
+                "「結果（けっか）」 là kết quả, viết đúng chữ Hán và cách đọc cho từ chỉ kết quả bài kiểm tra."
               ]
             },
             {
@@ -978,10 +978,10 @@
                 "Bụng"
               ],
               "optionExplanations": [
-                "「腰」 là thắt lưng/hông, đúng với từ chỉ bộ phận bị đau trong câu.",
-                "「腕」 là cánh tay, không phải là bộ phận đang được nhắc đến.",
-                "「頭」 là đầu, không khớp với từ「こし」trong câu.",
-                "「腹」 là bụng, không phải là vị trí bị đau được đề cập."
+                "「腰（こし）」 là thắt lưng/hông, đúng với từ chỉ bộ phận bị đau trong câu.",
+                "「腕（うで）」 là cánh tay, không phải là bộ phận đang được nhắc đến.",
+                "「頭（あたま）」 là đầu, không khớp với từ「こし」trong câu.",
+                "「腹（はら）」 là bụng, không phải là vị trí bị đau được đề cập."
               ]
             },
             {
@@ -1077,16 +1077,16 @@
               ],
               "questionVi": "Số người tham gia buổi học hôm nay ít.",
               "optionsVi": [
-                "参加",
-                "参回",
-                "参切",
-                "参家"
+                "参加（さんか）",
+                "参回（さんかい）",
+                "参切（さんか）: tham thiết; cách đọc chọn là さんか",
+                "参家（さんか）"
               ],
               "optionExplanations": [
-                "「参加」 là tham gia, viết đúng chữ Hán và cách đọc cho từ chỉ việc tham gia buổi học.",
-                "「参回」 không phải là từ có nghĩa trong ngữ cảnh này.",
-                "「参切」 là cách kết hợp chữ Hán sai.",
-                "「参家」 không tồn tại trong từ vựng tiếng Nhật."
+                "「参加（さんか）」 là tham gia, viết đúng chữ Hán và cách đọc cho từ chỉ việc tham gia buổi học.",
+                "「参回（さんかい）」 không phải là từ có nghĩa trong ngữ cảnh này.",
+                "参切（さんか） là cách kết hợp chữ Hán sai, không tồn tại.",
+                "「参家（さんか）」 không tồn tại trong từ vựng tiếng Nhật."
               ]
             },
             {
@@ -1178,16 +1178,16 @@
               ],
               "questionVi": "Nếu có thể vào công ty này, tương lai chắc sẽ ổn định.",
               "optionsVi": [
-                "案体",
-                "安体",
-                "案定",
-                "安定"
+                "案体（あんたい）",
+                "安体（あんたい）: an thể; cách đọc chọn là あんたい",
+                "案定（あんてい）: án định; cách đọc chọn là あんてい",
+                "安定（あんてい）"
               ],
               "optionExplanations": [
-                "「案体」 không phải là từ đúng.",
-                "「安体」 không có cách đọc và ý nghĩa này.",
-                "「案定」 sai chữ Hán.",
-                "「安定」 là ổn định, viết đúng chữ Hán và cách đọc cho từ chỉ trạng thái tương lai."
+                "「案体（あんたい）」 không phải là từ đúng.",
+                "安体（あんたい） không có cách đọc và ý nghĩa này trong tiếng Nhật.",
+                "案定（あんてい） sai chữ Hán, không phải là từ chỉ sự ổn định.",
+                "「安定（あんてい）」 là ổn định, viết đúng chữ Hán và cách đọc cho từ chỉ trạng thái tương lai."
               ]
             },
             {
@@ -1289,10 +1289,10 @@
                 "Nông"
               ],
               "optionExplanations": [
-                "「低い」 là thấp, dùng cho chiều cao hoặc mức độ chứ không dùng cho vị thức ăn.",
-                "「薄い」 là nhạt hoặc mỏng, dùng đúng để chỉ vị nhạt của món ăn.",
-                "「弱い」 là yếu, không dùng để miêu tả vị của đồ ăn.",
-                "「浅い」 là nông, không phù hợp khi nói về vị món ăn."
+                "「低い（ひくい）」 là thấp, dùng cho chiều cao hoặc mức độ chứ không dùng cho vị thức ăn.",
+                "「薄い（うすい）」 là nhạt hoặc mỏng, dùng đúng để chỉ vị nhạt của món ăn.",
+                "「弱い（よわい）」 là yếu, không dùng để miêu tả vị của đồ ăn.",
+                "「浅い（あさい）」 là nông, không phù hợp khi nói về vị món ăn."
               ]
             },
             {
@@ -1390,7 +1390,7 @@
                 "Mộ"
               ],
               "optionExplanations": [
-                "Đây là đáp án đúng, \"探して\" (sagashite) mang nghĩa tìm kiếm, hoàn toàn phù hợp với việc tìm kiếm công việc.",
+                "Đây là đáp án đúng, \"探して（さがして）\" mang nghĩa tìm kiếm, hoàn toàn phù hợp với việc tìm kiếm công việc.",
                 "Từ này không dùng với cách viết kanji này trong ngữ cảnh tìm kiếm việc làm.",
                 "Không tồn tại cách dùng này cho từ này trong trường hợp tìm việc.",
                 "Từ này mang nghĩa chiêu mộ, không dùng để diễn tả hành động cá nhân đi tìm việc."
@@ -1566,7 +1566,7 @@
               "optionExplanations": [
                 "Từ này chỉ sự hứng thú nói chung, nhưng cấu trúc đi với \"ni\" ở đây chưa phải là cách diễn đạt tự nhiên nhất.",
                 "Từ này chỉ sự quan tâm, tuy nhiên khi kết hợp với việc toàn thế giới hướng về một sự kiện lớn như phát triển thuốc mới thì chưa tối ưu bằng đáp án đúng.",
-                "Đây là đáp án đúng, cấu trúc \"〜に注目している\" dùng để chỉ sự chú ý và tập trung quan tâm của công chúng rất tự nhiên.",
+                "Đây là đáp án đúng, cấu trúc \"〜に注目している（ちゅうもくしている）\" dùng để chỉ sự chú ý và tập trung quan tâm của công chúng rất tự nhiên.",
                 "Từ này chỉ hy vọng, không phù hợp với hành động theo dõi và chú ý vào tiến trình phát triển thuốc."
               ]
             },
@@ -1687,9 +1687,9 @@
               "explanation": "Câu văn mang ý nghĩa là đứa trẻ thích học và học giỏi tất cả các môn trừ thể dục, do đó từ điền vào trống cần mang nghĩa trái ngược với thích/giỏi môn học, cụ thể là 「苦手な科目はない」 (không có môn nào là kém/không sở trường).",
               "optionExplanations": [
                 "Từ này chỉ môn học sở trường, nếu dùng ở đây nghĩa sẽ mâu thuẫn với việc đứa trẻ thích học và học tốt các môn.",
-                "Từ này thường dùng để chỉ kỹ năng khéo léo của cá nhân, không kết hợp chuẩn xác với danh từ \"科目\" (môn học) bằng từ chỉ sự học tập.",
-                "Đây là đáp án đúng, cụm \"苦手な科目はない\" có nghĩa là không có môn nào kém, phù hợp với ý thích học tập trừ thể dục.",
-                "Từ này dùng để chỉ sự kém cỏi nói chung, nhưng trong văn cảnh học đường tiếng Nhật, \"苦手な\" mới là từ chuẩn để đối lập với sở thích và năng lực môn học."
+                "Từ này thường dùng để chỉ kỹ năng khéo léo của cá nhân, không kết hợp chuẩn xác với danh từ \"科目（かもく）\" (môn học) bằng từ chỉ sự học tập.",
+                "Đây là đáp án đúng, cụm \"苦手な科目はない（にがてなかもくはない）\" có nghĩa là không có môn nào kém, phù hợp với ý thích học tập trừ thể dục.",
+                "Từ này dùng để chỉ sự kém cỏi nói chung, nhưng trong văn cảnh học đường tiếng Nhật, \"苦手な（にがてな）\" mới là từ chuẩn để đối lập với sở thích và năng lực môn học."
               ]
             },
             {
@@ -1773,7 +1773,7 @@
               "explanation": "Đối với điều hòa (クーラー), thứ mà người dùng thay đổi hoặc điều chỉnh chính là nhiệt độ trong phòng, từ phù hợp nhất là 「温度」.",
               "optionExplanations": [
                 "Từ này chỉ nhiệt độ không khí tự nhiên ngoài trời, không phải thông số do máy lạnh điều chỉnh trực tiếp trong phòng.",
-                "Đây là đáp án đúng, \"温度\" là từ chỉ nhiệt độ nói chung, và đây là thông số của máy lạnh mà người dùng có thể thay đổi.",
+                "Đây là đáp án đúng, \"温度（おんど）\" là từ chỉ nhiệt độ nói chung, và đây là thông số của máy lạnh mà người dùng có thể thay đổi.",
                 "Từ này chỉ tình trạng hoặc vẻ bề ngoài, không phải là thông số kỹ thuật có thể thay đổi trên điều hòa.",
                 "Từ này chỉ phong cảnh hoặc cảnh đẹp, hoàn toàn không liên quan gì đến chức năng của máy lạnh."
               ]
@@ -1926,10 +1926,10 @@
               ],
               "explanation": "Từ 「経由」 (kinh yū) có nghĩa là đi qua một địa điểm trung gian nào đó trên tuyến đường, rất phù hợp khi nói về lộ trình của xe buýt.",
               "optionExplanations": [
-                "「経由」 diễn tả việc đi qua một điểm trung gian, rất phù hợp với lộ trình của xe buýt khi ghé qua thư viện trước.",
-                "「移動」 có nghĩa là di chuyển vị trí nói chung, không dùng để chỉ việc ghé qua một điểm dừng cụ thể trên tuyến đường.",
-                "「進行」 có nghĩa là tiến lên hoặc tiến hành, không phù hợp với ngữ cảnh xe buýt chạy qua một địa điểm.",
-                "「下車」 có nghĩa là xuống xe, không phù hợp với vị trí ngữ pháp đi với trợ từ を và hướng đến bảo tàng."
+                "「経由（けいゆ）」 diễn tả việc đi qua một điểm trung gian, rất phù hợp với lộ trình của xe buýt khi ghé qua thư viện trước.",
+                "「移動（いどう）」 có nghĩa là di chuyển vị trí nói chung, không dùng để chỉ việc ghé qua một điểm dừng cụ thể trên tuyến đường.",
+                "「進行（しんこう）」 có nghĩa là tiến lên hoặc tiến hành, không phù hợp với ngữ cảnh xe buýt chạy qua một địa điểm.",
+                "「下車（げしゃ）」 có nghĩa là xuống xe, không phù hợp với vị trí ngữ pháp đi với trợ từ を và hướng đến bảo tàng."
               ]
             },
             {
@@ -2024,10 +2024,10 @@
               ],
               "explanation": "Động từ 「重ねて」 (kasasnete) có nghĩa là chồng chất lên nhau, phù hợp với hành động xếp chồng các cái đĩa giống nhau lại.",
               "optionExplanations": [
-                "「重ねて」 có nghĩa là chồng chất lên nhau, phù hợp với hành động xếp những chiếc đĩa giống nhau chồng lên đây.",
-                "「植えて」 có nghĩa là trồng cây, không dùng cho các đồ vật vô tri như đĩa.",
-                "「座って」 có nghĩa là ngồi, dùng cho con người hoặc động vật chứ không dùng cho đĩa.",
-                "「載って」 có nghĩa là được đặt lên trên, nhưng ở đây có tân ngữ và cần hành động chủ ý xếp chồng nên không chính xác bằng."
+                "「重ねて（かさねて）」 có nghĩa là chồng chất lên nhau, phù hợp với hành động xếp những chiếc đĩa giống nhau chồng lên đây.",
+                "「植えて（うえて）」 có nghĩa là trồng cây, không dùng cho các đồ vật vô tri như đĩa.",
+                "「座って（すわって）」 có nghĩa là ngồi, dùng cho con người hoặc động vật chứ không dùng cho đĩa.",
+                "「載って（のって）」 có nghĩa là được đặt lên trên, nhưng ở đây có tân ngữ và cần hành động chủ ý xếp chồng nên không chính xác bằng."
               ]
             },
             {
@@ -2508,9 +2508,9 @@
               "explanation": "Từ '決定した' có nghĩa là quyết định, đồng nghĩa với 'きめた'.",
               "optionExplanations": [
                 "はじめた có nghĩa là bắt đầu, không thể hiện ý nghĩa đưa ra quyết định.",
-                "きめた có nghĩa là quyết định, đồng nghĩa chính xác với 決定した trong câu.",
+                "きめた có nghĩa là quyết định, đồng nghĩa chính xác với 決定した（けっていした） trong câu.",
                 "やめた có nghĩa là dừng lại hoặc bỏ, trái ngược với hành động quyết định tăng giá.",
-                "話し合った có nghĩa là thảo luận, đây là hành động có thể diễn ra trước khi quyết định nhưng không đồng nghĩa với 決定."
+                "話し合った（はなしあった） có nghĩa là thảo luận, đây là hành động có thể diễn ra trước khi quyết định nhưng không đồng nghĩa với 決定（けってい）."
               ]
             },
             {
@@ -2600,10 +2600,10 @@
               ],
               "explanation": "Từ '協力してくれた' mang ý nghĩa giúp đỡ, cộng tác, đồng nghĩa với '手伝って'.",
               "optionExplanations": [
-                "頑張って có nghĩa là cố gắng, không đồng nghĩa với hành động hợp tác giúp đỡ.",
-                "調べて có nghĩa là điều tra, tìm hiểu, không mang nghĩa hỗ trợ.",
+                "頑張って（がんばって） có nghĩa là cố gắng, không đồng nghĩa với hành động hợp tác giúp đỡ.",
+                "調べて（しらべて） có nghĩa là điều tra, tìm hiểu, không mang nghĩa hỗ trợ.",
                 "まとめて có nghĩa là tổng hợp lại, không phù hợp với ngữ nghĩa giúp đỡ nhau.",
-                "手伝って có nghĩa là giúp đỡ, cộng tác, đồng nghĩa với 協力してくれた trong câu."
+                "手伝って（てつだって） có nghĩa là giúp đỡ, cộng tác, đồng nghĩa với 協力してくれた（きょうりょくしてくれた） trong câu."
               ]
             },
             {
@@ -2725,10 +2725,10 @@
               ],
               "explanation": "Giữ bí mật (秘密にしている) nghĩa là không nói cho bất kỳ ai biết (誰にも話していない).",
               "optionExplanations": [
-                "誰にも話していない có nghĩa là không nói cho ai biết, đồng nghĩa hoàn toàn với việc giữ bí mật (秘密にしている).",
-                "誰かが知っている có nghĩa là ai đó biết, trái ngược với ý nghĩa giữ bí mật hoàn toàn.",
-                "みんなに話している có nghĩa là nói với mọi người, mâu thuẫn với việc giữ bí mật.",
-                "みんな知っている có nghĩa là mọi người đều biết, trái ngược với trạng thái đang được giữ bí mật."
+                "誰にも話していない（だれにもはなしていない） có nghĩa là không nói cho ai biết, đồng nghĩa hoàn toàn với việc giữ bí mật (秘密にしている（ひみつにしている）).",
+                "誰かが知っている（だれかがしっている） có nghĩa là ai đó biết, trái ngược với ý nghĩa giữ bí mật hoàn toàn.",
+                "みんなに話している（はなしている） có nghĩa là nói với mọi người, mâu thuẫn với việc giữ bí mật.",
+                "みんな知っている（しっている） có nghĩa là mọi người đều biết, trái ngược với trạng thái đang được giữ bí mật."
               ]
             },
             {
@@ -2928,10 +2928,10 @@
               ],
               "explanation": "Từ \"信用\" (shin-you) thường dùng để chỉ việc tin tưởng vào lòng tốt, sự chân thành hoặc năng lực của con người. Câu 1 dùng \"信用して\" để yêu cầu người khác tin tưởng mình là cách dùng chính xác và tự nhiên nhất.",
               "optionExplanations": [
-                "信用して dùng để yêu cầu người khác tin tưởng mình, là cách dùng chính xác và tự nhiên với từ 信用.",
-                "信用しやすい kết hợp không tự nhiên trong tiếng Nhật khi nói về không gian và dịch vụ của cửa hàng.",
-                "信用している dùng khi tin tưởng vào tương lai, nhưng trong ngữ cảnh này từ 期待している hoặc 信じてる sẽ tự nhiên hơn.",
-                "機械の信用 dùng không chính xác vì từ này ít khi dùng trực tiếp cho độ tin cậy của máy móc theo cách này."
+                "信用して（しんようして） dùng để yêu cầu người khác tin tưởng mình, là cách dùng chính xác và tự nhiên với từ 信用（しんよう）.",
+                "信用しやすい（しんようしやすい） kết hợp không tự nhiên trong tiếng Nhật khi nói về không gian và dịch vụ của cửa hàng.",
+                "信用（しんよう）している dùng khi tin tưởng vào tương lai, nhưng trong ngữ cảnh này từ 期待（きたい）している hoặc 信（しん）じてる sẽ tự nhiên hơn.",
+                "機械の信用（きかいのしんよう） dùng không chính xác vì từ này ít khi dùng trực tiếp cho độ tin cậy của máy móc theo cách này."
               ]
             },
             {
@@ -3107,10 +3107,10 @@
               ],
               "explanation": "PDF chọn lựa chọn 2: 発生 dùng cho sự việc xảy ra như động đất; câu yêu cầu tắt lửa khi động đất xảy ra.",
               "optionExplanations": [
-                "Suối nước nóng thường dùng từ 湧く (waku) chứ không dùng 発生する, nên cách kết hợp này không tự nhiên.",
-                "発生 dùng để chỉ các sự việc bất ngờ xảy ra như động đất, và nguồn hỗ trợ xác nhận đây là đáp án đúng.",
-                "Côn trùng xuất hiện nhiều dùng từ 発生する là hoàn toàn chính xác về mặt ý nghĩa và ngữ cảnh.",
-                "Ý tưởng nảy ra thường dùng 浮かぶ hoặc 出る, không dùng 発生する trong ngữ cảnh sáng tạo này."
+                "Suối nước nóng thường dùng từ 湧く（わく） (waku) chứ không dùng 発生する（はっせいする）, nên cách kết hợp này không tự nhiên.",
+                "発生（はっせい） dùng để chỉ các sự việc bất ngờ xảy ra như động đất, và nguồn hỗ trợ xác nhận đây là đáp án đúng.",
+                "Côn trùng xuất hiện nhiều dùng từ 発生する（はっせいする） là hoàn toàn chính xác về mặt ý nghĩa và ngữ cảnh.",
+                "Ý tưởng nảy ra thường dùng 浮かぶ（うかぶ） hoặc 出る（でる）, không dùng 発生する（はっせいする） trong ngữ cảnh sáng tạo này."
               ]
             },
             {
@@ -3266,10 +3266,10 @@
               ],
               "explanation": "Từ \"包む\" (tsutsumu) có nghĩa là gói, bọc một vật gì đó bằng giấy hoặc vải. Câu 2 sử dụng \"プレゼントを包む\" (gói quà) là cách dùng đúng và tự nhiên nhất.",
               "optionExplanations": [
-                "Báo cũ dùng dây buộc chứ không gói bọc bằng giấy, nên không hợp từ 包む.",
-                "プレゼントを包む là cách dùng chuẩn xác nhất của từ 包む với ý nghĩa gói quà bằng giấy đẹp.",
-                "Quần đảo Nhật Bản được bao quanh bởi biển dùng thể bị động của 包む là hoàn toàn phù hợp.",
-                "Ngón tay chảy máu phải dùng băng gạc quấn lại (巻く) chứ không dùng 包む (gói/bọc)."
+                "Báo cũ dùng dây buộc chứ không gói bọc bằng giấy, nên không hợp từ 包む（つつむ）.",
+                "プレゼントを包む（つつむ） là cách dùng chuẩn xác nhất của từ 包む（つつむ） với ý nghĩa gói quà bằng giấy đẹp.",
+                "Quần đảo Nhật Bản được bao quanh bởi biển dùng thể bị động của 包む（つつむ） là hoàn toàn phù hợp.",
+                "Ngón tay chảy máu phải dùng băng gạc quấn lại (巻く（まく）) chứ không dùng 包む（つつむ） (gói/bọc)."
               ]
             },
             {
@@ -3473,10 +3473,10 @@
               ],
               "explanation": "Từ \"量る\" (hāru) thường dùng để đo khối lượng, trọng lượng hoặc thể tích, ví dụ như cân bột mì để làm bánh. Các câu khác dùng sai ngữ cảnh (ghi chép tiền, bàn bạc, đếm số câu).",
               "optionExplanations": [
-                "Tiền đã tiêu phải dùng từ ghi chép (書く) hoặc tính toán (計算する) chứ không dùng 量る.",
-                "Cân bột mì để làm bánh là ngữ cảnh chuẩn xác nhất khi dùng động từ 量る để đo lường khối lượng.",
-                "Việc bàn bạc xem nên mời ai dùng 相談する chứ không dùng 量る.",
-                "Đếm số câu hỏi trả lời đúng phải dùng 数える, không dùng 量る vì từ này chỉ dùng cho đo lường số đo vật lý."
+                "Tiền đã tiêu phải dùng từ ghi chép (書く（かく）) hoặc tính toán (計算する（けいさんする）) chứ không dùng 量る（はかる）.",
+                "Cân bột mì để làm bánh là ngữ cảnh chuẩn xác nhất khi dùng động từ 量る（はかる） để đo lường khối lượng.",
+                "Việc bàn bạc xem nên mời ai dùng 相談する（そうだんする） chứ không dùng 量る（はかる）.",
+                "Đếm số câu hỏi trả lời đúng phải dùng 数える（かぞえる）, không dùng 量る（はかる） vì từ này chỉ dùng cho đo lường số đo vật lý."
               ]
             },
             {
@@ -3656,10 +3656,10 @@
               ],
               "explanation": "\"真剣に\" (shinken ni) có nghĩa là một cách nghiêm túc, dùng để diễn tả thái độ suy nghĩ nghiêm túc về chuyện kết hôn. Đáp án 4 dùng \"真剣な\" cho học sinh nhưng thực tế từ \"まじめな\" phù hợp hơn, tuy nhiên trong văn cảnh này đáp án 2 sai hoàn toàn về nghĩa danh từ, còn đáp án 3 là cách dùng trạng từ chuẩn xác nhất.",
               "optionExplanations": [
-                "Hướng dẫn sử dụng không thể dùng tính từ 真剣 (nghiêm túc) để miêu tả.",
-                "Từ 真剣 không tồn tại dưới dạng danh từ chỉ sự thật của vụ án như trong câu này.",
-                "真剣に考えている là cách kết hợp trạng từ với động từ hoàn hảo để chỉ thái độ suy nghĩ nghiêm túc.",
-                "Học sinh ngoan ngoãn, nghiêm túc thường dùng từ まじめな tự nhiên hơn là 真剣な."
+                "Hướng dẫn sử dụng không thể dùng tính từ 真剣（しんけん） (nghiêm túc) để miêu tả.",
+                "Từ 真剣（しんけん） không tồn tại dưới dạng danh từ chỉ sự thật của vụ án như trong câu này.",
+                "真剣に考えている（しんけんにかんがえている） là cách kết hợp trạng từ với động từ hoàn hảo để chỉ thái độ suy nghĩ nghiêm túc.",
+                "Học sinh ngoan ngoãn, nghiêm túc thường dùng từ まじめな tự nhiên hơn là 真剣な（しんけんな）."
               ]
             }
           ]
@@ -3801,10 +3801,10 @@
               ],
               "explanation": "Cấu trúc \"[Danh từ] への [Danh từ khác]\" dùng để chỉ hướng hoặc đối tượng của hành động/vật phía sau. Ở đây \"金閣寺への行き方\" có nghĩa là \"cách đi đến chùa Kinkaku-ji\".",
               "optionExplanations": [
-                "Trợ từ に chỉ điểm đến nhưng đi với danh từ 行き方 thì không tạo thành cụm từ bổ nghĩa trực tiếp chuẩn xác.",
+                "Trợ từ に chỉ điểm đến nhưng đi với danh từ 行き方（いきかた） thì không tạo thành cụm từ bổ nghĩa trực tiếp chuẩn xác.",
                 "Trợ từ で chỉ phương tiện hoặc địa điểm diễn ra hành động, không phù hợp để nối danh từ chỉ địa điểm và cách đi.",
                 "Cấu trúc とは dùng để định nghĩa, không dùng để nối danh từ chỉ hướng đi với danh từ phía sau.",
-                "Trợ từ への kết hợp giữa danh từ địa điểm và danh từ 行き方 tạo thành cụm nghĩa hướng tới địa điểm, là đáp án đúng."
+                "Trợ từ への kết hợp giữa danh từ địa điểm và danh từ 行き方（いきかた） tạo thành cụm nghĩa hướng tới địa điểm, là đáp án đúng."
               ]
             },
             {
@@ -4899,9 +4899,9 @@
               "explanation": "Cấu trúc \"~たほうがいいんじゃないですか\" dùng để đưa ra lời khuyên một cách nhẹ nhàng, gợi ý rằng nên ăn gì đó dù mệt.",
               "optionExplanations": [
                 "いいですか mang nghĩa \"được chứ?\", diễn tả câu hỏi xác nhận thông thường, không phải là cách đưa ra lời khuyên nhẹ nhàng.",
-                "悪いですか mang nghĩa \"tệ chứ?\", trái ngược hoàn toàn với ý nghĩa khuyên nhủ tích cực.",
+                "悪いですか（わるいですか） mang nghĩa \"tệ chứ?\", trái ngược hoàn toàn với ý nghĩa khuyên nhủ tích cực.",
                 "いいんじゃないですか là cấu trúc dùng để đưa ra lời khuyên một cách nhẹ nhàng, gợi ý rằng nên ăn gì đó dù mệt.",
-                "悪いんじゃないですか mang nghĩa \"chẳng phải tệ hơn sao?\", không phù hợp với mục đích đưa ra gợi ý giúp người khác tốt lên."
+                "悪いんじゃないですか（わるいんじゃないですか） mang nghĩa \"chẳng phải tệ hơn sao?\", không phù hợp với mục đích đưa ra gợi ý giúp người khác tốt lên."
               ]
             },
             {
@@ -5035,10 +5035,10 @@
               ],
               "explanation": "Người nói B đang nhận sự giúp đỡ từ người nói A (được giới thiệu gặp ông Murakami). Cấu trúc khiêm nhường ngữ \"ご紹介していただければ\" (nếu bạn giới thiệu cho tôi) là phù hợp nhất trong ngữ cảnh này.",
               "optionExplanations": [
-                "ご相談すれば là thể điều kiện dùng cho chủ thể tự tư vấn, nhưng ở đây là người nói B nhờ người A giúp đỡ nên không phù hợp.",
-                "ご紹介すれば là thể điều kiện tự làm hành động giới thiệu, không khớp với ngữ cảnh người B đang nhận sự giúp đỡ từ người A.",
-                "ご相談していただければ dùng kính ngữ sai đối tượng hoặc diễn đạt chưa chính xác về việc ai là người thực hiện hành động tư vấn cho ai.",
-                "ご紹介していただければ sử dụng cấu trúc khiêm nhường ngữ kết hợp với していただければ để chỉ việc người A giới thiệu giúp, rất phù hợp khi nhận sự giúp đỡ."
+                "ご相談すれば（そうだんすれば） là thể điều kiện dùng cho chủ thể tự tư vấn, nhưng ở đây là người nói B nhờ người A giúp đỡ nên không phù hợp.",
+                "ご紹介すれば（しょうかいすれば） là thể điều kiện tự làm hành động giới thiệu, không khớp với ngữ cảnh người B đang nhận sự giúp đỡ từ người A.",
+                "ご相談していただければ（そうだんしていただければ） dùng kính ngữ sai đối tượng hoặc diễn đạt chưa chính xác về việc ai là người thực hiện hành động tư vấn cho ai.",
+                "ご紹介していただければ（しょうかいしていただければ） sử dụng cấu trúc khiêm nhường ngữ kết hợp với していただければ để chỉ việc người A giới thiệu giúp, rất phù hợp khi nhận sự giúp đỡ."
               ]
             },
             {
@@ -5144,10 +5144,10 @@
               ],
               "explanation": "Chủ ngữ của hành động là người nghe (bạn), và đối tượng là bài văn của người nói. Do đó cần dùng tôn kính ngữ của 'xem' hướng về phía người nghe là 'ご覧になって'.",
               "optionExplanations": [
-                "拝見して là khiêm nhường ngữ của 'xem', dùng khi người nói tự xem đồ vật của mình hoặc người khác, không phải tôn kính ngữ hướng về người nghe.",
-                "お目にかかって là khiêm nhường ngữ chỉ việc 'gặp gỡ', không dùng cho hành động đọc hay xem bài văn.",
-                "召し上がって là tôn kính ngữ nghĩa là 'ăn/uống', không dùng cho hành động đọc bài viết.",
-                "ご覧になって là tôn kính ngữ của 'xem', dùng để hướng về hành động xem bài văn của người nghe (đối tác)."
+                "拝見して（はいけんして） là khiêm nhường ngữ của 'xem', dùng khi người nói tự xem đồ vật của mình hoặc người khác, không phải tôn kính ngữ hướng về người nghe.",
+                "お目にかかって（おめにかかって） là khiêm nhường ngữ chỉ việc 'gặp gỡ', không dùng cho hành động đọc hay xem bài văn.",
+                "召し上がって（めしあがって） là tôn kính ngữ nghĩa là 'ăn/uống', không dùng cho hành động đọc bài viết.",
+                "ご覧になって（ごらんになって） là tôn kính ngữ của 'xem', dùng để hướng về hành động xem bài văn của người nghe (đối tác)."
               ]
             },
             {
@@ -5245,10 +5245,10 @@
               ],
               "explanation": "Cụm từ \"これから\" chỉ thời điểm sắp xảy ra trong tương lai gần, kết hợp với thể bị động \"行われるところです\" (sắp được tổ chức) là chính xác để diễn tả lễ khai mạc.",
               "optionExplanations": [
-                "行われるところです kết hợp với \"これから\" (sắp sửa) để diễn tả sự việc chuẩn bị diễn ra trong tương lai gần.",
-                "行っているところです diễn tả hành động đang diễn ra, mâu thuẫn với từ chỉ thời gian \"これから\" (từ bây giờ/sắp tới).",
-                "行われているところです là thể bị động tiếp diễn, chỉ một hành động đang trong tiến trình diễn ra, không khớp với mốc thời gian sắp tới.",
-                "行うところです dùng thể chủ động, nhưng lễ khai mạc phải dùng thể bị động (được tổ chức) mới chính xác."
+                "行われるところです（おこなわれるところです） kết hợp với \"これから\" (sắp sửa) để diễn tả sự việc chuẩn bị diễn ra trong tương lai gần.",
+                "行っているところです（おこなっているところです） diễn tả hành động đang diễn ra, mâu thuẫn với từ chỉ thời gian \"これから\" (từ bây giờ/sắp tới).",
+                "行われているところです（おこなわれているところです） là thể bị động tiếp diễn, chỉ một hành động đang trong tiến trình diễn ra, không khớp với mốc thời gian sắp tới.",
+                "行うところです（おこなうところです） dùng thể chủ động, nhưng lễ khai mạc phải dùng thể bị động (được tổ chức) mới chính xác."
               ]
             },
             {
@@ -5321,7 +5321,13 @@
                 "vì đang …",
                 "bật (lên)"
               ],
-              "explanation": "Câu hoàn chỉnh là「聞いているから、つけておいてほしい」(vì anh đang nghe nên muốn em để tivi mở). Mảnh ở vị trí ★ là「ほしい」."
+              "explanation": "Câu hoàn chỉnh là「聞いているから、つけておいてほしい」(vì anh đang nghe nên muốn em để tivi mở). Mảnh ở vị trí ★ là「ほしい」.",
+              "optionExplanations": [
+                "おいて（おいて）: Dạng te của động từ おく, dùng trong cấu trúc làm sẵn/để nguyên trạng thái.",
+                "ほしい（ほしい）: Trợ từ chỉ mong muốn, kết thúc câu thể hiện nguyện vọng của người nói.",
+                "いるから（いるから）: Động từ đang tiếp diễn kết hợp với liên từ chỉ nguyên nhân.",
+                "つけて（つけて）: Dạng te của động từ つける, chỉ hành động bật tivi."
+              ]
             },
             {
               "number": 15,
@@ -5411,7 +5417,13 @@
                 "không ngủ",
                 "mặc dù là"
               ],
-              "explanation": "Câu hoàn chỉnh là「朝まで寝ずに勉強するつもりだったのに、いつの間にか寝てしまった」. Vì vậy mảnh ở ★ là「つもり」."
+              "explanation": "Câu hoàn chỉnh là「朝まで寝ずに勉強するつもりだったのに、いつの間にか寝てしまった」. Vì vậy mảnh ở ★ là「つもり」.",
+              "optionExplanations": [
+                "勉強する（べんきょうする）: Động từ chỉ hành động học, bổ nghĩa cho dự định.",
+                "つもり（つもり）: Danh từ chỉ dự định, kết hợp với cấu trúc mặc dù để diễn tả sự trái ngược.",
+                "寝ずに（ねずに）: Cấu trúc không làm gì đó, bổ nghĩa cho hành động học.",
+                "だったのに（だったのに）: Cấu trúc mặc dù là, dùng để diễn tả sự thất vọng hoặc kết quả trái ngược."
+              ]
             },
             {
               "number": 16,
@@ -5493,7 +5505,13 @@
                 "trở nên (có thể)",
                 "nếu tôi không nói"
               ],
-              "explanation": "Câu hoàn chỉnh là「娘にはピアノがひけるようになってほしいんですが、私が言わないと練習しようとしません」. Mảnh ở ★ là「練習しようと」."
+              "explanation": "Câu hoàn chỉnh là「娘にはピアノがひけるようになってほしいんですが、私が言わないと練習しようとしません」. Mảnh ở ★ là「練習しようと」.",
+              "optionExplanations": [
+                "ほしいんですが（ほしいんですが）: Cấu trúc mong muốn kết hợp với liên từ nối câu.",
+                "練習しようと（れんしゅうしようと）: Động từ ý chí kết hợp với trợ từ chỉ nội dung hành động.",
+                "ようになって（ようになって）: Cấu trúc chỉ sự thay đổi trạng thái, kết nối vế câu.",
+                "私が言わないと（わたしがいわないと）: Cấu trúc điều kiện nếu không làm gì đó."
+              ]
             },
             {
               "number": 17,
@@ -5615,7 +5633,13 @@
                 "đã từng nghe",
                 "tên là"
               ],
-              "explanation": "Câu hoàn chỉnh là「お名前は聞いたことがありますが、会ったことはありません」. Vì vậy mảnh ở ★ là「ありますが」."
+              "explanation": "Câu hoàn chỉnh là「お名前は聞いたことがありますが、会ったことはありません」. Vì vậy mảnh ở ★ là「ありますが」.",
+              "optionExplanations": [
+                "ありますが（ありますが）: Động từ tồn tại kết hợp với liên từ nối câu.",
+                "会ったことは（あったことは）: Động từ gặp chia ở dạng quá khứ, chỉ trải nghiệm.",
+                "聞いたことが（きいたことが）: Động từ nghe chia ở dạng quá khứ, chỉ trải nghiệm.",
+                "お名前は（おなまえは）: Danh từ chỉ tên, đóng vai trò chủ đề câu."
+              ]
             },
             {
               "number": 18,
@@ -5737,7 +5761,13 @@
                 "dù đã xem nhưng",
                 "mấy lần"
               ],
-              "explanation": "Câu hoàn chỉnh là「今まで何度も見たけれど、何度見ても感動して泣いてしまう」. Vì vậy mảnh ở ★ là「何度」."
+              "explanation": "Câu hoàn chỉnh là「今まで何度も見たけれど、何度見ても感動して泣いてしまう」. Vì vậy mảnh ở ★ là「何度」.",
+              "optionExplanations": [
+                "見ても（みても）: Cấu trúc dù làm gì đó, diễn tả sự lặp lại.",
+                "何度も（なんども）: Trạng từ chỉ tần suất nhiều lần.",
+                "見たけれど（みたけれど）: Động từ quá khứ kết hợp với liên từ nối câu.",
+                "何度（なんど）: Từ nghi vấn chỉ số lần, dùng trong cấu trúc lặp lại."
+              ]
             },
             {
               "number": 19,
@@ -6526,8 +6556,8 @@
               "optionExplanations": [
                 "するつもりだ có nghĩa là dự định làm, nhưng đoạn văn đang kể lại thói quen thư giãn hiện tại chứ không chỉ là một kế hoạch đơn thuần.",
                 "しなくなった có nghĩa là không còn làm nữa, trái ngược với nội dung tác giả thường xuyên ra công viên để thư giãn.",
-                "することが多くなった diễn tả việc tác giả ngày càng đi dạo công viên nhiều hơn, hoàn toàn phù hợp với mạch văn kể về thói quen giải tỏa mệt mỏi.",
-                "しないで帰った có nghĩa là về nhà mà không làm gì, không khớp với nội dung tác giả đang tận hưởng thời gian ở công viên."
+                "することが多くなった（おおくなった） diễn tả việc tác giả ngày càng đi dạo công viên nhiều hơn, hoàn toàn phù hợp với mạch văn kể về thói quen giải tỏa mệt mỏi.",
+                "しないで帰った（かえった） có nghĩa là về nhà mà không làm gì, không khớp với nội dung tác giả đang tận hưởng thời gian ở công viên."
               ]
             },
             {
@@ -6590,7 +6620,7 @@
                 "「この」 dùng để chỉ sự vật, thời gian ở gần người nói, không phù hợp với mốc thời gian chưa xác định trong câu chuyện kể lại.",
                 "「その」 dùng để chỉ sự vật, thời gian đã được nhắc đến trước đó, nhưng ở đây là lần đầu tiên nhắc tới thời điểm đó.",
                 "「あの」 dùng để chỉ sự vật, thời gian ở xa cả người nói và người nghe, không dùng cho thời điểm trong câu chuyện này.",
-                "「ある時」 có nghĩa là “một lần nọ”, dùng để kể một sự việc xảy ra vào thời điểm chưa xác định, hoàn toàn phù hợp với ngữ cảnh kể chuyện."
+                "「ある時（あるとき）」 có nghĩa là “một lần nọ”, dùng để kể một sự việc xảy ra vào thời điểm chưa xác định, hoàn toàn phù hợp với ngữ cảnh kể chuyện."
               ]
             },
             {
@@ -6763,10 +6793,10 @@
               ],
               "explanation": "Tác giả bày tỏ mong muốn cá nhân của mình về việc muốn thử cùng bạn bè ở Nhật trải qua thời gian ở công viên giống như ở đất nước của cô ấy (~てみたい).",
               "optionExplanations": [
-                "「過ごすことは無理だ」 nghĩa là việc trải qua thời gian là bất khả thi, trái ngược với mong muốn tích cực của tác giả.",
-                "「過ごしてみたい」 thể hiện mong muốn cá nhân muốn thử làm gì đó (~てみたい), phù hợp với tâm nguyện của tác giả ở cuối bài.",
-                "「過ごすことはやめよう」 nghĩa là thôi việc trải qua thời gian, không khớp với ý định muốn gắn kết cùng bạn bè.",
-                "「過ごしてほしい」 nghĩa là muốn người khác làm gì cho mình, nhưng chủ ngữ ở đây là tác giả và bạn bè cùng làm."
+                "「過ごすことは無理だ（すごすことはむりだ）」 nghĩa là việc trải qua thời gian là bất khả thi, trái ngược với mong muốn tích cực của tác giả.",
+                "「過ごしてみたい（すごしてみたい）」 thể hiện mong muốn cá nhân muốn thử làm gì đó (~てみたい), phù hợp với tâm nguyện của tác giả ở cuối bài.",
+                "「過ごすことはやめよう（すごすことはやめよう）」 nghĩa là thôi việc trải qua thời gian, không khớp với ý định muốn gắn kết cùng bạn bè.",
+                "「過ごしてほしい（すごしてほしい）」 nghĩa là muốn người khác làm gì cho mình, nhưng chủ ngữ ở đây là tác giả và bạn bè cùng làm."
               ]
             },
             {
@@ -8287,7 +8317,7 @@
               ],
               "explanation": "Thông tin dịch vụ ghi rõ 'インターネットで簡単に注文できます' (Có thể đặt hàng dễ dàng trên internet) và có chú thích '店頭でもご注文を受け付けています' (Tại cửa hàng cũng nhận đặt hàng).",
               "optionExplanations": [
-                "Dịch vụ có ghi rõ có thể đặt hàng trên internet và có chú thích nhận đặt hàng tại cửa hàng (店頭でもご注文を受け付けています).",
+                "Dịch vụ có ghi rõ có thể đặt hàng trên internet và có chú thích nhận đặt hàng tại cửa hàng (店頭でもご注文を受け付けています（てんとうでもごちゅうもんをうけつけています）).",
                 "Bài viết chỉ nêu từ 1 hộp cũng OK và từ 50 hộp trở lên thì trao đổi giao hàng, chứ không giới hạn mức tối đa là 50 cái.",
                 "Quy định đặt hàng là trước 9 giờ 30 phút sáng của ngày hôm trước, chứ không phải mấy giờ cũng được.",
                 "Bước 3 hướng dẫn thanh toán tại quầy thu ngân khi nhận hàng, chứ không phải thanh toán lúc đặt."
@@ -8803,8 +8833,8 @@
               ],
               "explanation": "Theo đoạn văn, các công ty bất động sản lớn đã mua lại các vật phẩm cũ, cải tạo rồi bán lại (kinh doanh vòng quay nhanh), khác với việc xây mới, điều này giúp thu lợi nhuận trong thời gian ngắn.",
               "optionExplanations": [
-                "Đúng do đoạn văn nêu rõ các công ty lớn đã mua lại nhà cũ (中古物件), cải tạo và bán lại, giúp thu lợi nhuận trong thời gian ngắn.",
-                "Sai vì đoạn văn khẳng định họ làm ngược lại với việc xây mới (新しく建てる場合と違って).",
+                "Đúng do đoạn văn nêu rõ các công ty lớn đã mua lại nhà cũ (中古物件（ちゅうこぶっけん）), cải tạo và bán lại, giúp thu lợi nhuận trong thời gian ngắn.",
+                "Sai vì đoạn văn khẳng định họ làm ngược lại với việc xây mới (新しく建てる場合と違って（あたらしくたてるばあいとちがって）).",
                 "Sai vì bài không đề cập đến việc giá bất động sản ổn định, thực tế thời điểm đó giá tăng liên tục như thần thoại.",
                 "Sai vì giá bất động sản giảm là hiện tượng xảy ra sau khi bong bóng sụp đổ, không phải nguyên nhân thu lợi nhuận trong thời kỳ bong bóng."
               ]
@@ -9827,10 +9857,10 @@
               ],
               "explanation": "Câu này mang ý nghĩa cảnh báo rằng việc kỳ vọng thái quá hay khen ngợi quá mức gây áp lực (gánh nặng) cho người trong cuộc là điều không tốt, dù việc tin tưởng vẫn rất quan trọng.",
               "optionExplanations": [
-                "Sai vì cụm từ \"考えものだ\" mang nghĩa là việc đó là không tốt hoặc cần phải xem xét lại, chứ không khẳng định là cần thiết.",
-                "Đúng do \"負担になるような\" chỉ việc gây áp lực và \"考えものだ\" thể hiện sự không tốt, mang ý nghĩa cảnh báo việc kỳ vọng quá mức là không nên.",
+                "Sai vì cụm từ \"考えものだ（かんがえものだ）\" mang nghĩa là việc đó là không tốt hoặc cần phải xem xét lại, chứ không khẳng định là cần thiết.",
+                "Đúng do \"負担になるような（ふたんになるような）\" chỉ việc gây áp lực và \"考えものだ（かんがえものだ）\" thể hiện sự không tốt, mang ý nghĩa cảnh báo việc kỳ vọng quá mức là không nên.",
                 "Sai vì bài không hề đề cập đến việc khen ngợi giúp giảm bớt gánh nặng.",
-                "Sai vì \"ほめすぎは考えものだ\" nghĩa là việc khen ngợi quá mức là có vấn đề, không phải khuyên nên nghĩ đến việc khen nhiều."
+                "Sai vì \"ほめすぎは考えものだ（ほめすぎはかんがえものだ）\" nghĩa là việc khen ngợi quá mức là có vấn đề, không phải khuyên nên nghĩ đến việc khen nhiều."
               ]
             },
             {
@@ -12827,7 +12857,7 @@
               ],
               "explanation": "「聞いて驚いたのだが」に続く文で、新幹線は停車駅だけでなく通過する駅の時間までも15秒単位で決まっていると述べられているため。",
               "optionExplanations": [
-                "Đáp án đúng được suy ra trực tiếp từ phần giải thích phía sau \"聞いて驚いたのだが\", trong đó nêu rõ thời gian dừng, xuất phát và cả thời gian qua ga được quy định 15 giây một.",
+                "Đáp án đúng được suy ra trực tiếp từ phần giải thích phía sau \"聞いて驚いたのだが（きいておどろいたのだが）\", trong đó nêu rõ thời gian dừng, xuất phát và cả thời gian qua ga được quy định 15 giây một.",
                 "Phương án này sai vì nội dung tập trung vào độ chi tiết được quy định chứ không đề cập việc ghi trong bảng giờ tàu ở ga.",
                 "Phương án này không hợp lý vì thời gian do hệ thống/quy định công ty chứ không phải do người quen quyết định.",
                 "Phương án này không chính xác vì máy tính chỉ hỗ trợ tính tốc độ ở một số đoạn, còn việc quy định thời gian chi tiết là quy chuẩn của tuyến tàu."
@@ -13158,7 +13188,7 @@
               ],
               "explanation": "Theo đoạn văn, \"運転士になるためには厳しいトレーニングが必要で、特に距離と時間から適当な速度を計算する訓練をしっかり受けなければならないそうだ。\", đáp án 0 hoàn toàn phù hợp.",
               "optionExplanations": [
-                "Đáp án đúng khớp với câu văn trong bài: \"特に距離と時間から適当な速度を計算する訓練をしっかり受けなければならない\".",
+                "Đáp án đúng khớp với câu văn trong bài: \"特に距離と時間から適当な速度を計算する訓練をしっかり受けなければならない（とくにきょりとじかんからてきとうなそくどをけいさんするくんれんをしっかりうけなければならない）\".",
                 "Phương án này sai vì việc tính toán do người lái tàu thực hiện trong đầu dựa trên khoảng cách và thời gian chứ không phải hoàn toàn do máy tính huấn luyện.",
                 "Phương án này không đúng vì nội dung bài nhấn mạnh người lái tàu tự tính toán tốc độ chứ không phải chỉ tuân thủ tốc độ do máy tính quyết định.",
                 "Phương án này không chính xác vì quá trình huấn luyện bao trùm toàn bộ hành trình tính toán tốc độ từ khoảng cách và thời gian chứ không chỉ riêng lúc vào sân ga."
@@ -14708,8 +14738,8 @@
               "explanation": "Chủ nhật tuần này vào buổi sáng có sự kiện 【森の朝市】 (9:00~12:00) dành cho \"どなたでも可\" (bất kỳ ai cũng được), và \"参加費：買い物をする場合は、野菜の代金が必要です。\" (Phí tham gia: trường hợp mua sắm thì cần tiền mua rau). Các sự kiện khác hoặc không diễn ra vào Chủ nhật, hoặc không phù hợp với trẻ 5 tuổi (ví dụ nhạc hội từ tiểu học trở lên).",
               "optionExplanations": [
                 "Phương án này tính nhầm phí tham gia của sự kiện tản bộ (100 yên x 2), nhưng sự kiện đó diễn ra vào chủ nhật tuần thứ 4 lúc 13:00 (buổi chiều) và không khớp với mốc buổi sáng.",
-                "Đáp án đúng vì vào buổi sáng Chủ nhật có sự kiện \"森の朝市\" dành cho mọi lứa tuổi (どなたでも可) từ 9:00 đến 12:00, phí tham gia chỉ tùy thuộc vào việc mua rau củ.",
-                "Phương án này không đúng vì sự kiện \"森レストランの音楽会\" yêu cầu đối tượng phải từ học sinh tiểu học trở lên (con 5 tuổi chưa đủ tuổi tham gia).",
+                "Đáp án đúng vì vào buổi sáng Chủ nhật có sự kiện \"森の朝市（もりのあさいち）\" dành cho mọi lứa tuổi (どなたでも可（か）) từ 9:00 đến 12:00, phí tham gia chỉ tùy thuộc vào việc mua rau củ.",
+                "Phương án này không đúng vì sự kiện \"森レストランの音楽会（もりれすとらんのおんがくかい）\" yêu cầu đối tượng phải từ học sinh tiểu học trở lên (con 5 tuổi chưa đủ tuổi tham gia).",
                 "Phương án này sai vì không có mức phí cố định 12.000 yên nào được đề cập trong các sự kiện phù hợp vào buổi sáng Chủ nhật."
               ]
             },
@@ -14968,9 +14998,9 @@
               ],
               "explanation": "チンさんは森の木や植物が好きなので、【自然散策】に参加するのが適切である。【自然散策】の申込み方法は「当日先着15人まで。当日9時から受付を開始します。」と書かれているため、イベントの日に9時に公園に行くことになり、オプション1が正しい。",
               "optionExplanations": [
-                "Đúng vì mục 【自然散策】 quy định nhận đăng ký từ 9 giờ sáng ngay trong ngày diễn ra sự kiện.",
+                "Đúng vì mục 【自然散策（しぜんさんさく）】 quy định nhận đăng ký từ 9 giờ sáng ngay trong ngày diễn ra sự kiện.",
                 "Sai vì thời gian đăng ký là vào ngày diễn ra sự kiện, không phải ngày trước đó.",
-                "Sai vì 【自然散策】 không yêu cầu đặt chỗ trước qua điện thoại mà đăng ký trực tiếp tại chỗ vào ngày diễn ra.",
+                "Sai vì 【自然散策（しぜんさんさく）】 không yêu cầu đặt chỗ trước qua điện thoại mà đăng ký trực tiếp tại chỗ vào ngày diễn ra.",
                 "Sai vì sự kiện này không áp dụng hình thức đặt chỗ qua trang web trước ngày đi."
               ]
             }
@@ -15343,9 +15373,9 @@
               "passage": null,
               "questionVi": "",
               "optionsVi": [
-                "",
-                "",
-                "",
+                "Ghi chú nhiều hơn nữa",
+                "Dừng việc ghi chú lại",
+                "Làm bài tập về nhà đàng hoàng",
                 "Nghĩ từ trái nghĩa."
               ],
               "underlineForms": [],
@@ -15575,8 +15605,8 @@
               "optionExplanations": [
                 "Lựa chọn 1 \"もっとたくさんメモする\" (Ghi chú nhiều hơn nữa) không phải là điều giáo viên hướng dẫn tiếp theo vì học sinh đã làm việc ghi chú rồi.",
                 "Lựa chọn 2 \"メモすることをやめる\" (Dừng việc ghi chú lại) sai vì giáo viên bảo dùng các từ trong ghi chú để suy nghĩ tiếp.",
-                "Lựa chọn 3 \"宿題をきちんとやる\" (Làm bài tập về nhà đàng hoàng) là hiểu sai ý ví dụ về từ \"宿題\" mà giáo viên đưa ra.",
-                "Lựa chọn 4 \"はんたいのことばを考える\" (Nghĩ từ trái nghĩa) khớp hoàn toàn với chỉ dẫn của giáo viên trong bài."
+                "Lựa chọn 3 \"宿題をきちんとやる（しゅくだいをきちんとやる）\" (Làm bài tập về nhà đàng hoàng) là hiểu sai ý ví dụ về từ \"宿題（しゅくだい）\" mà giáo viên đưa ra.",
+                "Lựa chọn 4 \"はんたいのことばを考える（かんがえる）\" (Nghĩ từ trái nghĩa) khớp hoàn toàn với chỉ dẫn của giáo viên trong bài."
               ]
             },
             {
@@ -15632,10 +15662,10 @@
               "passage": null,
               "questionVi": "",
               "optionsVi": [
-                "",
-                "",
-                "",
-                ""
+                "Hát",
+                "Chơi piano",
+                "Chơi guitar",
+                "Chơi violin"
               ],
               "underlineForms": [],
               "answerSourceNote": "Đáp án đối chiếu với lựa chọn được đánh dấu trong tài liệu PDF.",
@@ -15905,10 +15935,10 @@
               "passage": null,
               "questionVi": "",
               "optionsVi": [
-                "",
-                "",
-                "",
-                ""
+                "Mỹ",
+                "Trong nước Nhật",
+                "Philippines",
+                "New Zealand"
               ],
               "underlineForms": [],
               "answerSourceNote": "Đáp án đối chiếu với lựa chọn được đánh dấu trong tài liệu PDF.",
@@ -16210,10 +16240,10 @@
               "passage": null,
               "questionVi": "",
               "optionsVi": [
-                "",
-                "",
-                "",
-                ""
+                "Sửa cách dùng từ",
+                "Đặt câu hỏi về nội dung",
+                "Chăm chút tư thế",
+                "Kiểm tra tốc độ nói"
               ],
               "underlineForms": [],
               "answerSourceNote": "Đáp án đối chiếu với lựa chọn được đánh dấu trong tài liệu PDF.",
@@ -16464,10 +16494,10 @@
               ],
               "explanation": "Giáo viên hướng dẫn hoạt động trong buổi học hôm nay là luyện tập theo cặp với người ngồi bên cạnh, sau đó yêu cầu: 「相手の話を聞いて、内容について、何か必ず質問してください」 (Lắng nghe bài phát biểu của đối phương và nhất định phải đặt câu hỏi về nội dung đó).",
               "optionExplanations": [
-                "Lựa chọn 1 (Sửa cách dùng từ): Không chính xác vì việc này đã được làm ở tuần trước (先週は話したいことを書いて、ことばの使い方も直しましたね).",
+                "ことばの使い方をなおす（つかいかたをなおす）: Việc này đã được thực hiện từ tuần trước, không phải hoạt động của hôm nay.",
                 "Lựa chọn 2 (Đặt câu hỏi về nội dung): Chính xác vì giáo viên yêu cầu người nghe phải đặt câu hỏi về nội dung bài phát biểu của bạn bên cạnh.",
-                "Lựa chọn 3 (Chăm chút tư thế): Không chính xác vì tư thế như cách đứng sẽ được học vào tuần tới (姿勢については来週やります).",
-                "Lựa chọn 4 (Kiểm tra tốc độ nói): Không chính xác vì việc kiểm tra tốc độ nói được dặn làm ở nhà (話す速さは家で時計を見ながらチェックしてくださいね)."
+                "Lựa chọn 3 (Chăm chút tư thế): Không chính xác vì tư thế như cách đứng sẽ được học vào tuần tới (姿勢については来週やります（しせいについてはらいしゅうやります）).",
+                "Lựa chọn 4 (Kiểm tra tốc độ nói): Không chính xác vì việc kiểm tra tốc độ nói được dặn làm ở nhà (話す速さは家で時計を見ながらチェックしてくださいね（はなすはやさはいえでとけいをみながらちぇっくしてくださいね）)."
               ]
             },
             {
@@ -16544,9 +16574,9 @@
               "questionVi": "",
               "optionsVi": [
                 "Đi lấy áp phích.",
-                "",
-                "",
-                ""
+                "Kiểm tra máy chiếu",
+                "Quyết định công việc cho nhân viên",
+                "Họp bàn"
               ],
               "underlineForms": [],
               "answerSourceNote": "Đáp án đối chiếu với lựa chọn được đánh dấu trong tài liệu PDF.",
@@ -16730,9 +16760,9 @@
               "explanation": "Trong hội thoại, sau khi xác nhận áp phích đã được giao đến nơi, người đàn ông đề xuất: 「プロジェクターがきちんと動くかどうか確認したほうがいいですね」. Người phụ nữ liền đáp: 「あ、じゃあこの後すぐお願いします」 (À, vậy thì nhờ anh làm việc đó ngay sau đây nhé), và anh đồng ý. Do đó, việc đầu tiên anh ấy sẽ làm là kiểm tra máy chiếu.",
               "optionExplanations": [
                 "Đi lấy áp phích: Không chính xác vì người đàn ông cho biết áp phích đã được giao đến nơi rồi (ここにちゃんと), không cần phải đi lấy nữa.",
-                "Kiểm tra máy chiếu: Chính xác vì người phụ nữ đã nhờ anh ấy kiểm tra máy chiếu ngay sau đó (この後すぐお願いします) và anh ấy đã đồng ý.",
+                "Kiểm tra máy chiếu: Chính xác vì người phụ nữ đã nhờ anh ấy kiểm tra máy chiếu ngay sau đó (この後すぐお願いします（このあとすぐおねがいします）) và anh ấy đã đồng ý.",
                 "Quyết định công việc cho nhân viên: Không chính xác vì việc phân công công việc đã được quyết định rồi.",
-                "Họp bàn (Uchiawase): Không chính xác vì buổi họp bàn công việc được lên lịch vào chiều nay (今日の午後、打ち合わせします), không phải là việc cần làm ngay lúc này trước."
+                "打ち合わせ（うちあわせ）をする: Buổi họp bàn công việc đã được lên lịch vào chiều nay, không phải việc cần làm ngay lúc này."
               ]
             },
             {
@@ -16840,10 +16870,10 @@
               "passage": null,
               "questionVi": "",
               "optionsVi": [
-                "",
-                "",
-                "",
-                ""
+                "Thứ Năm lúc 10 giờ sáng",
+                "Thứ Năm lúc 4 giờ chiều",
+                "Thứ Sáu lúc 10 giờ sáng",
+                "Thứ Sáu lúc 4 giờ chiều"
               ],
               "underlineForms": [],
               "answerSourceNote": "Đáp án đối chiếu với lựa chọn được đánh dấu trong tài liệu PDF.",
@@ -17138,10 +17168,10 @@
               ],
               "explanation": "Người phụ nữ muốn đổi lịch học guitar sang thứ Năm lúc 4 giờ chiều, nhưng nhân viên thông báo giờ đó đã kín chỗ và đề nghị chuyển sang cùng giờ vào ngày hôm sau (tức là thứ Sáu). Người phụ nữ đã đồng ý: 'えっと、あ、金曜日ですね。大丈夫です。それで、お願いします。' (À, vâng, là thứ Sáu phải không ạ. Không sao cả. Vậy nhờ anh/chị xếp lịch đó cho tôi). Do đó, đáp án đúng là thứ Sáu lúc 4 giờ chiều.",
               "optionExplanations": [
-                "木曜日の午前10時 không chính xác vì người phụ nữ ban đầu định đổi sang thứ Năm lúc 4 giờ chiều, nhưng giờ đó đã kín.",
-                "木曜日の午後4時 không chính xác vì đây là giờ người phụ nữ đề xuất ban đầu nhưng đã bị đầy chỗ.",
-                "金曜日の午前10時 không chính xác vì nhân viên đề xuất '翌日の同じ時間' (cùng giờ đó vào ngày hôm sau), tức là 4 giờ chiều.",
-                "金曜日の午後4時 là đáp án chính xác vì sau khi thứ Năm bị đầy, người phụ nữ đã đồng ý dời lịch sang 4 giờ chiều thứ Sáu."
+                "Thứ Năm lúc 10 giờ sáng: không chính xác vì người phụ nữ ban đầu định đổi sang thứ Năm lúc 4 giờ chiều, nhưng giờ đó đã kín.",
+                "Thứ Năm lúc 4 giờ chiều: không chính xác vì đây là giờ người phụ nữ đề xuất ban đầu nhưng đã bị đầy chỗ.",
+                "Thứ Sáu lúc 10 giờ sáng: không chính xác vì nhân viên đề xuất '翌日の同じ時間（よくじつのおなじじかん）' (cùng giờ đó vào ngày hôm sau), tức là 4 giờ chiều.",
+                "Thứ Sáu lúc 4 giờ chiều: là đáp án chính xác vì sau khi thứ Năm bị đầy, người phụ nữ đã đồng ý dời lịch sang 4 giờ chiều thứ Sáu."
               ]
             },
             {
@@ -17197,10 +17227,10 @@
               "passage": null,
               "questionVi": "",
               "optionsVi": [
-                "",
-                "",
-                "",
-                ""
+                "Đang sửa máy in ở nhà",
+                "Máy in ở cửa hàng tiện lợi không hoạt động",
+                "Phải chờ đợi mới dùng được máy in ở cửa hàng",
+                "Máy in ở trung tâm công dân không dùng được"
               ],
               "underlineForms": [],
               "answerSourceNote": "Đáp án đối chiếu với lựa chọn được đánh dấu trong tài liệu PDF.",
@@ -17380,9 +17410,9 @@
               "explanation": "Người phụ nữ giải thích nguyên nhân đến muộn là do máy in ở nhà không hoạt động nên cô đã phải ra cửa hàng tiện lợi, nhưng ở đó có người đang xếp hàng chờ nên không thể sử dụng ngay lập tức: '自宅のプリンターが動かなくなってしまって、ちょっと資料作りが...。家に行ったんですけど、人が並んでて、待たないといけなかったんです。' (máy in ở nhà tôi tự nhiên không chạy được, nên việc làm tài liệu hơi... Không, tôi đã ra cửa hàng tiện lợi gần nhà, nhưng có người đang xếp hàng nên phải chờ). Do đó, đáp án đúng chỉ ra việc máy ở cửa hàng tiện lợi không thể dùng ngay (phải chờ đợi).",
               "optionExplanations": [
                 "じたくのプリンターをなおしていたから không chính xác vì cô ấy không tự sửa máy in ở nhà mà đã đi ra ngoài hàng tiện lợi.",
-                "コンビニのプリンターが動かなかったから không chính xác vì máy in ở cửa hàng tiện lợi vẫn hoạt động, chỉ là có người đang xếp hàng.",
+                "Máy in ở cửa hàng tiện lợi không hoạt động: không chính xác vì máy in ở cửa hàng tiện lợi vẫn hoạt động, chỉ là có người đang xếp hàng.",
                 "コンビニのプリンターがすぐつかえなかったから là đáp án chính xác vì cô ấy phải xếp hàng chờ đợi mới dùng được.",
-                "区民センターのプリンターがつかえなかったから không chính xác vì đây là máy ở trung tâm mà người đàn ông đề nghị cho dùng lần sau."
+                "区民センターのプリンターがつかえなかったから（くみんせんたーのぷりんたーがつかえなかったから） không chính xác vì đây là máy ở trung tâm mà người đàn ông đề nghị cho dùng lần sau."
               ]
             },
             {
@@ -17454,10 +17484,10 @@
               "passage": null,
               "questionVi": "",
               "optionsVi": [
-                "",
-                "",
-                "",
-                ""
+                "Nhiều màu sắc",
+                "Giá rẻ",
+                "Bền, khó hỏng",
+                "Rất nhẹ"
               ],
               "underlineForms": [],
               "answerSourceNote": "Đáp án đối chiếu với lựa chọn được đánh dấu trong tài liệu PDF.",
@@ -17812,10 +17842,10 @@
               ],
               "explanation": "Người nam giới giới thiệu về chiếc máy tính mới của Điện máy Midori rằng: 'そんなに安くはないんですけど、丈夫で壊れにくいんです。' (Giá không hẳn là rẻ, nhưng nó bền và khó hỏng). Sau đó anh ấy cũng nhấn mạnh thêm: '外出先でよく使うんなら、丈夫なほうがいいと思いますよ。' (nếu hay dùng ở bên ngoài thì loại bền sẽ tốt hơn). Do đó, điểm tốt của máy tính này là bền, khó hỏng.",
               "optionExplanations": [
-                "色のしゅるいが多いところ không chính xác vì người nam có nhắc đến việc có nhiều màu nhưng cũng nói 'それはそんなに重要なことじゃないですね' (điều đó không quan trọng lắm).",
-                "ねだんが安いところ không chính xác vì người nam đã nói 'そんなに安くはないんですけど' (giá không hẳn là rẻ).",
-                "こわれにくいところ là đáp án chính xác vì người nam khẳng định máy '丈夫で壊れにくいんです' (bền và khó hỏng).",
-                "とても軽いところ không chính xác vì anh ấy đã nói rõ '特に軽いってことはありませんけど' (không hẳn là rất nhẹ)."
+                "色のしゅるいが多いところ（いろのしゅるいがおおいところ） không chính xác vì người nam có nhắc đến việc có nhiều màu nhưng cũng nói 'それはそんなに重要なことじゃないですね（じゅうようなことじゃないですね）' (điều đó không quan trọng lắm).",
+                "ねだんが安いところ（やすいところ）: Người nam nói rõ máy tính này không hề rẻ.",
+                "Bền, khó hỏng: là đáp án chính xác vì người nam khẳng định máy '丈夫で壊れにくいんです（じょうぶでこわれにくいんです）' (bền và khó hỏng).",
+                "とても軽いところ（かるいところ） không chính xác vì anh ấy đã nói rõ '特に軽いってことはありませんけど（とくにかるいってことはありませんけど）' (không hẳn là rất nhẹ)."
               ]
             },
             {
@@ -17883,10 +17913,10 @@
               "passage": null,
               "questionVi": "",
               "optionsVi": [
-                "",
-                "",
-                "",
-                ""
+                "Đặt lịch khám bệnh",
+                "Thay đổi giờ hẹn",
+                "Thay đổi ngày hẹn",
+                "Yêu cầu tiệm gọi lại"
               ],
               "underlineForms": [],
               "answerSourceNote": "Đáp án đối chiếu với lựa chọn được đánh dấu trong tài liệu PDF.",
@@ -18101,10 +18131,10 @@
               ],
               "explanation": "Người phụ nữ để lại lời nhắn trên điện thoại của tiệm làm tóc vì sáng mai có việc bận nên muốn đổi giờ hẹn sang 1 giờ chiều: 'すみません、ちょっと午前中都合が悪くなってしまって……。午後1時に変えていただくことはできますか。' (Xin lỗi, sáng mai tôi có chút việc bận... Không biết có thể đổi sang 1 giờ chiều được không ạ?). Do đó, mục đích gọi điện là để thay đổi giờ hẹn.",
               "optionExplanations": [
-                "びょういんをよやくするため không chính xác vì cô ấy gọi đến tiệm làm tóc (美容院), không phải bệnh viện (病院).",
-                "よやくの時間をかえてもらうため là đáp án chính xác vì cô ấy muốn đổi lịch hẹn từ 10 giờ sáng sang 1 giờ chiều.",
-                "よやくの日をかえてもらうため không chính xác vì cô ấy chỉ đổi giờ trong ngày hôm đó (nếu không được mới tính đến ngày kia), mục đích chính là đổi giờ hẹn.",
-                "びょういんから電話してもらうため không chính xác vì cô ấy gọi cho tiệm làm tóc và yêu cầu họ gọi lại cho mình về việc đổi giờ."
+                "Đặt lịch khám bệnh: không chính xác vì cô ấy gọi đến tiệm làm tóc (美容院（びよういん）), không phải bệnh viện (病院（びょういん）).",
+                "よやくの時間をかえてもらうため（じかんをかえてもらうため） là đáp án chính xác vì cô ấy muốn đổi lịch hẹn từ 10 giờ sáng sang 1 giờ chiều.",
+                "Thay đổi ngày hẹn: không chính xác vì cô ấy chỉ đổi giờ trong ngày hôm đó (nếu không được mới tính đến ngày kia), mục đích chính là đổi giờ hẹn.",
+                "びょういんから電話してもらうため（でんわしてもらうため） không chính xác vì cô ấy gọi cho tiệm làm tóc và yêu cầu họ gọi lại cho mình về việc đổi giờ."
               ]
             },
             {
@@ -18172,10 +18202,10 @@
               "passage": null,
               "questionVi": "",
               "optionsVi": [
-                "",
-                "",
-                "",
-                ""
+                "Con trai tặng quà",
+                "Tặng quà cho con trai",
+                "Con trai tốt nghiệp đại học",
+                "Vợ chồng đi du lịch cùng nhau"
               ],
               "underlineForms": [],
               "answerSourceNote": "Đáp án đối chiếu với lựa chọn được đánh dấu trong tài liệu PDF.",
@@ -18340,8 +18370,8 @@
               "optionExplanations": [
                 "むすこがプレゼントをくれたこと (Việc con trai tặng quà cho): Là đáp án chính xác vì người đàn ông cảm thấy vui nhất khi nhận được món quà bất ngờ từ con trai.",
                 "むすこにプレゼントをあげたこと (Việc tặng quà cho con trai): Không đúng, vì người bố không phải là người tặng quà mà là người nhận quà từ con trai.",
-                "むすこが大学をそつぎょうしたこと (Việc con trai tốt nghiệp đại học): Đây là sự kiện diễn ra nhưng không phải là điều khiến người đàn ông cảm thấy vui nhất ở đây; ông nhấn mạnh việc nhận được món quà.",
-                "ふうふで旅行に行くこと (Việc vợ chồng đi du lịch cùng nhau): Không đúng, vì người đàn ông chia sẻ rằng ông vẫn chưa quyết định sẽ đi đâu cả."
+                "むすこが大学をそつぎょうしたこと（だいがくをそつぎょうしたこと） (Việc con trai tốt nghiệp đại học): Đây là sự kiện diễn ra nhưng không phải là điều khiến người đàn ông cảm thấy vui nhất ở đây; ông nhấn mạnh việc nhận được món quà.",
+                "夫婦（ふうふ）で旅行（りょこう）に行（い）くこと: Không đúng, vì người đàn ông chia sẻ rằng ông vẫn chưa quyết định sẽ đi đâu cả."
               ]
             },
             {
@@ -18453,10 +18483,10 @@
               "passage": null,
               "questionVi": "",
               "optionsVi": [
-                "",
-                "",
-                "",
-                ""
+                "Bố đột nhiên nấu ăn giỏi",
+                "Bố đang xem internet",
+                "Nghe thấy bố nói chuyện điện thoại",
+                "Bạn ở lớp nấu ăn kể lại"
               ],
               "underlineForms": [],
               "answerSourceNote": "Đáp án đối chiếu với lựa chọn được đánh dấu trong tài liệu PDF.",
@@ -18667,10 +18697,10 @@
               ],
               "explanation": "Người đàn ông giải thích lý do biết bố đang đi học nấu ăn bằng câu: \"この前、その仲間と電話で話してたのを聞いちゃってさあ\" (Hôm trước tớ lỡ nghe thấy ông ấy nói chuyện điện thoại với mấy người bạn học cùng đấy). Do đó, đáp án đúng là 3.",
               "optionExplanations": [
-                "急に料理が上手になったから (Vì đột nhiên nấu ăn giỏi lên): Không đúng, người đàn ông có nói là bố nấu ăn không giỏi và \"chẳng tiến bộ gì cả\".",
-                "インターネットを見ているから (Vì đang xem internet): Không đúng, người phụ nữ chỉ đưa ra phỏng đoán này nhưng người đàn ông đã phủ nhận.",
-                "電話で話しているのを聞いこうから (Vì nghe thấy ông ấy nói chuyện điện thoại): Là đáp án chính xác.",
-                "料理教室の友達が言っていたから (Vì bạn ở lớp nấu ăn đã kể): Không đúng, người con biết được là do tình cờ nghe bố gọi điện thoại chứ không phải bạn của bố kể."
+                "急に料理が上手になったから（きゅうにりょうりがじょうずになったから） (Vì đột nhiên nấu ăn giỏi lên): Không đúng, người đàn ông có nói là bố nấu ăn không giỏi và \"chẳng tiến bộ gì cả\".",
+                "インターネットを見ているから（みているから） (Vì đang xem internet): Không đúng, người phụ nữ chỉ đưa ra phỏng đoán này nhưng người đàn ông đã phủ nhận.",
+                "電話（でんわ）で話（はな）しているのを聞（き）いたから: Là đáp án chính xác vì người con biết được là do tình cờ nghe bố gọi điện thoại.",
+                "料理教室（りょうりきょうしつ）の友達（ともだち）が言（い）っていたから: Không đúng, người con biết được là do tình cờ nghe bố gọi điện thoại chứ không phải bạn của bố kể."
               ]
             },
             {
@@ -18688,10 +18718,10 @@
               "passage": null,
               "questionVi": "",
               "optionsVi": [
-                "",
-                "",
-                "",
-                ""
+                "Mối quan hệ giữa trà và bữa ăn",
+                "Tác dụng của trà",
+                "Hàm lượng vitamin trong trà",
+                "Nhiệt độ nước pha trà"
               ],
               "underlineForms": [],
               "answerSourceNote": "Đáp án đối chiếu với lựa chọn được đánh dấu trong tài liệu PDF.",
@@ -18938,10 +18968,10 @@
               ],
               "explanation": "Trong đoạn hội thoại, người phụ nữ chia sẻ về những lợi ích của trà Nhật như giúp giải mệt, uống nước nóng khi mệt và ngăn ngừa sâu răng sau khi ăn đồ ngọt. Toàn bộ nội dung xoay quanh công dụng tốt cho sức khỏe của trà. Do đó, đáp án đúng là 2.",
               "optionExplanations": [
-                "1. お茶と食事の関係 (Mối quan hệ giữa trà và bữa ăn): Chỉ là một chi tiết nhỏ khi người đàn ông nói thỉnh thoảng uống lúc ăn cơm, không phải chủ đề chính.",
-                "2. お茶の効果 (Tác dụng của trà): Là đáp án chính xác vì người phụ nữ đang liệt kê các lợi ích/tác dụng của trà đối với cơ thể.",
-                "3. お茶に入っているビタミンの量 (Hàm lượng vitamin có trong trà): Chỉ nhắc đến việc trà có chứa vitamin, không nói về số lượng hay hàm lượng.",
-                "4. 美味しいお茶を入れる湯の温度 (Nhiệt độ nước để pha được trà ngon): Không chính xác, hai người đang bàn về nhiệt độ của trà giúp giải tỏa mệt mỏi, không phải cách pha trà ngon."
+                "1. お茶と食事の関係（おちゃとしょくじのかんけい） (Mối quan hệ giữa trà và bữa ăn): Chỉ là một chi tiết nhỏ khi người đàn ông nói thỉnh thoảng uống lúc ăn cơm, không phải chủ đề chính.",
+                "2. お茶の効果（おちゃのこうか） (Tác dụng của trà): Là đáp án chính xác vì người phụ nữ đang liệt kê các lợi ích/tác dụng của trà đối với cơ thể.",
+                "お茶（おちゃ）に入（はい）っているビタミンの量（りょう）: Chỉ nhắc đến việc trà có chứa vitamin, không nói về số lượng hay hàm lượng.",
+                "美味（おい）しいお茶（おちゃ）を入（い）れる湯（ゆ）の温度（おんど）: Không chính xác, hai người đang bàn về nhiệt độ của trà giúp giải tỏa mệt mỏi, không phải cách pha trà ngon."
               ]
             },
             {
@@ -18959,10 +18989,10 @@
               "passage": null,
               "questionVi": "",
               "optionsVi": [
-                "",
-                "",
-                "",
-                ""
+                "Suy nghĩ kỹ trước khi làm",
+                "Thực tế thử làm xem",
+                "Học nhiều môn thể thao",
+                "Học ngoại ngữ"
               ],
               "underlineForms": [],
               "answerSourceNote": "Đáp án đối chiếu với lựa chọn được đánh dấu trong tài liệu PDF.",
@@ -19205,10 +19235,10 @@
               ],
               "explanation": "Người phụ nữ nhấn mạnh rằng việc học qua sách vở hay chỉ biết trong đầu là chưa đủ, mà cần phải thực hành thực tế, ví dụ như việc bơi lội, đi xe đạp hay học ngoại ngữ. Chị kết luận bằng câu: \"使ってみましょう。まだ自信がないなあと思うぐらいでいいんです\" (Hãy thử dùng xem nào. Chỉ cần cảm thấy vẫn chưa tự tin lắm là được rồi). Do đó, đáp án đúng là 2.",
               "optionExplanations": [
-                "1. やる前によく考えようということ (Hãy suy nghĩ kỹ trước khi làm): Trái ngược với thông điệp của bài, vì người nói khuyên hãy cứ bắt tay vào làm ngay cả khi chưa tự tin.",
-                "2. 実際にやってみようということ (Hãy thực tế thử làm xem): Là đáp án chính xác vì người nói khuyến khích thực hành thay vì chỉ học lý thuyết.",
-                "3. スポーツをたくさん習おうということ (Hãy học thật nhiều môn thể thao): Không đúng, bơi lội và xe đạp chỉ được dùng làm ví dụ so sánh.",
-                "4. 外国語を勉強しようということ (Hãy học ngoại ngữ): Ngoại ngữ cũng chỉ là một ví dụ minh họa cho lập luận chính chứ không phải là thông điệp tổng quát duy nhất của bài."
+                "やる前（まえ）によく考（かんが）えようということ: Trái ngược với thông điệp của bài, vì người nói khuyên hãy cứ bắt tay vào làm ngay cả khi chưa tự tin.",
+                "2. 実際にやってみようということ（じっさいにやってみようということ） (Hãy thực tế thử làm xem): Là đáp án chính xác vì người nói khuyến khích thực hành thay vì chỉ học lý thuyết.",
+                "スポーツをたくさん習（なら）おうということ: Không đúng, bơi lội và xe đạp chỉ được dùng làm ví dụ so sánh.",
+                "4. 外国語を勉強しようということ（がいこくごをべんきょうしようということ） (Hãy học ngoại ngữ): Ngoại ngữ cũng chỉ là một ví dụ minh họa cho lập luận chính chứ không phải là thông điệp tổng quát duy nhất của bài."
               ]
             },
             {
@@ -19226,10 +19256,10 @@
               "passage": null,
               "questionVi": "",
               "optionsVi": [
-                "",
-                "",
-                "",
-                ""
+                "Nội dung không được đề cập",
+                "Cảm thấy vui và muốn nói chuyện nhiều hơn",
+                "Nội dung không được đề cập",
+                "Nội dung không được đề cập"
               ],
               "underlineForms": [],
               "answerSourceNote": "Đáp án đối chiếu với lựa chọn được đánh dấu trong tài liệu PDF.",
@@ -19913,9 +19943,9 @@
               ],
               "explanation": "Người đàn ông ngỏ ý muốn mua hộ món đồ gì đó khi ra cửa hàng tiện lợi: コンビニに行くけど、なんか買ってこようか (Anh định ra cửa hàng tiện lợi, em có muốn mua gì không?). Người phụ nữ đáp lại bằng cách nhờ anh mua giúp nước ngọt.",
               "optionExplanations": [
-                "Lựa chọn 1 dùng Câu じゃあ、ジュース頼むよ (Vậy anh mua giúp em nước ngọt nhé), đáp án chính xác phản hồi lại lời đề nghị giúp đỡ của người đàn ông.",
+                "Lựa chọn 1 dùng Câu じゃあ、ジュース頼むよ（たのむよ） (Vậy anh mua giúp em nước ngọt nhé), đáp án chính xác phản hồi lại lời đề nghị giúp đỡ của người đàn ông.",
                 "Lựa chọn 2 dùng ついでにお弁当買ってくるよ (Tiện thể em sẽ mua hộp cơm luôn), diễn tả hành động của người nói tự đi mua chứ không phải đáp lại lời ngỏ ý giúp.",
-                "Lựa chọn 3 dùng わるいけど、今は いけないよ (Xin lỗi anh, bây giờ em không đi được), không phù hợp vì người đàn ông mới là người chủ động đi."
+                "Lựa chọn 3 dùng わるいけど、今は（いまは） いけないよ (Xin lỗi anh, bây giờ em không đi được), không phù hợp vì người đàn ông mới là người chủ động đi."
               ]
             },
             {
@@ -19997,7 +20027,7 @@
               ],
               "explanation": "Một người đề nghị trả tiền bữa trưa: 今日の昼食は私に払わせてください (Hãy để tôi trả tiền bữa trưa hôm nay nhé). Phản ứng tự nhiên và lịch sự khi có người muốn thết đãi là tỏ sự ngạc nhiên vui mừng và xác nhận lại.",
               "optionExplanations": [
-                "Lựa chọn 1 dùng 別々に払うんですか (Chúng ta trả riêng từng người à?), không phù hợp khi đối phương vừa chủ động muốn trả toàn bộ.",
+                "Lựa chọn 1 dùng 別々に払うんですか（べつべつにはらうんですか） (Chúng ta trả riêng từng người à?), không phù hợp khi đối phương vừa chủ động muốn trả toàn bộ.",
                 "Lựa chọn 2 dùng えっ、いいんですか (Ơ, được thế thật chứ?), là câu trả lời tự nhiên nhất để đón nhận lời mời đãi cơm.",
                 "Lựa chọn 3 dùng カードでもいいですか (Trả bằng thẻ được không?), lạc đề vì không liên quan đến việc ai là người thanh toán."
               ]
@@ -20077,8 +20107,8 @@
               ],
               "explanation": "Người nói nhận xét trời chưa có dấu hiệu tạnh dù dự tính chiều sẽ quang mây: 雨やみそうにないですね。午後から晴れると思ったんですけど (Trời có vẻ không tạnh được đâu nhỉ. Tôi cứ nghĩ là chiều sẽ tạnh chứ). Người nghe đồng tình và dự đoán thời tiết tiếp theo.",
               "optionExplanations": [
-                "Lựa chọn 1 dùng 本当、晴れてよかったですね (Thật đấy, trời tạnh thì tốt quá), mâu thuẫn với thực tế trời vẫn đang mưa và chưa tạnh.",
-                "Lựa chọn 2 dùng もうしばらく降るでしょうね (Chắc là trời sẽ còn mưa một lúc nữa đấy), hoàn toàn phù hợp để đồng tình với quan điểm trời chưa thể tạnh ngay.",
+                "Lựa chọn 1 dùng 本当（ほんとう）、晴れてよかったですね（はれてよかったですね） (Thật đấy, trời tạnh thì tốt quá), mâu thuẫn với thực tế trời vẫn đang mưa và chưa tạnh.",
+                "Lựa chọn 2 dùng もうしばらく降るでしょうね（ふるでしょうね） (Chắc là trời sẽ còn mưa một lúc nữa đấy), hoàn toàn phù hợp để đồng tình với quan điểm trời chưa thể tạnh ngay.",
                 "Lựa chọn 3 dùng あっ、もうやんだんですね (Ồ, tạnh mất rồi kìa), không đúng với thực tế câu dẫn rằng trời vẫn chưa tạnh."
               ]
             },
@@ -20162,8 +20192,8 @@
               "explanation": "Người nói đưa ra lời cảm thán gợi nhắc về ký ức tại công viên: \"ああ、懐かしくない?この公園。\" (À, không hoài niệm sao? Công viên này đấy.). Để đáp lại sự gợi nhắc về quá khứ và cảm giác hoài niệm này, lựa chọn 3 là phù hợp nhất với câu thoại \"昔ここでよく遊んだよね。\" (Ngày xưa chúng mình hay chơi ở đây lắm phải không?).",
               "optionExplanations": [
                 "Lựa chọn 1 nói \"えっ、もう忘れちゃったんだね。\" (Ứ, đã quên mất rồi sao.), không phù hợp vì người nói đang gợi nhắc một cách hoài niệm chứ không ngụ ý rằng họ đã quên.",
-                "Lựa chọn 2 là đáp án chính xác vì nói \"昔ここでよく遊んだよね。\" (Ngày xưa chúng mình hay chơi ở đây lắm phải không?), khớp hoàn toàn với ngữ cảnh hoài niệm về công viên chung của hai người.",
-                "Lựa chọn 3 nói \"始めてだから感動した?\" (Bởi vì là lần đầu tiên nên cảm động à?), mâu thuẫn với việc cả hai đều đã từng có ký ức tại đây."
+                "Lựa chọn 2 là đáp án chính xác vì nói \"昔ここでよく（むかしここでよく）遊んだよね。\" (Ngày xưa chúng mình hay chơi ở đây lắm phải không?), khớp hoàn toàn với ngữ cảnh hoài niệm về công viên chung của hai người.",
+                "Lựa chọn 3 nói \"始めてだから感動した（かんどうした）?\" (Bởi vì là lần đầu tiên nên cảm động à?), mâu thuẫn với việc cả hai đều đã từng có ký ức tại đây."
               ]
             },
             {
@@ -20261,9 +20291,9 @@
               ],
               "explanation": "Người nói giục giã vì sợ trễ giờ: \"あ、急がなきゃ、コンサート間に合わなくなるよ。\" (A, phải nhanh lên thôi, không thì không kịp buổi hòa nhạc mất.). Phản ứng tự nhiên và hợp lý nhất khi nghe thông báo về tình huống khẩn cấp này là nhận ra sự thật hoặc đồng tình hành động, tuy nhiên ở đây người nghe đáp lại dựa trên tình huống đã kịp giờ hoặc cần chạy. Do đáp án đúng là lựa chọn 2, câu này thể hiện tình huống người nghe phản hồi.",
               "optionExplanations": [
-                "Lựa chọn 1 nói \"急がなくて大丈夫?\" (Không cần vội có được không?), trái ngược với lời giục giã cần nhanh lên của người nói.",
+                "Lựa chọn 1 nói \"急がなくて大丈夫（だいじょうぶ）?\" (Không cần vội có được không?), trái ngược với lời giục giã cần nhanh lên của người nói.",
                 "Lựa chọn 2 là đáp án chính xác vì người nghe nói \"ああ、間に合ってよかった。\" (A, may quá kịp giờ rồi.), thể hiện sự nhẹ nhõm khi bắt kịp thời gian.",
-                "Lựa chọn 3 nói \"あ、大変、走ろう。\" (A, tệ thật, chạy mau thôi.), tuy nhiên nội dung trong đoạn mẫu gán đáp án chính xác là 2."
+                "Lựa chọn 3 nói \"あ、大変（たいへん）、走ろう。\" (A, tệ thật, chạy mau thôi.), tuy nhiên nội dung trong đoạn mẫu gán đáp án chính xác là 2."
               ]
             },
             {
@@ -20349,8 +20379,8 @@
               ],
               "explanation": "Người nói rủ rê đi chơi sau khi làm việc xong: \"バイトはやく終わったし、どっか寄っていかない?\" (Ca làm việc kết thúc sớm rồi, chúng ta ghé đâu đó chơi một chút không?). Để đáp lại lời mời rủ rê này, lựa chọn phù hợp là từ chối hoặc nhận lời.",
               "optionExplanations": [
-                "Lựa chọn 1 là đáp án chính xác vì nói \"ごめん、今日はまっすぐ帰る。\" (Xin lỗi, hôm nay tôi về thẳng nhà.), đưa ra câu trả lời từ chối khéo léo lời rủ đi chơi.",
-                "Lựa chọn 2 nói \"忙しいなら、仕方ないよ。\" (Nếu cậu bận thì đành chịu vậy.), không phù hợp vì người rủ không hề nói mình bận mà là rủ đối phương đi chơi.",
+                "Lựa chọn 1 là đáp án chính xác vì nói \"ごめん、今日はまっすぐ帰る（かえる）。\" (Xin lỗi, hôm nay tôi về thẳng nhà.), đưa ra câu trả lời từ chối khéo léo lời rủ đi chơi.",
+                "Lựa chọn 2 nói \"忙しいなら（いそがしいなら）、仕方ないよ。\" (Nếu cậu bận thì đành chịu vậy.), không phù hợp vì người rủ không hề nói mình bận mà là rủ đối phương đi chơi.",
                 "Lựa chọn 3 nói \"はやく終わったらいいね。\" (Mong là nó sẽ không kết thúc sớm / Mong là kết thúc sớm nhỉ.), không hợp lý trong ngữ cảnh ca làm đã thực sự kết thúc sớm rồi."
               ]
             },
@@ -20433,7 +20463,7 @@
               ],
               "explanation": "Người đồng nghiệp thông báo lệnh từ cấp trên: \"あ、山田さん、今持ってるそのパソコン、課長が使うなって。\" (À, anh Yamada, cái máy tính anh đang cầm ấy, tổ trưởng bảo là không được dùng đấy ạ.). Khi nhận được thông tin cấm sử dụng máy tính từ tổ trưởng, phản ứng hợp lý của anh Yamada là xác nhận lại hoặc tiếp tục dùng tùy theo ý định, nhưng ở đây đáp án chính xác là lựa chọn 2.",
               "optionExplanations": [
-                "Lựa chọn 1 nói \"じゃ、課長にそう言っておきます。\" (Vậy thì, tôi sẽ nói lại với tổ trưởng như vậy.), không khớp với ngữ cảnh thông báo lệnh cấm trực tiếp.",
+                "Lựa chọn 1 nói \"じゃ、課長にそう（かちょうにそう）言っておきます。\" (Vậy thì, tôi sẽ nói lại với tổ trưởng như vậy.), không khớp với ngữ cảnh thông báo lệnh cấm trực tiếp.",
                 "Lựa chọn 2 là đáp án chính xác vì nói \"それじゃ、使わせてもらいます。\" (Vậy thì, tôi xin phép được dùng nhé.), thể hiện ý phản hồi lại thông tin.",
                 "Lựa chọn 3 nói \"えっ、なんでいけないんですか。\" (Hả, sao lại không được dùng chứ?), thể hiện sự thắc mắc nhưng không phải là đáp án được chọn."
               ]

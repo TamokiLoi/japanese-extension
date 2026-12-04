@@ -14,17 +14,22 @@ import { enrichmentQuestionId } from "./jlptEnrichmentIds.ts";
 import { normalizePeopleCounterReadings } from "./furiganaCounterReadings.ts";
 
 const ROOT = join(import.meta.dirname, "..");
-const MODEL = "gemini-3.5-flash-lite";
+const MODEL = "gemini-3.1-flash-lite";
 const CACHE_VERSION = 2;
 const DATA_FILES = ["src/data/dethi-n1-cac-nam.json", "src/data/dethi-n3-cac-nam.json", "src/data/de-n3-set-01.json", "src/data/de-n3-set-02.json", "src/data/de-n3-set-03.json", "src/data/de-n3-set-04.json", "src/data/de-n3-set-05.json", "src/data/de-n3-set-06.json", "src/data/de-n3-set-07.json", "src/data/de-n3-set-08.json", "src/data/de-n3-set-09.json", "src/data/de-n3-set-10.json"];
+const PREDICTION_PATH = "src/data/jlpt-n3-prediction-2026-kanji.json";
 const CACHE_PATH = join(ROOT, `_scratch/dethi-question-furigana-cache-${MODEL}.json`);
 const DELAY_MS = 6_000;
-const BATCH_SIZE = 8;
-const CONCURRENCY = 6;
+const BATCH_SIZE = 10;
+const CONCURRENCY = 1;
 const HAS_KANJI = /[\u3400-\u9fff々〆ヶ]/u;
 const KANA_ONLY = /^[\u3041-\u3096\u30a1-\u30faー]+$/u;
 
-interface SourceFile { path: string; data: DeThiDataset }
+interface SourceFile {
+  path: string;
+  data?: DeThiDataset;
+  predictionData?: { meta: Record<string, unknown>; questions: DeThiQuestion[] };
+}
 interface Target { id: string; file: string; question: DeThiQuestion; source: string; context: string; slot: "question" | "option"; optionIndex?: number }
 interface Annotation { word: string; reading: string }
 interface Enrichment { id: string; annotations: Annotation[] }
@@ -80,8 +85,23 @@ function hasValidFurigana(source: string, segments: { text: string; furigana: st
 
 function collectTargets(sources: SourceFile[]): Target[] {
   const targets: Target[] = [];
+  const sharedPredictionKeys = new Set<string>();
   for (const source of sources) {
-    for (const exam of source.data.exams) {
+    for (const exam of source.data?.exams ?? []) {
+      for (const paper of exam.papers) {
+        if (paper.id !== "moji-goi" || paper.gradingAvailable === false) continue;
+        for (const question of paper.questions) {
+          if (question.problemGroup !== "問題1" || question.correctIndex === null) continue;
+          const answer = question.options[question.correctIndex];
+          if (!answer) continue;
+          const normalize = (text: string) => text.normalize("NFKC").replace(/[\s。！？!?]/gu, "");
+          sharedPredictionKeys.add(JSON.stringify([normalize(question.question), question.options.map(normalize), normalize(answer)]));
+        }
+      }
+    }
+  }
+  for (const source of sources) {
+    for (const exam of source.data?.exams ?? []) {
       for (const paper of exam.papers) {
         for (const question of paper.questions) {
           const questionId = enrichmentQuestionId(exam.id, paper, question);
@@ -94,6 +114,19 @@ function collectTargets(sources: SourceFile[]): Target[] {
             targets.push({ id: `${questionId}/option-${optionIndex + 1}`, file: source.path, question, source: option, context, slot: "option", optionIndex });
           });
         }
+      }
+    }
+    for (const question of source.predictionData?.questions ?? []) {
+      if (question.correctIndex !== null) {
+        const answer = question.options[question.correctIndex];
+        const normalize = (text: string) => text.normalize("NFKC").replace(/[\s。！？!?]/gu, "");
+        const key = answer ? JSON.stringify([normalize(question.question), question.options.map(normalize), normalize(answer)]) : undefined;
+        if (key && sharedPredictionKeys.has(key)) continue;
+      }
+      const questionId = `n3-prediction-2026-kanji/moji-goi/${question.problemGroup}/q${question.number}`;
+      const context = JSON.stringify({ question: question.question, passage: question.passage ?? "", options: question.options });
+      if (HAS_KANJI.test(question.question) && !hasValidFurigana(question.question, question.questionFurigana)) {
+        targets.push({ id: questionId, file: source.path, question, source: question.question, context, slot: "question" });
       }
     }
   }
@@ -422,8 +455,10 @@ async function main() {
   const examPrefixes = examPrefixesValue?.split(",").filter(Boolean);
   if (idsIndex >= 0 && (!ids?.length || ids.some((id) => id.startsWith("--")))) throw new Error("--ids must be followed by comma-separated stable question IDs");
   if (examPrefixes?.some((prefix) => !/^cacnam-n1-\d{4}-\d{2}$/u.test(prefix))) throw new Error("--exam-prefixes must contain comma-separated official N1 exam ids");
-  const sources = DATA_FILES.map((path) => ({ path, data: JSON.parse(readFileSync(join(ROOT, path), "utf8")) as DeThiDataset }))
-    .filter((source) => !level || source.data.meta.level === level);
+  const sources: SourceFile[] = [
+    ...DATA_FILES.map((path) => ({ path, data: JSON.parse(readFileSync(join(ROOT, path), "utf8")) as DeThiDataset })),
+    { path: PREDICTION_PATH, predictionData: JSON.parse(readFileSync(join(ROOT, PREDICTION_PATH), "utf8")) as SourceFile["predictionData"] },
+  ].filter((source) => !level || source.data?.meta.level === level || source.predictionData?.meta.level === level);
   const allTargets = collectTargets(sources).filter((target) => !examPrefixes || examPrefixes.some((prefix) => target.id.startsWith(`${prefix}/`)));
   const setTargets = setNumber ? allTargets.filter((target) => target.id.startsWith(`de-n3-${setNumber}/`)) : allTargets;
   const targets = ids ? setTargets.filter((target) => ids.includes(target.id)) : setTargets;
@@ -491,7 +526,9 @@ async function main() {
   }
   const updatedPaths = new Set(runTargets.filter((target) => isValidCacheEntry(target, cache[target.id])).map(({ file }) => file));
   for (const source of sources) {
-    if (updatedPaths.has(source.path)) writeJsonAtomic(join(ROOT, source.path), source.data);
+    if (!updatedPaths.has(source.path)) continue;
+    if (source.data) writeJsonAtomic(join(ROOT, source.path), source.data);
+    else if (source.predictionData) writeJsonAtomic(join(ROOT, source.path), source.predictionData);
   }
   console.log(`Repaired ${repairedCount}/${runTargets.length} exact-source furigana fields.`);
   if (runFailures.length) {

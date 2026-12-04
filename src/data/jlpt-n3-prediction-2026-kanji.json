@@ -21,10 +21,46 @@
       "questionVi": "Vì đồ uống vẫn chưa lạnh, xin vui lòng đợi thêm một chút nữa.",
       "explanation": "Từ gạch dưới là 冷えて, đọc theo ngữ cảnh là ひえて, mang nghĩa là trở nên lạnh / nguội đi (đối với đồ ăn, thức uống).",
       "optionExplanations": [
-        "Sai vì もえて là 燃えて (cháy), không phù hợp với ngữ cảnh đồ uống chưa lạnh.",
-        "Đúng vì 冷えて đọc là ひえて, mang nghĩa đồ ăn thức uống trở nên mát hoặc lạnh.",
-        "Sai vì にえて là 煮えて (nấu chín / nhừ), trái ngược với nghĩa chưa lạnh.",
-        "Sai vì うえて là 飢えて (đói khát) hoặc 植えて (trồng cây), không dùng cho trạng thái của đồ uống."
+        "燃えて（もえて）: Sai vì đây là từ chỉ sự cháy, không phù hợp với ngữ cảnh đồ uống chưa lạnh.",
+        "冷えて（ひえて）: Đúng vì đây là cách đọc của từ mục tiêu, mang nghĩa đồ ăn thức uống trở nên mát hoặc lạnh.",
+        "煮えて（にえて）: Sai vì đây là từ chỉ việc nấu chín, trái ngược với nghĩa chưa lạnh.",
+        "飢えて（うえて）: Sai vì đây là từ chỉ sự đói khát, không dùng cho trạng thái của đồ uống."
+      ],
+      "optionsVi": [
+        "cháy",
+        "trở nên lạnh",
+        "nấu chín",
+        "đói khát"
+      ],
+      "questionFurigana": [
+        {
+          "text": "まだ",
+          "furigana": null
+        },
+        {
+          "text": "冷",
+          "furigana": "ひ"
+        },
+        {
+          "text": "えていないので、もう",
+          "furigana": null
+        },
+        {
+          "text": "少",
+          "furigana": "すこ"
+        },
+        {
+          "text": "し",
+          "furigana": null
+        },
+        {
+          "text": "待",
+          "furigana": "ま"
+        },
+        {
+          "text": "ってください。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -41,10 +77,50 @@
       "questionVi": "Vì tình trạng cơ thể không được tốt lắm nên tôi đã về sớm.",
       "explanation": "Từ gạch dưới là 早退, đọc theo âm Hán-Nhật là そうたい, mang nghĩa là về sớm (khỏi cơ quan, trường học).",
       "optionExplanations": [
-        "Sai vì cách đọc そうてい không phải là âm đọc chính xác của từ 早退.",
+        "Sai vì cách đọc そうてい không phải là âm đọc chính xác của từ 早退（そうたい）.",
         "Sai vì âm mủm/biến âm ぞうたい không đúng với cách phát âm của từ này.",
-        "Đúng vì 早退 được đọc chuẩn xác theo âm Hán-Nhật là そうたい (về sớm).",
-        "Sai vì cách đọc ぞうてい không tồn tại cho từ 早退."
+        "Đúng vì 早退（そうたい） được đọc chuẩn xác theo âm Hán-Nhật là そうたい (về sớm).",
+        "Sai vì cách đọc ぞうてい không tồn tại cho từ 早退（そうたい）."
+      ],
+      "optionsVi": [
+        "cách đọc sai",
+        "cách đọc sai",
+        "về sớm",
+        "cách đọc sai"
+      ],
+      "questionFurigana": [
+        {
+          "text": "体",
+          "furigana": "からだ"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "調",
+          "furigana": "ちょう"
+        },
+        {
+          "text": "子",
+          "furigana": "し"
+        },
+        {
+          "text": "がよくないので、",
+          "furigana": null
+        },
+        {
+          "text": "早",
+          "furigana": "そう"
+        },
+        {
+          "text": "退",
+          "furigana": "たい"
+        },
+        {
+          "text": "した。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -61,10 +137,42 @@
       "questionVi": "Xin hãy gạch chân dưới những từ quan trọng.",
       "explanation": "Từ gạch dưới là 下線, đọc theo âm Hán-Nhật là かせん, mang nghĩa là gạch dưới (đường kẻ dưới chữ).",
       "optionExplanations": [
-        "Sai vì cách đọc げぜん không đúng với quy tắc phát âm Hán-Nhật của từ 下線.",
+        "Sai vì cách đọc げぜん không đúng với quy tắc phát âm Hán-Nhật của từ 下線（かせん）.",
         "Sai vì かぜん là cách đọc sai âm tiết của từ này.",
         "Sai vì げせん không đúng với từ chỉ đường kẻ chân chữ.",
-        "Đúng vì 下線 đọc chuẩn xác theo âm Hán-Nhật là かせん (gạch dưới)."
+        "Đúng vì 下線（かせん） đọc chuẩn xác theo âm Hán-Nhật là かせん (gạch dưới)."
+      ],
+      "optionsVi": [
+        "cách đọc sai",
+        "cách đọc sai",
+        "cách đọc sai",
+        "gạch dưới"
+      ],
+      "questionFurigana": [
+        {
+          "text": "大事",
+          "furigana": "だいじ"
+        },
+        {
+          "text": "なことばに",
+          "furigana": null
+        },
+        {
+          "text": "下線",
+          "furigana": "かせん"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "引",
+          "furigana": "ひ"
+        },
+        {
+          "text": "いてください。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -81,10 +189,34 @@
       "questionVi": "Hình như lúc bị ngã tôi đã làm vỡ nó mất rồi.",
       "explanation": "Từ gạch dưới là 転んだ, đọc theo ngữ cảnh là ころんだ, mang nghĩa là ngã, té ngã.",
       "optionExplanations": [
-        "Sai vì はこんだ là 運んだ (vận chuyển, khuân vác), không phù hợp với tình huống ngã.",
-        "Sai vì ふんだ là 踏んだ (dẫm, đạp lên), sai nghĩa so với câu.",
-        "Đúng vì 転んだ đọc là ころんだ, mang nghĩa bị ngã hoặc té.",
-        "Sai vì つつんだ là 包んだ (bọc, gói), không liên quan đến hành động ngã."
+        "運んだ（はこんだ）: Sai vì đây là từ chỉ việc vận chuyển, không phù hợp với tình huống ngã.",
+        "踏んだ（ふんだ）: Sai vì đây là từ chỉ hành động dẫm, sai nghĩa so với câu.",
+        "転んだ（ころんだ）: Đúng vì đây là cách đọc của từ mục tiêu, mang nghĩa bị ngã hoặc té.",
+        "包んだ（つつんだ）: Sai vì đây là từ chỉ hành động gói, không liên quan đến hành động ngã."
+      ],
+      "optionsVi": [
+        "vận chuyển",
+        "dẫm",
+        "ngã",
+        "gói"
+      ],
+      "questionFurigana": [
+        {
+          "text": "転",
+          "furigana": "ころ"
+        },
+        {
+          "text": "んだときに、",
+          "furigana": null
+        },
+        {
+          "text": "割",
+          "furigana": "わ"
+        },
+        {
+          "text": "ってしまったみたいです。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -101,10 +233,50 @@
       "questionVi": "Chủ đề chính của bài giảng ngày hôm nay có hai cái.",
       "explanation": "Từ gạch dưới là 主要, đọc theo âm Hán-Nhật là しゅよう, mang nghĩa là chủ yếu, quan trọng nhất.",
       "optionExplanations": [
-        "Đúng vì 主要 đọc chuẩn xác theo âm Hán-Nhật là しゅよう (chính, chủ yếu).",
-        "Sai vì âm じゅよう là cách đọc sai, dễ nhầm với từ khác như 需要 (nhu cầu).",
+        "Đúng vì 主要（しゅよう） đọc chuẩn xác theo âm Hán-Nhật là しゅよう (chính, chủ yếu).",
+        "Sai vì âm じゅよう là cách đọc sai, dễ nhầm với từ khác như 需要（じゅよう） (nhu cầu).",
         "Sai vì しゅよ thiếu âm tiết kéo dài ở phần sau.",
         "Sai vì じゅよ vừa sai âm đầu vừa sai âm đuôi."
+      ],
+      "optionsVi": [
+        "chủ yếu",
+        "cách đọc sai",
+        "cách đọc sai",
+        "cách đọc sai"
+      ],
+      "questionFurigana": [
+        {
+          "text": "今日",
+          "furigana": "きょう"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "講義",
+          "furigana": "こうぎ"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "主要",
+          "furigana": "しゅよう"
+        },
+        {
+          "text": "なテーマは",
+          "furigana": null
+        },
+        {
+          "text": "二",
+          "furigana": "ふた"
+        },
+        {
+          "text": "つです。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -121,10 +293,42 @@
       "questionVi": "Ngay cả bây giờ, thỉnh thoảng tôi vẫn nhớ về chuyện quá khứ.",
       "explanation": "Từ gạch dưới là 過去, đọc theo âm Hán-Nhật là かこ, mang nghĩa là quá khứ, thời gian trước đây.",
       "optionExplanations": [
-        "Đáp án đúng là かこ, đây là cách đọc chính xác của từ 過去 mang nghĩa là quá khứ.",
-        "Cách đọc かきょ không phải là cách đọc đúng của từ 過去 trong ngữ cảnh này.",
-        "Cách đọc かこう không chính xác cho từ 過去, dù có những từ khác đọc là かこう.",
-        "Cách đọc かきょう không phù hợp với chữ Hán 過去."
+        "Đáp án đúng là かこ, đây là cách đọc chính xác của từ 過去（かこ） mang nghĩa là quá khứ.",
+        "Cách đọc かきょ không phải là cách đọc đúng của từ 過去（かこ） trong ngữ cảnh này.",
+        "Cách đọc かこう không chính xác cho từ 過去（かこ）, dù có những từ khác đọc là かこう.",
+        "Cách đọc かきょう không phù hợp với chữ Hán 過去（かこ）."
+      ],
+      "optionsVi": [
+        "quá khứ",
+        "cách đọc sai",
+        "cách đọc sai",
+        "cách đọc sai"
+      ],
+      "questionFurigana": [
+        {
+          "text": "今",
+          "furigana": "いま"
+        },
+        {
+          "text": "でもときどき",
+          "furigana": null
+        },
+        {
+          "text": "過去",
+          "furigana": "かこ"
+        },
+        {
+          "text": "のことを",
+          "furigana": null
+        },
+        {
+          "text": "思い出す",
+          "furigana": "おもいだす"
+        },
+        {
+          "text": "。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -141,10 +345,42 @@
       "questionVi": "Tôi đã nói chuyện trực tiếp với Trưởng phòng Nakamura.",
       "explanation": "Từ gạch dưới là 直接, đọc theo âm Hán-Nhật là ちょくせつ, mang nghĩa là trực tiếp.",
       "optionExplanations": [
-        "Cách đọc ちょくぜつ không chính xác cho từ 直接 trong tiếng Nhật.",
-        "Cách đọc ちょうせつ thường dùng cho chữ Hán 調節 (điều tiết), không hợp với 直接.",
-        "Đáp án đúng là ちょくせつ, đây là cách đọc chuẩn xác của từ 直接 mang nghĩa là trực tiếp.",
-        "Cách đọc ちょうぜつ không phải là cách đọc đúng của từ 直接."
+        "Cách đọc ちょくぜつ không chính xác cho từ 直接（ちょくせつ） trong tiếng Nhật.",
+        "Cách đọc ちょうせつ thường dùng cho chữ Hán 調節（ちょうせつ） (điều tiết), không hợp với 直接（ちょくせつ）.",
+        "Đáp án đúng là ちょくせつ, đây là cách đọc chuẩn xác của từ 直接（ちょくせつ） mang nghĩa là trực tiếp.",
+        "Cách đọc ちょうぜつ không phải là cách đọc đúng của từ 直接（ちょくせつ）."
+      ],
+      "optionsVi": [
+        "cách đọc sai",
+        "cách đọc sai",
+        "trực tiếp",
+        "cách đọc sai"
+      ],
+      "questionFurigana": [
+        {
+          "text": "中村",
+          "furigana": "なかむら"
+        },
+        {
+          "text": "部⻑",
+          "furigana": "ぶちょう"
+        },
+        {
+          "text": "と",
+          "furigana": null
+        },
+        {
+          "text": "直接",
+          "furigana": "ちょくせつ"
+        },
+        {
+          "text": "話",
+          "furigana": "はな"
+        },
+        {
+          "text": "した。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -161,10 +397,30 @@
       "questionVi": "Cái này không cháy ngay được đâu.",
       "explanation": "Từ gạch dưới là 燃えません, đọc theo ngữ cảnh là もえません, mang nghĩa là cháy (thể phủ định của 燃える).",
       "optionExplanations": [
-        "Động từ にえません (煮えません) có nghĩa là được nấu chín, không phù hợp với nghĩa cháy.",
-        "Động từ ひえません (冷えません) có nghĩa là bị lạnh đi, không khớp với ngữ cảnh này.",
-        "Động từ きえません (消えません) có nghĩa là tắt hoặc biến mất, không phải là cháy.",
-        "Đáp án đúng là もえません, dạng phủ định của 燃える mang nghĩa là cháy."
+        "煮えません（にえません）: Sai vì đây là từ chỉ việc được nấu chín, không phù hợp với nghĩa cháy.",
+        "冷えません（ひえません）: Sai vì đây là từ chỉ việc bị lạnh đi, không khớp với ngữ cảnh này.",
+        "消えません（きえません）: Sai vì đây là từ chỉ việc tắt hoặc biến mất, không phải là cháy.",
+        "Đáp án đúng là もえません, dạng phủ định của 燃える（もえる） mang nghĩa là cháy."
+      ],
+      "optionsVi": [
+        "nấu chín",
+        "bị lạnh đi",
+        "tắt",
+        "cháy"
+      ],
+      "questionFurigana": [
+        {
+          "text": "これはすぐには",
+          "furigana": null
+        },
+        {
+          "text": "燃",
+          "furigana": "も"
+        },
+        {
+          "text": "えません。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -181,10 +437,46 @@
       "questionVi": "Xin hãy đỗ xe ở vị trí này.",
       "explanation": "Từ gạch dưới là 位置, đọc theo âm Hán-Nhật là いち, mang nghĩa là vị trí.",
       "optionExplanations": [
-        "Cách đọc とじ không đúng cho chữ Hán 位置.",
-        "Cách đọc いじ thường dùng cho chữ Hán 維持 (duy trì) hoặc 意志 (ý chí), không phải 位置.",
-        "Cách đọc とち thường dùng cho 土地 (đất đai), không phù hợp ở đây.",
-        "Đáp án đúng là いち, đây là cách đọc chính xác của từ 位置 mang nghĩa là vị trí."
+        "Cách đọc とじ không đúng cho chữ Hán 位置（いち）.",
+        "Cách đọc いじ thường dùng cho chữ Hán 維持（いじ） (duy trì) hoặc 意志（いし） (ý chí), không phải 位置（いち）.",
+        "Cách đọc とち thường dùng cho 土地（とち） (đất đai), không phù hợp ở đây.",
+        "Đáp án đúng là いち, đây là cách đọc chính xác của từ 位置（いち） mang nghĩa là vị trí."
+      ],
+      "optionsVi": [
+        "toji",
+        "iji",
+        "tochi",
+        "ichi"
+      ],
+      "questionFurigana": [
+        {
+          "text": "この",
+          "furigana": null
+        },
+        {
+          "text": "位置",
+          "furigana": "いち"
+        },
+        {
+          "text": "に",
+          "furigana": null
+        },
+        {
+          "text": "車",
+          "furigana": "くるま"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "止",
+          "furigana": "と"
+        },
+        {
+          "text": "めてください。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -201,10 +493,34 @@
       "questionVi": "Tôi đã làm xong phép tính nên hãy xem giúp tôi nhé.",
       "explanation": "Từ gạch dưới là 計算, đọc theo âm Hán-Nhật là けいさん, mang nghĩa là tính toán.",
       "optionExplanations": [
-        "Cách đọc けいかく tương ứng với chữ Hán 計画 (kế hoạch), không phải 計算.",
-        "Cách đọc けいざん phát âm không chuẩn xác cho từ 計算 trong tiếng Nhật.",
-        "Đáp án đúng là けいさん, đây là cách đọc chính xác của từ 計算 mang nghĩa là tính toán.",
-        "Cách đọc けいがく không tồn tại cho từ 計算."
+        "Cách đọc けいかく tương ứng với chữ Hán 計画（けいかく） (kế hoạch), không phải 計算（けいさん）.",
+        "Cách đọc けいざん phát âm không chuẩn xác cho từ 計算（けいさん） trong tiếng Nhật.",
+        "Đáp án đúng là けいさん, đây là cách đọc chính xác của từ 計算（けいさん） mang nghĩa là tính toán.",
+        "Cách đọc けいがく không tồn tại cho từ 計算（けいさん）."
+      ],
+      "optionsVi": [
+        "keikaku",
+        "keizan",
+        "keisan",
+        "keigaku"
+      ],
+      "questionFurigana": [
+        {
+          "text": "計算",
+          "furigana": "けいさん"
+        },
+        {
+          "text": "ができたので",
+          "furigana": null
+        },
+        {
+          "text": "見",
+          "furigana": "み"
+        },
+        {
+          "text": "てください。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -222,9 +538,53 @@
       "explanation": "Từ \"回して\" đọc là \"まわして\", nghĩa là quay, xoay hoặc cử động tròn. Trong ngữ cảnh này là xoay cánh tay để giảm mỏi.",
       "optionExplanations": [
         "Đáp án đúng là まわして, mang nghĩa là quay hoặc xoay tròn cánh tay để giảm mỏi.",
-        "Động từ おして (押して) có nghĩa là ấn hoặc đẩy, không phù hợp với hành động xoay tay.",
-        "Động từ おろして (下ろして/降ろして) có nghĩa là hạ xuống, không khớp với ngữ cảnh.",
-        "Động từ のばして (伸ばして) có nghĩa là duỗi ra, mặc dù có thể dùng khi mỏi nhưng không khớp với từ 回して trong câu."
+        "Động từ おして (押して（おして）) có nghĩa là ấn hoặc đẩy, không phù hợp với hành động xoay tay.",
+        "下ろして（おろして）: Sai vì đây là từ chỉ hành động hạ xuống, không khớp với ngữ cảnh.",
+        "伸ばして（のばして）: Sai vì đây là từ chỉ hành động duỗi ra, không khớp với từ 回（まわ）して trong câu."
+      ],
+      "optionsVi": [
+        "xoay",
+        "ấn/đẩy",
+        "hạ xuống",
+        "duỗi ra"
+      ],
+      "questionFurigana": [
+        {
+          "text": "ずっとパソコンを",
+          "furigana": null
+        },
+        {
+          "text": "使って",
+          "furigana": "つかって"
+        },
+        {
+          "text": "いて",
+          "furigana": null
+        },
+        {
+          "text": "疲れた",
+          "furigana": "つかれた"
+        },
+        {
+          "text": "ので、",
+          "furigana": null
+        },
+        {
+          "text": "腕",
+          "furigana": "うで"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "回して",
+          "furigana": "まわして"
+        },
+        {
+          "text": "みた。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -242,9 +602,29 @@
       "explanation": "Từ \"禁煙\" đọc là \"きんえん\", nghĩa là cấm hút thuốc. Âm ghép gồm \"禁\" (きん - cấm) và \"煙\" (えん - khói/thuốc).",
       "optionExplanations": [
         "Phương án きねん là cách đọc sai âm Hán Việt của từ này và không có nghĩa trong ngữ cảnh này.",
-        "Phương án きえん không đúng vì phát âm này không tồn tại cho từ 禁煙.",
-        "Phương án きんねん có âm đọc giống nhưng nghĩa là cận niên (những năm gần đây), không phù hợp với chữ 禁.",
-        "Phương án きんえん là đáp án đúng, được ghép từ 禁 (きん) và 煙 (えん) mang nghĩa cấm hút thuốc."
+        "Phương án きえん không đúng vì phát âm này không tồn tại cho từ 禁煙（きんえん）.",
+        "kinnen: Sai vì nghĩa là cận niên (những năm gần đây), không phù hợp với chữ 禁（きん）.",
+        "kin'en: Đúng vì đây là cách đọc chuẩn của từ 禁煙（きんえん）."
+      ],
+      "optionsVi": [
+        "kinen",
+        "kien",
+        "kinnen",
+        "kin'en"
+      ],
+      "questionFurigana": [
+        {
+          "text": "ここは",
+          "furigana": null
+        },
+        {
+          "text": "禁煙",
+          "furigana": "きんえん"
+        },
+        {
+          "text": "です。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -265,6 +645,26 @@
         "Phương án むすんで là đáp án đúng, là thểTE của むすぶ mang nghĩa buộc, thắt hoặc kết nối.",
         "Phương án つつんで là thểTE của つつむ mang nghĩa gói, bọc, không phải là thắt lại.",
         "Phương án ならんで là thểTE của ならぶ mang nghĩa xếp hàng, không khớp với ý nghĩa của câu."
+      ],
+      "optionsVi": [
+        "gấp",
+        "thắt/buộc",
+        "gói/bọc",
+        "xếp hàng"
+      ],
+      "questionFurigana": [
+        {
+          "text": "きれいに",
+          "furigana": null
+        },
+        {
+          "text": "結んで",
+          "furigana": "むすんで"
+        },
+        {
+          "text": "ください。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -281,10 +681,42 @@
       "questionVi": "Không cần phẫu thuật cũng sẽ khỏi bệnh nên bạn hãy yên tâm nhé.",
       "explanation": "Từ \"手術\" đọc là \"しゅじゅつ\", nghĩa là phẫu thuật. Âm ghép gồm \"手\" (しゅ) và \"術\" (じゅつ).",
       "optionExplanations": [
-        "Phương án しゅじゅつ là đáp án đúng, là cách đọc chuẩn của từ 手術 chỉ việc phẫu thuật y tế.",
+        "Phương án しゅじゅつ là đáp án đúng, là cách đọc chuẩn của từ 手術（しゅじゅつ） chỉ việc phẫu thuật y tế.",
         "Phương án てじゅつ không phải là cách đọc đúng của từ này trong tiếng Nhật.",
         "Phương án しゅしゅつ bị biến âm sai ở phần sau, không tồn tại trong từ vựng.",
         "Phương án てしゅつ là cách đọc sai âm On-yomi của chữ Hán trong từ này."
+      ],
+      "optionsVi": [
+        "shujutsu",
+        "tejutsu",
+        "shushutsu",
+        "teshutsu"
+      ],
+      "questionFurigana": [
+        {
+          "text": "手術",
+          "furigana": "しゅじゅつ"
+        },
+        {
+          "text": "をしなくても",
+          "furigana": null
+        },
+        {
+          "text": "治ります",
+          "furigana": "なおります"
+        },
+        {
+          "text": "から、",
+          "furigana": null
+        },
+        {
+          "text": "大丈夫",
+          "furigana": "だいじょうぶ"
+        },
+        {
+          "text": "ですよ。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -301,10 +733,42 @@
       "questionVi": "Muối thì ở trong nhà bếp.",
       "explanation": "Từ \"塩\" đọc là \"しお\", nghĩa là muối ăn.",
       "optionExplanations": [
-        "Phương án あぶら có nghĩa là dầu ăn, không phù hợp với chữ Hán 塩 chỉ gia vị mặn.",
+        "Phương án あぶら có nghĩa là dầu ăn, không phù hợp với chữ Hán 塩（しお） chỉ gia vị mặn.",
         "Phương án まめ có nghĩa là đậu/hạt đậu, không phải là muối ăn.",
-        "Phương án しお là đáp án đúng, là từ chỉ muối ăn tương ứng với chữ Hán 塩.",
+        "Phương án しお là đáp án đúng, là từ chỉ muối ăn tương ứng với chữ Hán 塩（しお）.",
         "Phương án こめ có nghĩa là gạo, không khớp với ngữ cảnh nhà bếp và loại gia vị này."
+      ],
+      "optionsVi": [
+        "dầu ăn",
+        "đậu",
+        "muối",
+        "gạo"
+      ],
+      "questionFurigana": [
+        {
+          "text": "塩",
+          "furigana": "しお"
+        },
+        {
+          "text": "は",
+          "furigana": null
+        },
+        {
+          "text": "台",
+          "furigana": "だい"
+        },
+        {
+          "text": " ",
+          "furigana": null
+        },
+        {
+          "text": "所",
+          "furigana": "どころ"
+        },
+        {
+          "text": " にありました。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -324,7 +788,39 @@
         "Phương án めれん là cách phát âm sai và không có nghĩa.",
         "Phương án めいれん đọc sai âm tiết ở phía sau, không đúng quy tắc phát âm chữ Hán.",
         "Phương án めれい bị thiếu âm kéo dài ở phần đầu, không chính xác.",
-        "Phương án めいれい là đáp án đúng, là cách đọc chuẩn của từ 命令 gồm 命 (めい) và 令 (れい)."
+        "meirei: Đúng vì đây là cách đọc chuẩn của từ 命令（めいれい）."
+      ],
+      "optionsVi": [
+        "meren",
+        "meiren",
+        "merei",
+        "meirei"
+      ],
+      "questionFurigana": [
+        {
+          "text": "彼",
+          "furigana": "かれ"
+        },
+        {
+          "text": "は",
+          "furigana": null
+        },
+        {
+          "text": "犬",
+          "furigana": "いぬ"
+        },
+        {
+          "text": "に",
+          "furigana": null
+        },
+        {
+          "text": "命令",
+          "furigana": "めいれい"
+        },
+        {
+          "text": "した。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -343,8 +839,56 @@
       "optionExplanations": [
         "Phương án こいしい là đáp án đúng, mang nghĩa nhớ nhung, yêu thương đối với người ở xa hoặc người mình yêu.",
         "Phương án したしい có nghĩa là thân thiết, gần gũi, không diễn tả đúng cảm xúc mong nhớ sâu sắc trong câu.",
-        "Phương án なつかしい có nghĩa là hoài niệm, nhớ về quá khứ nhưng không diễn tả cảm giác luyến ái như 恋しい.",
+        "Phương án なつかしい có nghĩa là hoài niệm, nhớ về quá khứ nhưng không diễn tả cảm giác luyến ái như 恋しい（こいしい）.",
         "Phương án やさしい có nghĩa là hiền lành hoặc dễ dàng, không phù hợp với ngữ cảnh thể hiện tình cảm."
+      ],
+      "optionsVi": [
+        "nhớ nhung",
+        "thân thiết",
+        "hoài niệm",
+        "hiền lành/dễ dàng"
+      ],
+      "questionFurigana": [
+        {
+          "text": "手紙",
+          "furigana": "てがみ"
+        },
+        {
+          "text": "には",
+          "furigana": null
+        },
+        {
+          "text": "恋しい",
+          "furigana": "こいしい"
+        },
+        {
+          "text": "人",
+          "furigana": "ひと"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "思う",
+          "furigana": "おもう"
+        },
+        {
+          "text": "気持ち",
+          "furigana": "きもち"
+        },
+        {
+          "text": "が",
+          "furigana": null
+        },
+        {
+          "text": "書かれて",
+          "furigana": "かかれて"
+        },
+        {
+          "text": "いた。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -361,10 +905,34 @@
       "questionVi": "Máy móc đã bị hỏng.",
       "explanation": "Từ \"機械\" đọc là \"きかい\", nghĩa là máy móc, thiết bị. Âm ghép gồm \"機\" (き) và \"械\" (かい).",
       "optionExplanations": [
-        "Lựa chọn \"ぎかい\" là cách đọc sai âm Hán Việt của từ này. Từ 機械 không đọc với âm đục ở phần đầu.",
-        "Đáp án đúng là \"きかい\", được ghép từ \"機\" (き) và \"械\" (かい) mang nghĩa là máy móc, thiết bị.",
-        "Lựa chọn \"きけい\" đọc sai phần âm đọc của chữ \"械\" và không tạo thành từ vựng có nghĩa trong ngữ cảnh này.",
-        "Lựa chọn \"ぎけい\" sai cả âm đầu lẫn âm tiết phía sau, không phải là cách đọc chuẩn của từ 機械."
+        "Lựa chọn \"ぎかい\" là cách đọc sai âm Hán Việt của từ này. Từ 機械（きかい） không đọc với âm đục ở phần đầu.",
+        "kikai: Đúng vì đây là cách đọc chuẩn của từ 機械（きかい）.",
+        "kikei: Sai vì đọc sai phần âm đọc của chữ 械（かい）.",
+        "Lựa chọn \"ぎけい\" sai cả âm đầu lẫn âm tiết phía sau, không phải là cách đọc chuẩn của từ 機械（きかい）."
+      ],
+      "optionsVi": [
+        "gikai",
+        "kikai",
+        "kikei",
+        "gikei"
+      ],
+      "questionFurigana": [
+        {
+          "text": "機械",
+          "furigana": "きかい"
+        },
+        {
+          "text": "が",
+          "furigana": null
+        },
+        {
+          "text": "故障",
+          "furigana": "こしょう"
+        },
+        {
+          "text": "した。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -381,10 +949,42 @@
       "questionVi": "Tháng này có nhiều ngày nghỉ.",
       "explanation": "Từ \"休日\" đọc là \"きゅうじつ\", nghĩa là ngày nghỉ. Âm ghép gồm \"休\" (きゅう) và \"日\" (じつ).",
       "optionExplanations": [
-        "Lựa chọn \"しゅくじつ\" thường dùng cho các ngày lễ quốc gia (祝日), không phải cách đọc thông thường của 休日.",
-        "Đáp án đúng là \"きゅうじつ\", được ghép từ \"休\" (きゅう) và \"日\" (じつ) mang nghĩa là ngày nghỉ.",
-        "Lựa chọn \"きゅうにち\" đọc sai âm On-yomi của chữ \"日\" trong từ này. Người Nhật không đọc là にち ở đây.",
+        "Lựa chọn \"しゅくじつ\" thường dùng cho các ngày lễ quốc gia (祝日（しゅくじつ）), không phải cách đọc thông thường của 休日（きゅうじつ）.",
+        "kyuujitsu: Đúng vì đây là cách đọc chuẩn của từ 休日（きゅうじつ）.",
+        "kyuunichi: Sai vì đọc sai âm On-yomi của chữ 日（じつ）.",
         "Lựa chọn \"しゅくにち\" là cách đọc không tồn tại trong tiếng Nhật do ghép sai âm."
+      ],
+      "optionsVi": [
+        "shukujitsu",
+        "kyuujitsu",
+        "kyuunichi",
+        "shukunichi"
+      ],
+      "questionFurigana": [
+        {
+          "text": "今月",
+          "furigana": "こんげつ"
+        },
+        {
+          "text": "は",
+          "furigana": null
+        },
+        {
+          "text": "休日",
+          "furigana": "きゅうじつ"
+        },
+        {
+          "text": "が",
+          "furigana": null
+        },
+        {
+          "text": "多",
+          "furigana": "おお"
+        },
+        {
+          "text": "かった。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -401,10 +1001,38 @@
       "questionVi": "Xin hãy xem kỹ phần này.",
       "explanation": "Từ \"部分\" đọc là \"ぶぶん\", nghĩa là phần, bộ phận. Âm ghép gồm \"部\" (ぶ) và \"分\" (ぶん).",
       "optionExplanations": [
-        "Lựa chọn \"ぶふん\" phát âm sai âm ghép của chữ \"分\", không biến âm thành ふん trong từ này.",
-        "Lựa chọn \"ぶうぶん\" kéo dài âm không đúng quy tắc phát âm chuẩn của từ 部分.",
-        "Đáp án đúng là \"ぶぶん\", kết hợp đúng giữa \"部\" (ぶ) và \"分\" (ぶん) để chỉ phần hoặc bộ phận.",
+        "bufun: Sai vì phát âm sai âm ghép của chữ 分（ぶん）.",
+        "Lựa chọn \"ぶうぶん\" kéo dài âm không đúng quy tắc phát âm chuẩn của từ 部分（ぶぶん）.",
+        "bubun: Đúng vì đây là cách đọc chuẩn của từ 部分（ぶぶん）.",
         "Lựa chọn \"ぶうふん\" vừa kéo dài âm vừa đọc sai âm đục, không phải là cách đọc chuẩn."
+      ],
+      "optionsVi": [
+        "bufun",
+        "buubun",
+        "bubun",
+        "buufun"
+      ],
+      "questionFurigana": [
+        {
+          "text": "この",
+          "furigana": null
+        },
+        {
+          "text": "部分",
+          "furigana": "ぶぶん"
+        },
+        {
+          "text": "をよく",
+          "furigana": null
+        },
+        {
+          "text": "見て",
+          "furigana": "みて"
+        },
+        {
+          "text": "ください。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -421,10 +1049,42 @@
       "questionVi": "Có vẻ như anh Ikeda đang nghi ngờ anh Kimura.",
       "explanation": "Từ 「疑って」 đọc là 「うたがって」, mang nghĩa nghi ngờ, ngờ vực.",
       "optionExplanations": [
-        "Lựa chọn \"しかって\" là thể -te của động từ 叱る (mắng), không phù hợp với ngữ cảnh câu.",
-        "Lựa chọn \"こわがって\" là thể -te của 怖がる (sợ hãi), sai nghĩa so với từ gốc.",
-        "Lựa chọn \"きらって\" là thể -te của 嫌う (ghét), không đúng với chữ Hán 疑った.",
-        "Đáp án đúng là \"うたがって\", thể -te của 疑う mang nghĩa nghi ngờ, ngờ vực."
+        "Lựa chọn \"しかって\" là thể -te của động từ 叱る（しかる） (mắng), không phù hợp với ngữ cảnh câu.",
+        "Lựa chọn \"こわがって\" là thể -te của 怖がる（こわがる） (sợ hãi), sai nghĩa so với từ gốc.",
+        "嫌って（きらって）: Sai vì đây là thể -te của 嫌（きら）う, không đúng với chữ Hán 疑（うたが）った.",
+        "Đáp án đúng là \"うたがって\", thể -te của 疑う（うたがう） mang nghĩa nghi ngờ, ngờ vực."
+      ],
+      "optionsVi": [
+        "mắng",
+        "sợ hãi",
+        "ghét",
+        "nghi ngờ"
+      ],
+      "questionFurigana": [
+        {
+          "text": "池田",
+          "furigana": "いけだ"
+        },
+        {
+          "text": "さんは",
+          "furigana": null
+        },
+        {
+          "text": "木村",
+          "furigana": "きむら"
+        },
+        {
+          "text": "さんを",
+          "furigana": null
+        },
+        {
+          "text": "疑",
+          "furigana": "うたが"
+        },
+        {
+          "text": "っているようだ。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -441,10 +1101,42 @@
       "questionVi": "Hình như anh Nakajima giỏi môn toán.",
       "explanation": "Từ 「得意」 đọc là 「とくい」, mang nghĩa giỏi, thế mạnh.",
       "optionExplanations": [
-        "Đáp án đúng là \"とくい\", đọc đúng âm On-yomi của từ 得意 mang nghĩa giỏi hoặc thế mạnh.",
+        "Đáp án đúng là \"とくい\", đọc đúng âm On-yomi của từ 得意（とくい） mang nghĩa giỏi hoặc thế mạnh.",
         "Lựa chọn \"とうい\" đọc thiếu âm tiết ở phần sau, không phải cách đọc của từ này.",
         "Lựa chọn \"どくい\" đọc sai âm đục ở chữ cái đầu tiên, không chuẩn xác.",
-        "Lựa chọn \"どうい\" có thể nhầm lẫn với từ 同意 (đồng ý) nhưng sai nghĩa và cách đọc với 得意."
+        "Lựa chọn \"どうい\" có thể nhầm lẫn với từ 同意（どうい） (đồng ý) nhưng sai nghĩa và cách đọc với 得意（とくい）."
+      ],
+      "optionsVi": [
+        "giỏi/thế mạnh",
+        "toui",
+        "dokui",
+        "doui"
+      ],
+      "questionFurigana": [
+        {
+          "text": "中島",
+          "furigana": "なかじま"
+        },
+        {
+          "text": "さんは",
+          "furigana": null
+        },
+        {
+          "text": "数学",
+          "furigana": "すうがく"
+        },
+        {
+          "text": "が",
+          "furigana": null
+        },
+        {
+          "text": "得意",
+          "furigana": "とくい"
+        },
+        {
+          "text": "らしい。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -461,10 +1153,38 @@
       "questionVi": "Con trai tôi sẽ tốt nghiệp vào năm sau.",
       "explanation": "Từ 「卒業」 đọc là 「そつぎょう」, mang nghĩa tốt nghiệp.",
       "optionExplanations": [
-        "Lựa chọn \"さつきょう\" đọc sai hoàn toàn cả âm đầu lẫn âm tiết phía sau của từ 卒業.",
+        "Lựa chọn \"さつきょう\" đọc sai hoàn toàn cả âm đầu lẫn âm tiết phía sau của từ 卒業（そつぎょう）.",
         "Đáp án đúng là \"そつぎょう\", được đọc chuẩn xác theo âm Hán Nhật mang nghĩa tốt nghiệp.",
         "Lựa chọn \"そつきょう\" phát âm sai âm tiết thứ hai, không biến âm thành きょう.",
-        "Lựa chọn \"さつぎょう\" đọc sai phần âm đầu của chữ 卒, không đúng quy tắc."
+        "satsugyou: Sai vì đọc sai phần âm đầu của chữ 卒（そつ）."
+      ],
+      "optionsVi": [
+        "satsukyou",
+        "sotsugyou",
+        "sotsukyou",
+        "satsugyou"
+      ],
+      "questionFurigana": [
+        {
+          "text": "息子",
+          "furigana": "むすこ"
+        },
+        {
+          "text": "は",
+          "furigana": null
+        },
+        {
+          "text": "来年",
+          "furigana": "らいねん"
+        },
+        {
+          "text": "卒業",
+          "furigana": "そつぎょう"
+        },
+        {
+          "text": "します。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -484,7 +1204,39 @@
         "Lựa chọn 1 sai vì \"しょうたん\" không phải là cách đọc đúng của từ kanji này.",
         "Lựa chọn 2 sai vì \"しょうだん\" phát âm sai âm tiết đầu và trường âm.",
         "Lựa chọn 3 sai vì \"そうたん\" phát âm sai âm tiết ở phần sau.",
-        "Lựa chọn 4 chính xác vì từ 相談 được đọc là そうだん, mang nghĩa thảo luận, trao đổi."
+        "Lựa chọn 4 chính xác vì từ 相談（そうだん） được đọc là そうだん, mang nghĩa thảo luận, trao đổi."
+      ],
+      "optionsVi": [
+        "shoutan",
+        "shoudan",
+        "soutan",
+        "soudan"
+      ],
+      "questionFurigana": [
+        {
+          "text": "留学",
+          "furigana": "りゅうがく"
+        },
+        {
+          "text": "について",
+          "furigana": null
+        },
+        {
+          "text": "先生",
+          "furigana": "せんせい"
+        },
+        {
+          "text": "に",
+          "furigana": null
+        },
+        {
+          "text": "相談",
+          "furigana": "そうだん"
+        },
+        {
+          "text": "した。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -501,10 +1253,26 @@
       "questionVi": "Tôi chắc chắn đã cất vào trong cặp rồi.",
       "explanation": "Từ 「確か」 đọc là 「たしか」, mang nghĩa đích thực, chắc chắn.",
       "optionExplanations": [
-        "Lựa chọn 1 chính xác vì từ 確か được đọc là たしか, mang nghĩa đích thực, chắc chắn.",
+        "Lựa chọn 1 chính xác vì từ 確か（たしか） được đọc là たしか, mang nghĩa đích thực, chắc chắn.",
         "Lựa chọn 2 sai vì しずか dùng để chỉ tính từ tĩnh lặng, không phải cách đọc của từ này.",
         "Lựa chọn 3 sai vì \"たじか\" biến đổi sai âm đọc.",
         "Lựa chọn 4 sai vì \"しすか\" không tồn tại cách đọc này cho từ vựng trong câu."
+      ],
+      "optionsVi": [
+        "chắc chắn",
+        "tĩnh lặng",
+        "tajika",
+        "shisuka"
+      ],
+      "questionFurigana": [
+        {
+          "text": "確か",
+          "furigana": "たしか"
+        },
+        {
+          "text": "にかばんにしまいました。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -521,10 +1289,50 @@
       "questionVi": "Có thể nghe thấy tiếng trẻ em đang chơi đùa.",
       "explanation": "Từ 「遊ぶ」 đọc là 「あそぶ」, mang nghĩa chơi, vui chơi.",
       "optionExplanations": [
-        "Lựa chọn 1 sai vì よぶ có nghĩa là gọi, không khớp với chữ Hán 遊.",
-        "Lựa chọn 2 chính xác vì từ 遊ぶ được đọc là あそぶ, mang nghĩa chơi, vui chơi.",
-        "Lựa chọn 3 sai vì まなぶ có nghĩa là học, dùng cho chữ Hán 学.",
+        "呼ぶ（よぶ）: Sai vì có nghĩa là gọi, không khớp với chữ Hán 遊（あそ）ぶ.",
+        "Lựa chọn 2 chính xác vì từ 遊ぶ（あそぶ） được đọc là あそぶ, mang nghĩa chơi, vui chơi.",
+        "学ぶ（まなぶ）: Sai vì có nghĩa là học, dùng cho chữ Hán 学（まな）ぶ.",
         "Lựa chọn 4 sai vì さけぶ có nghĩa là hét, gào, không khớp với nghĩa trong câu."
+      ],
+      "optionsVi": [
+        "gọi",
+        "chơi",
+        "học",
+        "hét"
+      ],
+      "questionFurigana": [
+        {
+          "text": "子",
+          "furigana": "こ"
+        },
+        {
+          "text": "どもたちが",
+          "furigana": null
+        },
+        {
+          "text": "遊",
+          "furigana": "あそ"
+        },
+        {
+          "text": "ぶ",
+          "furigana": null
+        },
+        {
+          "text": "声",
+          "furigana": "こえ"
+        },
+        {
+          "text": "が",
+          "furigana": null
+        },
+        {
+          "text": "聞",
+          "furigana": "き"
+        },
+        {
+          "text": "こえます。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -542,9 +1350,57 @@
       "explanation": "Từ 「制服」 đọc là 「せいふく」, mang nghĩa đồng phục.",
       "optionExplanations": [
         "Lựa chọn 1 sai vì ようふく có nghĩa là âu phục, quần áo phương Tây.",
-        "Lựa chọn 2 sai vì \"せいふう\" phát âm sai phần đuôi so với chữ Hán 制服.",
-        "Lựa chọn 3 chính xác vì từ 制服 được đọc là せいふく, mang nghĩa đồng phục.",
+        "Lựa chọn 2 sai vì \"せいふう\" phát âm sai phần đuôi so với chữ Hán 制服（せいふく）.",
+        "Lựa chọn 3 chính xác vì từ 制服（せいふく） được đọc là せいふく, mang nghĩa đồng phục.",
         "Lựa chọn 4 sai vì ようふう có nghĩa là kiểu phương Tây, không phải đồng phục."
+      ],
+      "optionsVi": [
+        "âu phục",
+        "seifuu",
+        "đồng phục",
+        "kiểu phương Tây"
+      ],
+      "questionFurigana": [
+        {
+          "text": "店",
+          "furigana": "みせ"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "人",
+          "furigana": "ひと"
+        },
+        {
+          "text": "はみんな",
+          "furigana": null
+        },
+        {
+          "text": "同",
+          "furigana": "おな"
+        },
+        {
+          "text": "じ",
+          "furigana": null
+        },
+        {
+          "text": "制服",
+          "furigana": "せいふく"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "着",
+          "furigana": "き"
+        },
+        {
+          "text": "ていた。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -561,10 +1417,34 @@
       "questionVi": "Anh Suzuki đã đổi/thay giúp tôi.",
       "explanation": "Từ 「換えて」 đọc là 「かえて」, mang nghĩa đổi, thay thế.",
       "optionExplanations": [
-        "Lựa chọn 1 chính xác vì từ 換えて đọc là かえて, mang nghĩa đổi, thay thế.",
-        "Lựa chọn 2 sai vì くわえて có nghĩa là thêm vào (êm 加えて), không hợp nghĩa.",
+        "換えて（かえて）: Đúng vì đây là cách đọc của từ mục tiêu, mang nghĩa đổi, thay thế.",
+        "加えて（くわえて）: Sai vì có nghĩa là thêm vào, không hợp nghĩa.",
         "Lựa chọn 3 sai vì つかまえて có nghĩa là bắt lấy, tóm lấy.",
         "Lựa chọn 4 sai vì つたえて có nghĩa là truyền đạt, thông báo."
+      ],
+      "optionsVi": [
+        "đổi/thay",
+        "thêm vào",
+        "bắt lấy",
+        "truyền đạt"
+      ],
+      "questionFurigana": [
+        {
+          "text": "鈴木",
+          "furigana": "すずき"
+        },
+        {
+          "text": "さんが",
+          "furigana": null
+        },
+        {
+          "text": "換",
+          "furigana": "か"
+        },
+        {
+          "text": "えてくれました。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -583,8 +1463,40 @@
       "optionExplanations": [
         "Lựa chọn 1 sai vì \"ちど\" không phải là cách đọc đúng của cụm từ này.",
         "Lựa chọn 2 sai vì \"けつど\" đọc sai phần âm tiết phía sau.",
-        "Lựa chọn 3 chính xác vì từ 血圧 được đọc là けつあつ, mang nghĩa huyết áp.",
+        "Lựa chọn 3 chính xác vì từ 血圧（けつあつ） được đọc là けつあつ, mang nghĩa huyết áp.",
         "Lựa chọn 4 sai vì \"ちあつ\" đọc sai âm đọc của chữ Hán đầu tiên."
+      ],
+      "optionsVi": [
+        "chido",
+        "ketsudo",
+        "huyết áp",
+        "chiatsu"
+      ],
+      "questionFurigana": [
+        {
+          "text": "血圧",
+          "furigana": "けつあつ"
+        },
+        {
+          "text": "が",
+          "furigana": null
+        },
+        {
+          "text": "前",
+          "furigana": "まえ"
+        },
+        {
+          "text": "よりも",
+          "furigana": null
+        },
+        {
+          "text": "高",
+          "furigana": "たか"
+        },
+        {
+          "text": "かったようです。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -602,9 +1514,41 @@
       "explanation": "Từ 「改札」 đọc là 「かいさつ」, mang nghĩa cửa soát vé, việc kiểm tra vé.",
       "optionExplanations": [
         "Cách đọc けいせつ là cách đọc sai cho từ này và không tồn tại trong ngữ cảnh cửa soát vé.",
-        "Cách đọc けいさつ là cách đọc của từ 警察 (cảnh sát), không phù hợp với từ 改札 ở đây.",
-        "Cách đọc かいせつ là cách đọc của từ 解説 (giải thích), không phải là cách đọc của cửa soát vé.",
-        "Đáp án đúng. Từ 改札 đọc là かいさつ, mang nghĩa cửa soát vé, việc kiểm tra vé."
+        "Cách đọc けいさつ là cách đọc của từ 警察（けいさつ） (cảnh sát), không phù hợp với từ 改札（かいさつ） ở đây.",
+        "kaisetsu: Sai vì đây là cách đọc của từ 解説（かいせつ）, không phải là cách đọc của cửa soát vé.",
+        "Đáp án đúng. Từ 改札（かいさつ） đọc là かいさつ, mang nghĩa cửa soát vé, việc kiểm tra vé."
+      ],
+      "optionsVi": [
+        "keisetsu",
+        "keisatsu",
+        "kaisetsu",
+        "cửa soát vé"
+      ],
+      "questionFurigana": [
+        {
+          "text": "改札",
+          "furigana": "かいさつ"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "前",
+          "furigana": "まえ"
+        },
+        {
+          "text": "で",
+          "furigana": null
+        },
+        {
+          "text": "会",
+          "furigana": "あ"
+        },
+        {
+          "text": "いましょう。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -621,10 +1565,38 @@
       "questionVi": "Tôi đã bị muộn hơn so với lần trước.",
       "explanation": "Từ gạch dưới là 遅く, đọc là おそく, mang nghĩa là trễ, muộn.",
       "optionExplanations": [
-        "Đáp án đúng. Từ gạch dưới là 遅く, đọc là おそく, mang nghĩa là trễ, muộn.",
-        "Cách đọc きたなく là dạng trạng từ của từ bẩn (汚い), không phù hợp với ngữ nghĩa của câu.",
-        "Cách đọc みじかく là dạng trạng từ của ngắn (短い), không phải là cách đọc hay nghĩa của từ này.",
-        "Cách đọc とおく là dạng trạng từ của xa (遠い), sai nghĩa so với từ gốc trong câu."
+        "遅く（おそく）: Đúng vì đây là cách đọc của từ mục tiêu, mang nghĩa là trễ, muộn.",
+        "Cách đọc きたなく là dạng trạng từ của từ bẩn (汚い（きたない）), không phù hợp với ngữ nghĩa của câu.",
+        "Cách đọc みじかく là dạng trạng từ của ngắn (短い（みじかい）), không phải là cách đọc hay nghĩa của từ này.",
+        "Cách đọc とおく là dạng trạng từ của xa (遠い（とおい）), sai nghĩa so với từ gốc trong câu."
+      ],
+      "optionsVi": [
+        "trễ/muộn",
+        "bẩn",
+        "ngắn",
+        "xa"
+      ],
+      "questionFurigana": [
+        {
+          "text": "この",
+          "furigana": null
+        },
+        {
+          "text": "前",
+          "furigana": "まえ"
+        },
+        {
+          "text": "よりも",
+          "furigana": null
+        },
+        {
+          "text": "遅",
+          "furigana": "おそ"
+        },
+        {
+          "text": "くなってしまいました。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -656,9 +1628,41 @@
       "explanation": "Từ gạch dưới là 調査, đọc là ちょうさ, mang nghĩa là điều tra, khảo sát.",
       "optionExplanations": [
         "Cách đọc ちょうさつ là cách đọc sai âm và không có nghĩa trong tiếng Nhật.",
-        "Đáp án đúng. Từ gạch dưới là 調査, đọc là ちょうさ, mang nghĩa là điều tra, khảo sát.",
-        "Cách đọc かんさ là cách đọc của từ 監査 (kiểm toán), không khớp với từ 調査.",
-        "Cách đọc かんさつ là cách đọc của từ 観察 (quan sát), không phải là cách đọc chuẩn của từ 調査."
+        "Đáp án đúng. Từ gạch dưới là 調査（ちょうさ）, đọc là ちょうさ, mang nghĩa là điều tra, khảo sát.",
+        "Cách đọc かんさ là cách đọc của từ 監査（かんさ） (kiểm toán), không khớp với từ 調査（ちょうさ）.",
+        "Cách đọc かんさつ là cách đọc của từ 観察（かんさつ） (quan sát), không phải là cách đọc chuẩn của từ 調査（ちょうさ）."
+      ],
+      "optionsVi": [
+        "chousatsu",
+        "điều tra/khảo sát",
+        "kiểm toán",
+        "quan sát"
+      ],
+      "questionFurigana": [
+        {
+          "text": "夏休み",
+          "furigana": "なつやすみ"
+        },
+        {
+          "text": "は",
+          "furigana": null
+        },
+        {
+          "text": "調査",
+          "furigana": "ちょうさ"
+        },
+        {
+          "text": "に",
+          "furigana": null
+        },
+        {
+          "text": "行",
+          "furigana": "い"
+        },
+        {
+          "text": "くつもりです。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -677,8 +1681,40 @@
       "optionExplanations": [
         "Cách đọc ゆべん là cách đọc sai âm, không tồn tại trong từ vựng này.",
         "Cách đọc ゆぴん là cách đọc bị biến âm sai, không chính xác theo quy tắc âm Hán Nhật.",
-        "Cách đọc ゆうべん là cách đọc của từ 雄弁 (hùng biện), sai nghĩa với từ bưu phẩm.",
-        "Đáp án đúng. Từ gạch dưới là 郵便, đọc là ゆうびん, mang nghĩa là bưu điện, thư tín."
+        "Cách đọc ゆうべん là cách đọc của từ 雄弁（ゆうべん） (hùng biện), sai nghĩa với từ bưu phẩm.",
+        "Đáp án đúng. Từ gạch dưới là 郵便（ゆうびん）, đọc là ゆうびん, mang nghĩa là bưu điện, thư tín."
+      ],
+      "optionsVi": [
+        "yuben",
+        "yupin",
+        "yuuben",
+        "bưu điện/thư tín"
+      ],
+      "questionFurigana": [
+        {
+          "text": "今朝",
+          "furigana": "けさ"
+        },
+        {
+          "text": "、",
+          "furigana": null
+        },
+        {
+          "text": "郵便",
+          "furigana": "ゆうびん"
+        },
+        {
+          "text": "が",
+          "furigana": null
+        },
+        {
+          "text": "届",
+          "furigana": "とど"
+        },
+        {
+          "text": "きました。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -697,8 +1733,40 @@
       "optionExplanations": [
         "Từ むね có nghĩa là ngực, không phải là vị trí được nhắc tới trong câu.",
         "Từ かた có nghĩa là vai, không khớp với bộ phận cơ thể cần bôi thuốc ở đây.",
-        "Đáp án đúng. Từ gạch dưới là 腰, đọc là こし, mang nghĩa là eo, hông.",
+        "Đáp án đúng. Từ gạch dưới là 腰（こし）, đọc là こし, mang nghĩa là eo, hông.",
         "Từ くび có nghĩa là cổ, không phù hợp với ngữ cảnh bôi thuốc vào phần eo."
+      ],
+      "optionsVi": [
+        "ngực",
+        "vai",
+        "eo/hông",
+        "cổ"
+      ],
+      "questionFurigana": [
+        {
+          "text": "腰",
+          "furigana": "こし"
+        },
+        {
+          "text": "に",
+          "furigana": null
+        },
+        {
+          "text": "薬",
+          "furigana": "くすり"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "塗",
+          "furigana": "ぬ"
+        },
+        {
+          "text": "ってもらった。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -715,10 +1783,34 @@
       "questionVi": "Vừa đi vừa không biết phương hướng luôn.",
       "explanation": "Từ gạch dưới là 方角, đọc là ほうがく, mang nghĩa là phương hướng.",
       "optionExplanations": [
-        "Đáp án đúng. Từ gạch dưới là 方角, đọc là ほうがく, mang nghĩa là phương hướng.",
-        "Từ ほうこう là hướng đi (方向), tuy liên quan đến hướng nhưng chữ Hán trong câu yêu cầu đọc là ほうがく.",
-        "Cách đọc ほうかく là cách đọc không đúng cho từ 方角 trong ngữ cảnh này.",
-        "Cách đọc ほうごう không phải là cách đọc chính xác cho từ 方角."
+        "Đáp án đúng. Từ gạch dưới là 方角（ほうがく）, đọc là ほうがく, mang nghĩa là phương hướng.",
+        "Từ ほうこう là hướng đi (方向（ほうこう）), tuy liên quan đến hướng nhưng chữ Hán trong câu yêu cầu đọc là ほうがく.",
+        "Cách đọc ほうかく là cách đọc không đúng cho từ 方角（ほうがく） trong ngữ cảnh này.",
+        "Cách đọc ほうごう không phải là cách đọc chính xác cho từ 方角（ほうがく）."
+      ],
+      "optionsVi": [
+        "phương hướng",
+        "hướng đi",
+        "houkaku",
+        "hougou"
+      ],
+      "questionFurigana": [
+        {
+          "text": "歩",
+          "furigana": "ある"
+        },
+        {
+          "text": "いているうちに",
+          "furigana": null
+        },
+        {
+          "text": "方角",
+          "furigana": "ほうがく"
+        },
+        {
+          "text": "がわからなくなった。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -735,10 +1827,30 @@
       "questionVi": "Bạn có thể gói cái này lại giúp tôi được không?",
       "explanation": "Từ gạch dưới là 包んで, đọc là つつんで, mang nghĩa là gói, bọc.",
       "optionExplanations": [
-        "むすんで là cách đọc sai của từ kanji này; nó tương ứng với 結んで (buộc, thắt), không phù hợp với ngữ cảnh gói đồ.",
-        "あんで là cách đọc sai; nó tương ứng với 編んで (đan), không dùng cho hành động gói quà.",
-        "つつんで là đáp án đúng; đây là cách đọc chính xác của từ 包んで, mang ý nghĩa là gói, bọc.",
-        "はこんで là cách đọc sai; nó tương ứng với 運んで (vận chuyển), không khớp với nghĩa trong câu."
+        "結んで（むすんで）: Sai vì đây là cách đọc của từ 結（むす）ぶ, không phù hợp với ngữ cảnh gói đồ.",
+        "編んで（あんで）: Sai vì đây là cách đọc của từ 編（あ）む, không dùng cho hành động gói quà.",
+        "包んで（つつんで）: Đúng vì đây là cách đọc chính xác của từ mục tiêu, mang ý nghĩa là gói, bọc.",
+        "運んで（はこんで）: Sai vì đây là cách đọc của từ 運（はこ）ぶ, không khớp với nghĩa trong câu."
+      ],
+      "optionsVi": [
+        "thắt/buộc",
+        "đan",
+        "gói/bọc",
+        "vận chuyển"
+      ],
+      "questionFurigana": [
+        {
+          "text": "これを",
+          "furigana": null
+        },
+        {
+          "text": "包",
+          "furigana": "つつ"
+        },
+        {
+          "text": "んでもらえませんか。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -756,9 +1868,41 @@
       "explanation": "Từ gạch dưới là 昼食, đọc là ちゅうしょく, mang nghĩa là bữa trưa.",
       "optionExplanations": [
         "しょうしょく là cách đọc sai âm Hán Việt của từ này, không tồn tại trong từ vựng tiếng Nhật phổ thông.",
-        "ちょうしょく là cách đọc sai; đây là 朝食 (bữa sáng), không phù hợp với ngữ cảnh 昼食 (bữa trưa).",
-        "しゅうしょく là cách đọc sai âm đọc của từ này; nó tương ứng với 就職 (tìm việc) hoặc 修正 (chỉnh sửa) tùy chữ Hán.",
-        "ちゅうしょく là đáp án đúng; từ 昼食 được đọc là ちゅうしょく, mang nghĩa là bữa trưa."
+        "ちょうしょく là cách đọc sai; đây là 朝食（ちょうしょく） (bữa sáng), không phù hợp với ngữ cảnh 昼食（ちゅうしょく） (bữa trưa).",
+        "しゅうしょく là cách đọc sai âm đọc của từ này; nó tương ứng với 就職（しゅうしょく） (tìm việc) hoặc 修正（しゅうせい） (chỉnh sửa) tùy chữ Hán.",
+        "ちゅうしょく là đáp án đúng; từ 昼食（ちゅうしょく） được đọc là ちゅうしょく, mang nghĩa là bữa trưa."
+      ],
+      "optionsVi": [
+        "shoushoku",
+        "bữa sáng",
+        "tìm việc",
+        "bữa trưa"
+      ],
+      "questionFurigana": [
+        {
+          "text": "昼食",
+          "furigana": "ちゅうしょく"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "後",
+          "furigana": "あと"
+        },
+        {
+          "text": "は",
+          "furigana": null
+        },
+        {
+          "text": "工場見学",
+          "furigana": "こうじょうけんがく"
+        },
+        {
+          "text": "です。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -803,10 +1947,34 @@
       "questionVi": "Đó là một người thanh lịch nhỉ.",
       "explanation": "Từ 上品 được đọc là じょうひん, mang ý nghĩa thanh lịch, tao nhã. Âm ghép 上 (じょう) kết hợp với 品 (ひん).",
       "optionExplanations": [
-        "じょうひん là đáp án đúng; từ 上品 kết hợp âm ghép 上 (じょう) với 品 (ひん), mang ý nghĩa thanh lịch, tao nhã.",
+        "上品（じょうひん）: Đúng vì đây là cách đọc chuẩn của từ mục tiêu, mang ý nghĩa thanh lịch, tao nhã.",
         "じょうびん là cách đọc sai âm đọc ở phần phía sau (びん thay vì ひん), không đúng chuẩn tiếng Nhật.",
         "じょひん là cách đọc sai âm tiết đầu tiên (じょ thay vì じょう), làm thay đổi cách phát âm chuẩn của từ.",
         "じょぴん là cách đọc sai cả âm đầu lẫn âm cuối, không phải là từ có nghĩa trong tiếng Nhật."
+      ],
+      "optionsVi": [
+        "thanh lịch/tao nhã",
+        "joubin",
+        "johin",
+        "jopin"
+      ],
+      "questionFurigana": [
+        {
+          "text": "上品",
+          "furigana": "じょうひん"
+        },
+        {
+          "text": "な",
+          "furigana": null
+        },
+        {
+          "text": "人",
+          "furigana": "ひと"
+        },
+        {
+          "text": "ですね。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -1173,10 +2341,58 @@
       "questionVi": "Những bông hoa đẹp đang nở trên đám cỏ mọc ở trong vườn.",
       "explanation": "Từ gạch dưới 生えた đọc là はえた, là dạng chia thể ta của động từ mọc, sinh trưởng 生える.",
       "optionExplanations": [
-        "はえた là đáp án đúng; đây là dạng chia thể ta của động từ 生える (mọc, sinh trưởng) phù hợp với bối cảnh cỏ mọc.",
-        "せいえた là cách chia sai ngữ pháp vì 生える là động từ nhóm 2, không thể chia trực tiếp như vậy.",
+        "はえた là đáp án đúng; đây là dạng chia thể ta của động từ 生える（はえる） (mọc, sinh trưởng) phù hợp với bối cảnh cỏ mọc.",
+        "せいえた là cách chia sai ngữ pháp vì 生える（はえる） là động từ nhóm 2, không thể chia trực tiếp như vậy.",
         "しようえた là hình thức chia sai hoàn toàn, không tuân theo quy tắc chia động từ tiếng Nhật.",
-        "うえた là dạng chia ta của 植える (trồng), có nghĩa là trồng cây chứ không dùng cho cỏ tự mọc."
+        "うえた là dạng chia ta của 植える（うえる） (trồng), có nghĩa là trồng cây chứ không dùng cho cỏ tự mọc."
+      ],
+      "optionsVi": [
+        "mọc (đã mọc)",
+        "cách đọc sai",
+        "cách đọc sai",
+        "trồng (đã trồng)"
+      ],
+      "questionFurigana": [
+        {
+          "text": "庭",
+          "furigana": "にわ"
+        },
+        {
+          "text": "に",
+          "furigana": null
+        },
+        {
+          "text": "生",
+          "furigana": "は"
+        },
+        {
+          "text": "えた",
+          "furigana": null
+        },
+        {
+          "text": "草",
+          "furigana": "くさ"
+        },
+        {
+          "text": "にきれいな",
+          "furigana": null
+        },
+        {
+          "text": "花",
+          "furigana": "はな"
+        },
+        {
+          "text": "が",
+          "furigana": null
+        },
+        {
+          "text": "咲",
+          "furigana": "さ"
+        },
+        {
+          "text": "いていた。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -1250,9 +2466,33 @@
       "explanation": "Từ \"丸い\" đọc là \"まるい\", có nghĩa là \"tròn\". Đây là tính từ đuôi i.",
       "optionExplanations": [
         "くろい là tính từ chỉ màu đen, không phù hợp với nghĩa miêu tả hình dáng của chiếc ghế.",
-        "まるい là đáp án đúng; đây là cách đọc chính xác của kanji 丸い, có nghĩa là tròn.",
+        "まるい là đáp án đúng; đây là cách đọc chính xác của kanji 丸い（まるい）, có nghĩa là tròn.",
         "あおい là tính từ chỉ màu xanh lam hoặc xanh lá, không liên quan đến hình thù cái ghế.",
         "かるい là tính từ có nghĩa là nhẹ, không khớp với ngữ cảnh miêu tả đồ vật nhỏ và tròn."
+      ],
+      "optionsVi": [
+        "đen",
+        "tròn",
+        "xanh",
+        "nhẹ"
+      ],
+      "questionFurigana": [
+        {
+          "text": "小",
+          "furigana": "ちい"
+        },
+        {
+          "text": "さくて",
+          "furigana": null
+        },
+        {
+          "text": "丸",
+          "furigana": "まる"
+        },
+        {
+          "text": "いいすがほしい。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -1438,9 +2678,29 @@
       "explanation": "Từ \"復習\" đọc là \"ふくしゅう\", có nghĩa là ôn tập bài học.",
       "optionExplanations": [
         "ふうしゅう là cách đọc phát âm sai nguyên âm, không phải là cách đọc chuẩn của từ này.",
-        "れんしゅう là từ 練習 (luyện tập), có nghĩa khác với việc ôn lại bài cũ ở nhà.",
-        "ふくしゅう là đáp án đúng; từ 復習 có nghĩa là ôn tập bài học, phù hợp với ngữ cảnh học tập mỗi ngày.",
+        "れんしゅう là từ 練習（れんしゅう） (luyện tập), có nghĩa khác với việc ôn lại bài cũ ở nhà.",
+        "ふくしゅう là đáp án đúng; từ 復習（ふくしゅう） có nghĩa là ôn tập bài học, phù hợp với ngữ cảnh học tập mỗi ngày.",
         "れいしゅう là cách đọc sai âm tiết đầu, không tồn tại trong từ vựng này."
+      ],
+      "optionsVi": [
+        "cách đọc sai",
+        "luyện tập",
+        "ôn tập",
+        "cách đọc sai"
+      ],
+      "questionFurigana": [
+        {
+          "text": "毎日",
+          "furigana": "まいにち"
+        },
+        {
+          "text": "復習",
+          "furigana": "ふくしゅう"
+        },
+        {
+          "text": "したので、よくできるようになった。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -1583,10 +2843,46 @@
       "questionVi": "Hãy đến đây vào cuối tháng nhé.",
       "explanation": "Từ gạch dưới 月末 đọc là げつまつ, có nghĩa là cuối tháng. Âm Hán Việt là Nguyệt Mạt.",
       "optionExplanations": [
-        "Cách đọc げつもつ không tồn tại trong tiếng Nhật cho từ 月末.",
-        "Đáp án đúng là げつまつ, đọc theo âm On'yomi của hai chữ Hán 月 và 末, chỉ cuối tháng.",
-        "Cách đọc がつまつ sai âm đọc của chữ 月 (phải đọc là げつ khi đứng một mình hoặc trong từ ghép này).",
-        "Cách đọc がつもつ sai cả âm đọc của 月 lẫn 末."
+        "Cách đọc げつもつ không tồn tại trong tiếng Nhật cho từ 月末（げつまつ）.",
+        "げつまつ: Đúng vì đây là cách đọc chuẩn của từ 月末（げつまつ）.",
+        "がつまつ: Sai vì đọc sai âm đọc của chữ 月（げつ）.",
+        "がつもつ: Sai vì đọc sai cả âm đọc của 月（げつ） lẫn 末（まつ）."
+      ],
+      "optionsVi": [
+        "cách đọc sai",
+        "cuối tháng",
+        "cách đọc sai",
+        "cách đọc sai"
+      ],
+      "questionFurigana": [
+        {
+          "text": "つぎ",
+          "furigana": null
+        },
+        {
+          "text": "次",
+          "furigana": "つぎ"
+        },
+        {
+          "text": "は",
+          "furigana": null
+        },
+        {
+          "text": "月末",
+          "furigana": "げつまつ"
+        },
+        {
+          "text": "に",
+          "furigana": null
+        },
+        {
+          "text": "来",
+          "furigana": "き"
+        },
+        {
+          "text": "てください。",
+          "furigana": null
+        }
       ]
     },
     {
@@ -1800,10 +3096,50 @@
       "questionVi": "Nước tôi đang nhập khẩu dầu mỏ.",
       "explanation": "Từ \"石油\" đọc là \"せきゆ\", có nghĩa là dầu mỏ, dầu hỏa. Âm ghép \"石\" (seki) và \"油\" (yu).",
       "optionExplanations": [
-        "Cách đọc いしゅ không đúng với quy tắc phát âm của từ 石油.",
-        "Cách đọc せきう bị sai âm đọc ở chữ 油 (phải là ゆ thay vì う).",
-        "Đáp án đúng là せきゆ, đây là cách đọc chuẩn xác của từ 石油 (thạch du) chỉ dầu mỏ.",
+        "Cách đọc いしゅ không đúng với quy tắc phát âm của từ 石油（せきゆ）.",
+        "Cách đọc せきう bị sai âm đọc ở chữ 油（あぶら） (phải là ゆ thay vì う).",
+        "Đáp án đúng là せきゆ, đây là cách đọc chuẩn xác của từ 石油（せきゆ） (thạch du) chỉ dầu mỏ.",
         "Cách đọc いしう sai cả hai âm đọc của từ này."
+      ],
+      "optionsVi": [
+        "cách đọc sai",
+        "cách đọc sai",
+        "dầu mỏ",
+        "cách đọc sai"
+      ],
+      "questionFurigana": [
+        {
+          "text": "私",
+          "furigana": "わたし"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "国",
+          "furigana": "くに"
+        },
+        {
+          "text": "は",
+          "furigana": null
+        },
+        {
+          "text": "石油",
+          "furigana": "せきゆ"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "輸入",
+          "furigana": "ゆにゅう"
+        },
+        {
+          "text": "しています。",
+          "furigana": null
+        }
       ]
     },
     {
