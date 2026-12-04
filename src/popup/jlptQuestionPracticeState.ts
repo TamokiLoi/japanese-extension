@@ -56,6 +56,24 @@ export async function saveJlptQuestionPracticeSelection(selection: JlptQuestionP
   await storageSet(SELECTION_KEY, selection);
 }
 
+export interface JlptQuestionStudyFilters {
+  source: string;
+  questionType: string;
+  examId: string;
+}
+
+function studyFiltersKey(bank: string): string {
+  return `jlptQuestionStudyFilters:${bank}`;
+}
+
+export async function loadJlptQuestionStudyFilters(bank: string): Promise<JlptQuestionStudyFilters | undefined> {
+  return storageGet<JlptQuestionStudyFilters>(studyFiltersKey(bank));
+}
+
+export async function saveJlptQuestionStudyFilters(bank: string, filters: JlptQuestionStudyFilters): Promise<void> {
+  await storageSet(studyFiltersKey(bank), filters);
+}
+
 export async function clearJlptQuestionPracticeAnswer(questionId: string): Promise<void> {
   await updateProgress((progress) => {
     const { [questionId]: _removed, ...remaining } = progress;

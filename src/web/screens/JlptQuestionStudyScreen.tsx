@@ -6,8 +6,10 @@ import {
   clearJlptQuestionPracticeAnswer,
   loadJlptQuestionPracticeProgress,
   loadJlptQuestionPracticeSelection,
+  loadJlptQuestionStudyFilters,
   recordJlptQuestionPracticeAnswer,
   saveJlptQuestionPracticeSelection,
+  saveJlptQuestionStudyFilters,
   type JlptQuestionPracticeProgress,
   type JlptQuestionPracticeStatus,
 } from "../../popup/jlptQuestionPracticeState.ts";
@@ -305,10 +307,32 @@ export function JlptQuestionStudyScreen({
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([loadJlptQuestionPracticeProgress(), isBank ? null : loadJlptQuestionPracticeSelection()]).then(([saved, selection]) => {
+    Promise.all([
+      loadJlptQuestionPracticeProgress(),
+      !isBank ? loadJlptQuestionPracticeSelection() : null,
+      isBank && bank && !targetId ? loadJlptQuestionStudyFilters(bank) : null,
+    ]).then(([saved, selection, bankFilters]) => {
       if (cancelled) return;
       setProgress(saved);
-      if (!targetId && selection) {
+      if (isBank && bank && !targetId && bankFilters) {
+        const validSource = bankFilters.source === ALL_SOURCES && bank === "n3-goi"
+          ? ALL_SOURCES
+          : catalog.some((set) => set.exam.source === bankFilters.source && set[bankCategory].length > 0)
+            ? bankFilters.source
+            : initialSource;
+        const matchingSets = catalog.filter((set) =>
+          (validSource === ALL_SOURCES || set.exam.source === validSource) && set[bankCategory].length > 0,
+        );
+        const validExamId = bankFilters.examId === ALL_TERMS || matchingSets.some((set) => set.exam.id === bankFilters.examId)
+          ? bankFilters.examId
+          : ALL_TERMS;
+        const validQuestionType = config?.types.some((type) => type.value === bankFilters.questionType)
+          ? bankFilters.questionType
+          : "all";
+        setSource(validSource);
+        setExamId(validExamId);
+        setBankType(validQuestionType);
+      } else if (!isBank && !targetId && selection) {
         const restoredExam = selection.examId ? catalog.find((set) => set.exam.id === selection.examId) : undefined;
         const restoredCategory = selection.category === "goi" || selection.category === "grammar" ? selection.category : undefined;
         if (restoredExam && restoredCategory && restoredExam.exam.source === selection.source && restoredExam[restoredCategory].length > 0) {
@@ -322,12 +346,16 @@ export function JlptQuestionStudyScreen({
     return () => {
       cancelled = true;
     };
-  }, [isBank, targetId]);
+  }, [isBank, bank, targetId, catalog, bankCategory, initialSource, config]);
 
   useEffect(() => {
-    if (isBank || !selectionRestored) return;
+    if (!selectionRestored || targetId) return;
+    if (isBank) {
+      if (bank) saveJlptQuestionStudyFilters(bank, { source, questionType: bankType, examId });
+      return;
+    }
     saveJlptQuestionPracticeSelection({ source, category, examId });
-  }, [source, category, examId, selectionRestored, isBank]);
+  }, [source, category, examId, bankType, selectionRestored, isBank, bank, targetId]);
 
   useEffect(() => {
     onCurrentItemChange?.(selectedQuestionId ?? undefined);
