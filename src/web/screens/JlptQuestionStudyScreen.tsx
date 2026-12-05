@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, BookOpenText, ChevronDown, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { ArrowLeft, BookOpenText, ChevronDown, ChevronLeft, ChevronRight, Languages, RotateCcw } from "lucide-react";
 import { ALL_EXAMS } from "../../popup/dethiCatalog.ts";
 import { N3_PREDICTION_EXAM, N3_PREDICTION_PROGRESS_KEYS, N3_PREDICTION_SOURCE } from "../../popup/n3Prediction2026.ts";
 import {
@@ -26,7 +26,7 @@ import { JlptSessionSetup, type SessionSize } from "../components/JlptSessionSet
 import { JlptBankListeningAudio, JlptBankListeningReview, prepareListeningBankQuestion } from "../components/JlptBankListening.tsx";
 import { reconstructOrderingQuestion } from "../../lib/jlptOrdering.ts";
 import { resolvePassage, stableHash } from "../../lib/jlptReading.ts";
-import { readingPassageUnderlineRange, readingQuestionUnderline } from "../../lib/jlptReadingAnnotations.ts";
+import { readingPassageUnderlineRange, readingPassageUnderlineRanges, readingQuestionUnderline } from "../../lib/jlptReadingAnnotations.ts";
 import { findMarkdownPipeTables } from "../../lib/markdownpipetable.ts";
 import { MarkdownTableText } from "../../components/markdowntabletext.tsx";
 import { alignTextSegmentsToLineBreaks } from "../../lib/alignTextSegments.ts";
@@ -248,6 +248,19 @@ function questionTypeLabel(item: PracticeQuestion): string {
   return labels[item.category][group] ?? item.question.problemGroup;
 }
 
+function optionNotes(question: DeThiQuestion, optionIndex: number) {
+  const meaning = question.optionsVi?.[optionIndex]?.trim();
+  const explanation = question.optionExplanations?.[optionIndex]?.trim();
+  const genericReadingNote = !!meaning && /^Cách đọc (này không khớp|đúng của từ)/i.test(meaning);
+  return {
+    meaning: genericReadingNote ? undefined : meaning,
+    explanation: explanation && explanation !== meaning
+      ? explanation
+      : genericReadingNote ? explanation || meaning : undefined,
+  };
+}
+
+
 function questionCategory(paper: DeThiPaper, question: DeThiQuestion, bankCategory?: QuestionCategory): QuestionCategory | null {
   const group = groupNumber(question);
   if (paper.id === "moji-goi") return "goi";
@@ -313,14 +326,24 @@ function renderFuriganaText(
   segments: ReadingBodySegment[] | undefined,
   visible: boolean,
   terms: Array<string | undefined> = [],
-  range?: { start: number; end: number },
+  range?: { start: number; end: number } | { start: number; end: number }[],
 ) {
   function renderRange(value: string, offset: number) {
-    if (!range) return renderEmphasizedText(value, terms);
-    const start = Math.max(0, range.start - offset);
-    const end = Math.min(value.length, range.end - offset);
-    if (end <= start) return value;
-    return <>{value.slice(0, start)}<u className="decoration-2 underline-offset-4">{value.slice(start, end)}</u>{value.slice(end)}</>;
+    const ranges = (Array.isArray(range) ? range : range ? [range] : [])
+      .map(({ start, end }) => ({ start: Math.max(0, start - offset), end: Math.min(value.length, end - offset) }))
+      .filter(({ start, end }) => end > start)
+      .sort((left, right) => left.start - right.start);
+    if (!ranges.length) return renderEmphasizedText(value, terms);
+    const nodes: ReactNode[] = [];
+    let cursor = 0;
+    for (const current of ranges) {
+      if (current.start < cursor) continue;
+      if (current.start > cursor) nodes.push(value.slice(cursor, current.start));
+      nodes.push(<u key={`underline-${offset}-${current.start}`} className="decoration-2 underline-offset-4">{value.slice(current.start, current.end)}</u>);
+      cursor = current.end;
+    }
+    if (cursor < value.length) nodes.push(value.slice(cursor));
+    return nodes;
   }
 
   const alignedSegments = alignTextSegmentsToLineBreaks(segments, text);
@@ -534,7 +557,15 @@ export function JlptQuestionStudyScreen({
       setProgress((current) => ({ ...(current ?? {}), [item.key]: attempt }));
       setRoundAnswers((current) => current === null ? null : { ...current, [item.key]: attempt });
       const currentIndex = sessionQuestions.findIndex((candidate) => candidate.key === item.key);
-      const nextItem = sessionQuestions[currentIndex + 1];
+      let nextItem = sessionQuestions[currentIndex + 1];
+      if (isReadingBank) {
+        const updatedProgress = { ...activeProgress, [item.key]: attempt };
+        const groups = readingGroups(sessionQuestions);
+        const currentGroupIndex = groups.findIndex((group) => group.some((candidate) => candidate.key === item.key));
+        const currentGroup = groups[currentGroupIndex] ?? [];
+        nextItem = currentGroup.find((candidate) => !updatedProgress[candidate.key])
+          ?? groups[currentGroupIndex + 1]?.[0];
+      }
       if (autoNextOnCorrect && attempt.status === "correct" && nextItem) {
         autoNextTimerRef.current = window.setTimeout(() => {
           autoNextTimerRef.current = null;
@@ -562,6 +593,39 @@ export function JlptQuestionStudyScreen({
   if (selectedQuestion) {
     const currentIndex = sessionQuestions.findIndex((item) => item.key === selectedQuestion.key);
     const displayedProgress = roundAnswers ?? progress;
+    if (isReadingBank) {
+      const groups = readingGroups(sessionQuestions);
+      const groupIndex = groups.findIndex((group) => group.some((item) => item.key === selectedQuestion.key));
+      const group = groups[groupIndex] ?? [selectedQuestion];
+      return (
+        <ReadingGroupDetail
+          key={group[0].key}
+          group={group}
+          groupIndex={Math.max(groupIndex, 0)}
+          groupCount={groups.length || 1}
+          selectedKey={selectedQuestion.key}
+          progress={displayedProgress}
+          optionOrders={optionOrders}
+          savingQuestionId={savingQuestionId}
+          requireAnswer={roundAnswers !== null && requireAnswer}
+          autoNextOnCorrect={autoNextOnCorrect}
+          questions={sessionQuestions}
+          onBack={backToList}
+          onOpen={openQuestion}
+          onAnswer={chooseAnswer}
+          onAutoNextOnCorrectChange={(enabled) => {
+            setAutoNextOnCorrect(enabled);
+            if (!enabled && autoNextTimerRef.current !== null) {
+              window.clearTimeout(autoNextTimerRef.current);
+              autoNextTimerRef.current = null;
+            }
+          }}
+          onRedo={roundAnswers === null ? redoQuestion : undefined}
+          previousGroup={groupIndex > 0 ? groups[groupIndex - 1] : undefined}
+          nextGroup={groupIndex >= 0 && groupIndex < groups.length - 1 ? groups[groupIndex + 1] : undefined}
+        />
+      );
+    }
     const saved = displayedProgress[selectedQuestion.key];
     const previous = currentIndex > 0 ? sessionQuestions[currentIndex - 1] : undefined;
     const next = sessionQuestions[currentIndex + 1];
@@ -832,6 +896,272 @@ export function JlptQuestionStudyScreen({
           <span>{offset + 1}–{offset + listedQuestions.length} / {visibleQuestions.length}</span>
           <button type="button" disabled={offset + listedQuestions.length >= visibleQuestions.length} onClick={() => setPage(currentPage + 1)} className="rounded-xl border border-neutral-200 px-3 py-2 font-semibold disabled:opacity-40">Trang sau</button>
         </div>
+      ) : null}
+    </div>
+  );
+}
+
+function ReadingGroupDetail({
+  group,
+  groupIndex,
+  groupCount,
+  selectedKey,
+  progress,
+  optionOrders,
+  savingQuestionId,
+  requireAnswer,
+  autoNextOnCorrect,
+  questions,
+  onBack,
+  onOpen,
+  onAnswer,
+  onAutoNextOnCorrectChange,
+  onRedo,
+  previousGroup,
+  nextGroup,
+}: {
+  group: PracticeQuestion[];
+  groupIndex: number;
+  groupCount: number;
+  selectedKey: string;
+  progress: JlptQuestionPracticeProgress;
+  optionOrders: Record<string, number[]>;
+  savingQuestionId: string | null;
+  requireAnswer: boolean;
+  autoNextOnCorrect: boolean;
+  questions: PracticeQuestion[];
+  onBack: () => void;
+  onOpen: (item: PracticeQuestion) => void;
+  onAnswer: (item: PracticeQuestion, index: number) => void;
+  onAutoNextOnCorrectChange: (enabled: boolean) => void;
+  onRedo?: (item: PracticeQuestion) => void;
+  previousGroup?: PracticeQuestion[];
+  nextGroup?: PracticeQuestion[];
+}) {
+  const [showFurigana, setShowFurigana] = useState(false);
+  const [showPassageTranslation, setShowPassageTranslation] = useState(false);
+  const [visibleQuestionTranslations, setVisibleQuestionTranslations] = useState<Record<string, boolean>>({});
+  const first = group[0];
+  const passage = findStudyPassage(first);
+  const start = questions.findIndex((item) => item.key === first.key);
+  const end = start + group.length;
+  const firstUnanswered = requireAnswer ? questions.findIndex((item) => !progress[item.key]) : -1;
+  const answeredCount = questions.filter((item) => !!progress[item.key]).length;
+  const hasPassageFurigana = !!passage?.furigana?.length && !findMarkdownPipeTables(passage.text).length;
+  const hasQuestionFurigana = group.some((item) => !!item.question.questionFurigana?.length || !!item.question.optionsFurigana?.some((segments) => segments?.length));
+  const passageRanges = passage ? readingPassageUnderlineRanges(group.map((item) => item.question), passage.text) : [];
+  const paletteItems = questions.map((item, index) => ({
+    id: `${item.question.number}-${index}`,
+    status: item.key === selectedKey ? "current" as const : progress[item.key]?.status ?? "unanswered" as const,
+    title: `${item.exam.examLabel} · Câu gốc ${item.question.number}`,
+  }));
+  const groupFullyAnswered = group.every((item) => !!progress[item.key]);
+
+  return (
+    <div className="mx-auto max-w-6xl px-2.5 py-2 md:px-8 md:py-6">
+      <button onClick={onBack} disabled={savingQuestionId !== null} className="flex items-center gap-1 text-sm font-medium text-neutral-500 hover:text-neutral-700 disabled:opacity-40">
+        <ArrowLeft size={15} /> Danh sách câu hỏi
+      </button>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-600">{first.exam.level}</span>
+        <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-600">{first.exam.examLabel}</span>
+        <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700">Đọc hiểu</span>
+      </div>
+      <h1 className="mt-2 text-lg font-bold text-neutral-800">
+        Bài đọc {groupIndex + 1}/{groupCount} · Câu {first.question.number}{group.length > 1 ? `–${group[group.length - 1].question.number}` : ""} · {first.question.problemGroup}
+      </h1>
+      <QuestionPalette
+        summary={`Câu ${start + 1}${group.length > 1 ? `–${end}` : ""}/${questions.length} · đã làm ${answeredCount}`}
+        onJump={(position) => {
+          if (savingQuestionId !== null || (firstUnanswered >= 0 && position > firstUnanswered)) return;
+          const target = questions[position];
+          if (target) onOpen(target);
+        }}
+        items={paletteItems}
+      />
+
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+        {hasPassageFurigana || hasQuestionFurigana ? (
+          <button
+            type="button"
+            aria-pressed={showFurigana}
+            onClick={() => setShowFurigana((value) => !value)}
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${showFurigana ? "bg-rose-50 text-rose-700" : "bg-neutral-100 text-neutral-500"}`}
+          >
+            <BookOpenText size={13} /> {showFurigana ? "Ẩn furigana" : "Hiện furigana"}
+          </button>
+        ) : null}
+        {passage?.translation?.trim() ? (
+          <button
+            type="button"
+            aria-pressed={showPassageTranslation}
+            onClick={() => setShowPassageTranslation((value) => !value)}
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${showPassageTranslation ? "bg-amber-50 text-amber-700" : "bg-neutral-100 text-neutral-500"}`}
+          >
+            <Languages size={13} /> {showPassageTranslation ? "Ẩn dịch đoạn văn" : "Xem dịch đoạn văn"}
+          </button>
+        ) : null}
+      </div>
+
+      {passage ? (
+        <Card className="mt-3 gap-0 rounded-2xl border-neutral-200 p-3 ring-0 sm:p-5">
+          <div className="mb-2 text-xs font-semibold text-neutral-500">Đoạn văn · dùng chung cho {group.length} câu hỏi</div>
+          <div lang="ja" className="min-w-0 overflow-x-auto whitespace-pre-line text-sm leading-relaxed text-neutral-800 sm:text-base">
+            {findMarkdownPipeTables(passage.text).length
+              ? <MarkdownTableText text={passage.text} />
+              : renderFuriganaText(passage.text, passage.furigana, showFurigana, [], passageRanges)}
+          </div>
+          {showPassageTranslation && passage.translation ? (
+            <div className="mt-3 rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-900 sm:p-4">
+              <p className="mb-1 text-xs font-bold uppercase tracking-wide text-amber-700">Bản dịch đoạn văn</p>
+              <div className="overflow-x-auto"><MarkdownTableText text={passage.translation} /></div>
+            </div>
+          ) : null}
+          {!passage.translation?.trim() ? (
+            <p className="mt-3 rounded-lg bg-neutral-50 px-3 py-2 text-xs text-neutral-500">Bài đọc này chưa có bản dịch đoạn văn trong dữ liệu.</p>
+          ) : null}
+        </Card>
+      ) : null}
+
+      <div className="mt-3 flex flex-col gap-3">
+        {group.map((item) => {
+          const question = item.question;
+          const saved = progress[item.key];
+          const answered = saved !== undefined;
+          const saving = savingQuestionId === item.key;
+          const displayedOptions = optionOrders[item.key] ?? question.options.map((_, index) => index);
+          const displayedCorrectIndex = displayedOptions.indexOf(question.correctIndex);
+          const questionUnderline = readingQuestionUnderline(question.question, question.underline, passage?.text ?? null);
+          const showQuestionTranslation = visibleQuestionTranslations[item.key] === true;
+
+          return (
+            <Card key={item.key} className="gap-0 rounded-2xl border-neutral-200 p-3 ring-0 sm:p-5">
+              <div className="flex flex-col items-start gap-2">
+                <div className="flex items-start gap-2">
+                  <span className="shrink-0 rounded-md bg-neutral-100 px-1.5 py-0.5 text-xs font-bold text-neutral-600">{question.number}.</span>
+                  <div className="whitespace-pre-line text-base font-semibold leading-relaxed text-neutral-800 sm:text-lg">
+                    {renderFuriganaText(question.question, question.questionFurigana, showFurigana, [questionUnderline])}
+                  </div>
+                </div>
+                <div className="ml-7 flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-violet-50 px-2.5 py-1 text-[11px] font-semibold text-violet-700">{questionTypeLabel(item)}</span>
+                  {question.questionVi?.trim() ? (
+                    <button
+                      type="button"
+                      aria-pressed={showQuestionTranslation}
+                      onClick={() => setVisibleQuestionTranslations((current) => ({ ...current, [item.key]: !current[item.key] }))}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${showQuestionTranslation ? "border-sky-200 bg-sky-50 text-sky-700" : "border-neutral-200 text-neutral-500 hover:bg-sky-50"}`}
+                    ><Languages size={13} /> {showQuestionTranslation ? "Ẩn dịch câu hỏi" : "Xem dịch câu hỏi"}</button>
+                  ) : null}
+                </div>
+              </div>
+              {showQuestionTranslation && question.questionVi?.trim() ? (
+                <div className="mt-2 ml-7 whitespace-pre-line rounded-lg bg-sky-50 px-3 py-2 text-sm leading-relaxed text-sky-800">{question.questionVi}</div>
+              ) : null}
+
+              <div className={`mt-3 grid gap-1.5 ${question.options.every((option) => option.length <= 14) ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}`}>
+                {displayedOptions.map((optionIndex, displayIndex) => {
+                  const notes = optionNotes(question, optionIndex);
+                  const isCorrect = optionIndex === question.correctIndex;
+                  const isSelected = optionIndex === saved?.selectedIndex;
+                  const optionClass = !answered
+                    ? "border-neutral-200 hover:border-rose-200 hover:bg-rose-50/40"
+                    : isCorrect
+                      ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                      : isSelected
+                        ? "border-rose-300 bg-rose-50 text-rose-800"
+                        : "border-neutral-200 opacity-55";
+                  return (
+                    <button
+                      type="button"
+                      key={optionIndex}
+                      disabled={answered || saving || savingQuestionId !== null}
+                      onClick={() => onAnswer(item, optionIndex)}
+                      className={`min-h-10 rounded-xl border px-2.5 py-2 text-left text-sm font-medium text-neutral-800 transition-colors disabled:cursor-default ${optionClass}`}
+                    >
+                      <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full border border-current/20 text-xs text-neutral-400">{displayIndex + 1}</span>
+                      {renderFuriganaText(question.options[optionIndex] ?? "", question.optionsFurigana?.[optionIndex] ?? undefined, showFurigana, [...(question.underlineForms ?? []), question.underline])}
+                      {answered && (notes.meaning || notes.explanation) ? (
+                        <span className="mt-1 hidden space-y-1 pl-8 text-xs font-normal text-neutral-500 sm:block">
+                          {notes.meaning ? <span className="block"><strong className="font-semibold">Nghĩa: </strong>{notes.meaning}</span> : null}
+                          {notes.explanation ? <span className="block"><strong className="font-semibold">Giải thích: </strong>{notes.explanation}</span> : null}
+                        </span>
+                      ) : null}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {answered ? (
+                <div className={`mt-3 rounded-xl border p-3 text-sm sm:p-4 ${saved.status === "correct" ? "border-emerald-100 bg-emerald-50/50" : "border-rose-100 bg-rose-50/50"}`}>
+                  <p className={`font-bold ${saved.status === "correct" ? "text-emerald-700" : "text-rose-700"}`}>
+                    {saved.status === "correct" ? "Bạn trả lời đúng" : "Bạn trả lời chưa đúng"} · đáp án {displayedCorrectIndex + 1}
+                  </p>
+                  <QuestionExplanationBlock
+                    explanation={question.explanation}
+                    showMissing={!question.optionExplanations?.some((text) => text?.trim())}
+                    className="mt-3 border-t border-neutral-200/70 pt-3"
+                  />
+                  {question.optionsVi?.some((text) => text?.trim()) || question.optionExplanations?.some((text) => text?.trim()) ? (
+                    <details className="mt-2 border-t border-neutral-200/70 pt-2 text-sm text-neutral-700 sm:hidden">
+                      <summary className="cursor-pointer font-semibold">Giải thích từng lựa chọn</summary>
+                      <div className="mt-2 space-y-1.5">
+                        {displayedOptions.map((optionIndex, displayIndex) => {
+                          const notes = optionNotes(question, optionIndex);
+                          const isCorrect = optionIndex === question.correctIndex;
+                          return (
+                            <div key={optionIndex} className={`border-l-2 pl-2.5 ${isCorrect ? "border-emerald-400" : "border-neutral-200"}`}>
+                              <p className="font-semibold leading-snug text-neutral-700">
+                                <span className="mr-1.5 text-neutral-400">{displayIndex + 1}.</span>
+                                {renderFuriganaText(question.options[optionIndex] ?? "", question.optionsFurigana?.[optionIndex] ?? undefined, showFurigana, [...(question.underlineForms ?? []), question.underline])}
+                                {isCorrect ? <span className="ml-2 text-xs font-bold text-emerald-700">Đáp án đúng</span> : null}
+                              </p>
+                              {notes.meaning ? <p className="mt-0.5 text-xs leading-snug text-neutral-500"><strong className="font-semibold">Nghĩa: </strong>{notes.meaning}</p> : null}
+                              {notes.explanation ? <p className="mt-0.5 text-xs leading-snug text-neutral-500"><strong className="font-semibold">Giải thích: </strong>{notes.explanation}</p> : null}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </details>
+                  ) : null}
+                  {question.answerSourceNote ? <p className="mt-3 rounded-lg bg-amber-50 p-2 text-xs leading-relaxed text-amber-700">{question.answerSourceNote}</p> : null}
+                  {onRedo ? <button type="button" onClick={() => onRedo(item)} className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-500 hover:text-rose-700">
+                    <RotateCcw size={13} /> Làm lại câu này
+                  </button> : null}
+                </div>
+              ) : saving ? <p className="mt-3 text-sm text-neutral-500">Đang lưu câu trả lời...</p> : null}
+            </Card>
+          );
+        })}
+      </div>
+
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <button type="button" disabled={!previousGroup || savingQuestionId !== null} onClick={() => previousGroup && onOpen(previousGroup[0])} className="inline-flex items-center gap-1 rounded-xl border border-neutral-200 px-3 py-2 text-sm font-semibold text-neutral-600 disabled:opacity-40">
+          <ChevronLeft size={16} /> Bài trước
+        </button>
+        <span className="hidden text-xs font-medium text-neutral-400 sm:inline">Lưu từng câu riêng</span>
+        <button
+          type="button"
+          disabled={savingQuestionId !== null || (requireAnswer && !groupFullyAnswered)}
+          onClick={() => nextGroup ? onOpen(nextGroup[0]) : onBack()}
+          className="inline-flex items-center gap-1 rounded-xl bg-rose-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-40"
+        >
+          {nextGroup ? "Bài tiếp" : "Về danh sách"} <ChevronRight size={16} />
+        </button>
+      </div>
+      {nextGroup ? (
+        <label className="mt-3 flex cursor-pointer items-start gap-2 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-sm text-neutral-600">
+          <input
+            type="checkbox"
+            checked={autoNextOnCorrect}
+            onChange={(event) => onAutoNextOnCorrectChange(event.currentTarget.checked)}
+            className="mt-0.5 accent-rose-600"
+          />
+          <span>
+            <span className="block font-semibold">Tự chuyển bài khi trả lời đúng</span>
+            <span className="block text-xs text-neutral-400">Chuyển bài sau khi bạn trả lời xong nhóm câu hỏi này.</span>
+          </span>
+        </label>
       ) : null}
     </div>
   );
