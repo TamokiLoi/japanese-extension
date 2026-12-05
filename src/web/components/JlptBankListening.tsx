@@ -6,6 +6,8 @@ import { assetUrl } from "../../platform/assetUrl";
 import { AudioPlayer } from "./AudioPlayer.tsx";
 import { Card } from "./ui/card.tsx";
 import { ListeningTranscriptCard } from "./ListeningTranscriptCard.tsx";
+import { FuriganaText } from "./FuriganaText.tsx";
+import { getJlptPointQuestionPrompt } from "../../lib/listeningMondai.ts";
 
 // The annual exam IDs differ from the keys used by listeningState.ts. Keep the
 // mapping local so the bank can safely enrich its own source questions.
@@ -52,6 +54,27 @@ function optionsMatch(question: DeThiQuestion, source: (typeof ALL_LISTENING)[nu
     && source.options.every((option, index) => normalizeChoice(option) === normalizeChoice(question.options[index] ?? ""));
 }
 
+function listeningFuriganaSegments(
+  text: string,
+  annotations: { word: string; reading: string }[] | undefined,
+): { text: string; furigana: string | null }[] | undefined {
+  if (!text) return undefined;
+  const hasKanji = /[\u3400-\u9fff々〆ヶ]/u;
+  if (!annotations?.length) return hasKanji.test(text) ? undefined : [{ text, furigana: null }];
+  const segments: { text: string; furigana: string | null }[] = [];
+  let cursor = 0;
+  for (const annotation of annotations) {
+    const index = text.indexOf(annotation.word, cursor);
+    if (index < cursor || index < 0) return undefined;
+    if (index > cursor) segments.push({ text: text.slice(cursor, index), furigana: null });
+    segments.push({ text: annotation.word, furigana: annotation.reading });
+    cursor = index + annotation.word.length;
+  }
+  if (cursor < text.length) segments.push({ text: text.slice(cursor), furigana: null });
+  if (segments.some((segment) => hasKanji.test(segment.text) && !segment.furigana)) return undefined;
+  return segments;
+}
+
 function matchedListeningSource(exam: DeThiExam, paper: DeThiPaper, question: DeThiQuestion) {
   const book = exam.listeningBook ?? EXAM_LISTENING_BOOK[exam.id] ?? (exam.id.startsWith("de-n3-") ? exam.id : undefined);
   const candidates = ALL_LISTENING.filter((item) => item.book === book);
@@ -86,16 +109,37 @@ export function prepareListeningBankQuestion(
   const turns = source.turns.map((turn) => ({ ...turn }));
   const transcript = turns.map((turn) => turn.speaker ? `${turn.speaker}：${turn.text}` : turn.text).join("\n");
   const transcriptVi = turns.map((turn) => turn.textVi?.trim() ? (turn.speaker ? `${turn.speaker}：${turn.textVi}` : turn.textVi) : "").filter(Boolean).join("\n");
+  const pointQuestionPrompt = getJlptPointQuestionPrompt(source);
+  const hasQuestionSentence = source.question.trim() && !/^\d+番$/u.test(source.question.trim());
+  const enrichedQuestion = pointQuestionPrompt
+    ? `${source.question.trim()}\n${pointQuestionPrompt.text}`
+    : source.question.trim()
+      ? hasQuestionSentence ? source.question.trim() : question.question
+      : question.question;
+  const spokenQuestionVi = pointQuestionPrompt
+    ? source.questionPromptVi || (/^\d+番$/u.test(source.question.trim()) ? source.turns.at(-1)?.textVi : undefined)
+    : undefined;
+  const questionFurigana = listeningFuriganaSegments(enrichedQuestion, pointQuestionPrompt?.furigana ?? source.questionFurigana);
+  const optionsFurigana = source.optionFurigana?.length === question.options.length
+    ? question.options.map((option, index) => listeningFuriganaSegments(option, source.optionFurigana?.[index]))
+    : undefined;
+  const enrichedOptionsFurigana = optionsFurigana?.every((segments) => !!segments)
+    && optionsFurigana.some((segments) => segments?.some((segment) => segment.furigana))
+    ? optionsFurigana as NonNullable<DeThiQuestion["optionsFurigana"]>
+    : question.optionsFurigana;
   return {
     ...question,
     listeningQuestionId: source.id,
+    question: enrichedQuestion,
+    questionFurigana: questionFurigana?.some((segment) => segment.furigana) ? questionFurigana : question.questionFurigana ?? questionFurigana,
+    optionsFurigana: enrichedOptionsFurigana,
     listeningAudioUrl: source.audioUrl,
     audioStartSec: start,
     audioEndSec: end,
     listeningPrompt: source.scenario.trim() || question.listeningPrompt,
     listeningPromptVi: source.scenario.trim() ? source.scenarioVi : question.listeningPromptVi,
-    listeningPromptFurigana: source.scenarioFurigana,
-    questionVi: source.questionVi?.trim() ? source.questionVi : question.questionVi,
+    listeningPromptFurigana: source.scenario.trim() ? source.scenarioFurigana : question.listeningPromptFurigana,
+    questionVi: spokenQuestionVi || (source.questionVi?.trim() ? source.questionVi : question.questionVi),
     optionsVi: source.optionsVi.length === question.options.length
       && source.optionsVi.some((translation) => translation.trim())
       ? source.optionsVi
@@ -105,11 +149,26 @@ export function prepareListeningBankQuestion(
     transcriptVi: transcriptVi || question.transcriptVi,
     explanation: source.explanation || question.explanation,
     optionExplanations: source.optionExplanations?.length === count ? source.optionExplanations : question.optionExplanations,
+    answerSourceNote: source.notes || question.answerSourceNote,
   };
 }
 
 /** Per-question listening audio, bounded to its clip/segment, with prompt image. */
-export function JlptBankListeningAudio({ question, paper }: { question: DeThiQuestion; paper: DeThiPaper }) {
+export function JlptBankListeningAudio({
+  question,
+  paper,
+  showFurigana = false,
+  showTranslation = false,
+  canShowTranslation = false,
+  onToggleTranslation,
+}: {
+  question: DeThiQuestion;
+  paper: DeThiPaper;
+  showFurigana?: boolean;
+  showTranslation?: boolean;
+  canShowTranslation?: boolean;
+  onToggleTranslation?: () => void;
+}) {
   const src = question.listeningAudioUrl ?? paper.audioUrl;
   if (!src) return null;
   return (
@@ -125,10 +184,20 @@ export function JlptBankListeningAudio({ question, paper }: { question: DeThiQue
           <div className="flex items-start gap-2 text-sm font-semibold text-neutral-700">
             <Headphones size={17} className="mt-0.5 shrink-0 text-neutral-400" />
             <div>
-              {question.listeningPrompt}
-              {question.listeningPromptVi ? <div className="mt-1 font-normal text-neutral-500">{question.listeningPromptVi}</div> : null}
+              {showFurigana ? <FuriganaText annotations={question.listeningPromptFurigana} text={question.listeningPrompt} /> : question.listeningPrompt}
+              {showTranslation && question.listeningPromptVi ? <div className="mt-1 font-normal text-neutral-500">{question.listeningPromptVi}</div> : null}
             </div>
           </div>
+          {canShowTranslation && question.listeningPromptVi && onToggleTranslation ? (
+            <button
+              type="button"
+              onClick={onToggleTranslation}
+              aria-pressed={showTranslation}
+              className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-neutral-200 px-3 py-1 text-xs font-semibold text-neutral-600 hover:bg-neutral-50"
+            >
+              {showTranslation ? "Ẩn dịch tình huống" : "Xem dịch tình huống"}
+            </button>
+          ) : null}
         </Card>
       ) : null}
       <Card className="rounded-2xl border-neutral-200 p-4 ring-0">

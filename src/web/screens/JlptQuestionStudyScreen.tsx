@@ -218,11 +218,11 @@ function findStudyPassage({ paper, paperIndex, question }: PracticeQuestion) {
   return { text, translation, furigana };
 }
 
-function readingGroups(items: PracticeQuestion[]): PracticeQuestion[][] {
+function readingGroups(items: PracticeQuestion[], canGroup: (item: PracticeQuestion) => boolean = () => true): PracticeQuestion[][] {
   const groups = new Map<string, PracticeQuestion[]>();
   for (const item of items) {
     const passage = resolvePassage(item.paper, item.paperIndex);
-    const key = passage
+    const key = passage && canGroup(item)
       ? JSON.stringify([item.exam.id, item.paper.id, item.question.problemGroup, passage])
       : item.key;
     const group = groups.get(key);
@@ -593,14 +593,19 @@ export function JlptQuestionStudyScreen({
   if (selectedQuestion) {
     const currentIndex = sessionQuestions.findIndex((item) => item.key === selectedQuestion.key);
     const displayedProgress = roundAnswers ?? progress;
-    if (isReadingBank) {
-      const groups = readingGroups(sessionQuestions);
+    if (isReadingBank || (isBunpoBank && groupNumber(selectedQuestion.question) === 3)) {
+      const groupingQuestions = isReadingBank
+        ? sessionQuestions
+        : sessionQuestions.filter((item) => item.category === "grammar" && groupNumber(item.question) === 3);
+      const groups = readingGroups(groupingQuestions);
       const groupIndex = groups.findIndex((group) => group.some((item) => item.key === selectedQuestion.key));
       const group = groups[groupIndex] ?? [selectedQuestion];
-      return (
+      if (isReadingBank || group.length > 1) return (
         <ReadingGroupDetail
           key={group[0].key}
           group={group}
+          categoryLabel={isReadingBank ? "Đọc hiểu" : "Bunpo"}
+          groupLabel={isReadingBank ? "Bài đọc" : "Đoạn văn"}
           groupIndex={Math.max(groupIndex, 0)}
           groupCount={groups.length || 1}
           selectedKey={selectedQuestion.key}
@@ -921,6 +926,8 @@ function ReadingGroupDetail({
   nextGroup,
 }: {
   group: PracticeQuestion[];
+  categoryLabel: string;
+  groupLabel: string;
   groupIndex: number;
   groupCount: number;
   selectedKey: string;
@@ -965,10 +972,10 @@ function ReadingGroupDetail({
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-600">{first.exam.level}</span>
         <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-600">{first.exam.examLabel}</span>
-        <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700">Đọc hiểu</span>
+        <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700">{categoryLabel}</span>
       </div>
       <h1 className="mt-2 text-lg font-bold text-neutral-800">
-        Bài đọc {groupIndex + 1}/{groupCount} · Câu {first.question.number}{group.length > 1 ? `–${group[group.length - 1].question.number}` : ""} · {first.question.problemGroup}
+        {groupLabel} {groupIndex + 1}/{groupCount} · Câu {first.question.number}{group.length > 1 ? `–${group[group.length - 1].question.number}` : ""} · {first.question.problemGroup}
       </h1>
       <QuestionPalette
         summary={`Câu ${start + 1}${group.length > 1 ? `–${end}` : ""}/${questions.length} · đã làm ${answeredCount}`}
@@ -1137,7 +1144,7 @@ function ReadingGroupDetail({
 
       <div className="mt-4 flex items-center justify-between gap-3">
         <button type="button" disabled={!previousGroup || savingQuestionId !== null} onClick={() => previousGroup && onOpen(previousGroup[0])} className="inline-flex items-center gap-1 rounded-xl border border-neutral-200 px-3 py-2 text-sm font-semibold text-neutral-600 disabled:opacity-40">
-          <ChevronLeft size={16} /> Bài trước
+          <ChevronLeft size={16} /> {groupLabel} trước
         </button>
         <span className="hidden text-xs font-medium text-neutral-400 sm:inline">Lưu từng câu riêng</span>
         <button
@@ -1146,7 +1153,7 @@ function ReadingGroupDetail({
           onClick={() => nextGroup ? onOpen(nextGroup[0]) : onBack()}
           className="inline-flex items-center gap-1 rounded-xl bg-rose-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-40"
         >
-          {nextGroup ? "Bài tiếp" : "Về danh sách"} <ChevronRight size={16} />
+          {nextGroup ? `${groupLabel} tiếp` : "Về danh sách"} <ChevronRight size={16} />
         </button>
       </div>
       {nextGroup ? (
@@ -1209,6 +1216,9 @@ function QuestionDetail({
   next?: PracticeQuestion;
 }) {
   const [showFurigana, setShowFurigana] = useState(false);
+  const [showQuestionTranslation, setShowQuestionTranslation] = useState(false);
+  const [showPassageTranslation, setShowPassageTranslation] = useState(false);
+  const [showListeningTranslation, setShowListeningTranslation] = useState(false);
   const question = item.question;
   const isReading = item.category === "reading";
   const isListening = item.category === "listening";
@@ -1229,7 +1239,11 @@ function QuestionDetail({
   const displayedCorrectIndex = displayedOptions.indexOf(question.correctIndex);
   const furiganaVisible = showFurigana;
   const passageHasTable = !!passage && findMarkdownPipeTables(passage.text).length > 0;
-  const hasFurigana = !!question.questionFurigana?.length || (!passageHasTable && !!passage?.furigana?.length) || !!question.optionsFurigana?.some((segments) => segments?.length);
+  const hasFurigana = !!question.questionFurigana?.some((segment) => segment.furigana)
+    || (!passageHasTable && !!passage?.furigana?.some((segment) => segment.furigana))
+    || !!question.optionsFurigana?.some((segments) => segments?.some((segment) => segment.furigana))
+    || !!question.listeningPromptFurigana?.length;
+  const canTranslateQuestion = (item.category === "grammar" || isListening) && !!question.questionVi?.trim();
   const categoryLabel = { goi: "Goi - Kanji & Tango", grammar: "Bunpo", reading: "Đọc hiểu", listening: "Nghe hiểu" }[item.category];
   const firstUnanswered = requireAnswer ? questions.findIndex((candidate) => !progress[candidate.key]) : -1;
   const paletteItems = questions.map((candidate, candidateIndex) => {
@@ -1277,6 +1291,22 @@ function QuestionDetail({
             <BookOpenText size={13} /> {showFurigana ? "Ẩn furigana" : "Hiện furigana"}
           </button>
         ) : null}
+        {item.category === "grammar" && passage?.translation?.trim() ? (
+          <button
+            type="button"
+            aria-pressed={showPassageTranslation}
+            onClick={() => setShowPassageTranslation((value) => !value)}
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${showPassageTranslation ? "bg-amber-50 text-amber-700" : "bg-neutral-100 text-neutral-500"}`}
+          ><Languages size={13} /> {showPassageTranslation ? "Ẩn dịch đoạn văn" : "Xem dịch đoạn văn"}</button>
+        ) : null}
+        {canTranslateQuestion && (!isListening || answered) ? (
+          <button
+            type="button"
+            aria-pressed={showQuestionTranslation}
+            onClick={() => setShowQuestionTranslation((value) => !value)}
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${showQuestionTranslation ? "bg-sky-50 text-sky-700" : "bg-neutral-100 text-neutral-500"}`}
+          ><Languages size={13} /> {showQuestionTranslation ? "Ẩn dịch câu hỏi" : "Xem dịch câu hỏi"}</button>
+        ) : null}
       </div>
 
       <Card className="mt-3 gap-0 rounded-2xl border-neutral-200 p-3 ring-0 sm:p-6">
@@ -1289,25 +1319,33 @@ function QuestionDetail({
                 isReading ? [] : [`（${question.number}）`, `(${question.number})`], passageRange,
               )}
             </div>
-            {answered && passage.translation ? (
-              <details className="mt-3 border-t border-neutral-200 pt-2">
-                <summary className="cursor-pointer font-semibold">Bản dịch đoạn văn</summary>
-                <div className="mt-2 overflow-x-auto leading-relaxed"><MarkdownTableText text={passage.translation} /></div>
-              </details>
+            {item.category === "grammar" && showPassageTranslation && passage.translation ? (
+              <div className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm leading-relaxed text-amber-900">
+                <p className="mb-1 text-xs font-bold uppercase tracking-wide text-amber-700">Bản dịch đoạn văn</p>
+                <div className="whitespace-pre-line">{passage.translation}</div>
+              </div>
             ) : null}
           </details>
         ) : null}
-        {isListening ? <JlptBankListeningAudio key={item.key} question={question} paper={item.paper} /> : null}
+        {isListening ? (
+          <JlptBankListeningAudio
+            key={item.key}
+            question={question}
+            paper={item.paper}
+            showFurigana={furiganaVisible}
+            showTranslation={showListeningTranslation}
+            canShowTranslation={answered}
+            onToggleTranslation={() => setShowListeningTranslation((value) => !value)}
+          />
+        ) : null}
         <div className="flex items-start gap-2">
           <span className="shrink-0 rounded-md bg-neutral-100 px-1.5 py-0.5 text-xs font-bold text-neutral-600">{question.number}.</span>
           <div className="whitespace-pre-line text-base font-semibold leading-relaxed text-neutral-800 sm:text-lg">
             {isListening && !answered ? "Nghe rồi chọn đáp án" : renderFuriganaText(question.question, question.questionFurigana, furiganaVisible, [promptUnderline])}
           </div>
         </div>
-        {answered && question.questionVi ? (
-          <p className="mt-1 ml-8 whitespace-pre-line text-sm leading-relaxed text-neutral-500">
-            <span className="font-semibold text-sky-700">Dịch: </span>{question.questionVi}
-          </p>
+        {showQuestionTranslation && question.questionVi?.trim() ? (
+          <div className="mt-2 ml-7 whitespace-pre-line rounded-lg bg-sky-50 px-3 py-2 text-sm leading-relaxed text-sky-800">{question.questionVi}</div>
         ) : null}
 
         <div className={`mt-4 grid gap-1.5 ${question.options.every((option) => option.length <= 14) ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}`}>
