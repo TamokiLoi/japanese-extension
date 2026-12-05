@@ -1458,12 +1458,6 @@
         [],
         [],
         []
-      ],
-      "optionExplanations": [
-        "Lựa chọn đúng vì đây là ngày sớm nhất còn trống vào buổi sáng.",
-        "Ngày này đã kín lịch vào buổi sáng.",
-        "Ngày này đã kín lịch vào buổi sáng.",
-        "Ngày này còn trống nhưng muộn hơn ngày 7."
       ]
     },
     {
@@ -2588,12 +2582,6 @@
             "reading": "い"
           }
         ]
-      ],
-      "optionExplanations": [
-        "Không liên quan đến nội dung hội thoại.",
-        "Không liên quan đến nội dung hội thoại.",
-        "Không liên quan đến nội dung hội thoại.",
-        "Lựa chọn đúng với hành động đi mua giấy origami của người nam trong hội thoại 009."
       ]
     },
     {
@@ -8799,10 +8787,10 @@
         ]
       ],
       "optionExplanations": [
-        "Người nữ không rảnh vào ngày mai.",
-        "Người nữ bận đi ra ngoài vào chiều ngày kia.",
-        "Người nữ đồng ý gặp vào buổi sáng ngày kia.",
-        "Người nữ bận đi ra ngoài vào chiều ngày kia."
+        "Người nam từ chối ngày mai, nên buổi sáng ngày mai không phải lịch hẹn.",
+        "Người nam từ chối ngày mai, nên buổi chiều ngày mai không phải lịch hẹn.",
+        "Đúng: người nữ đồng ý gặp vào buổi sáng ngày kia.",
+        "Buổi chiều ngày kia người nữ đi ra ngoài; cô ấy chỉ đồng ý buổi sáng."
       ]
     },
     {
@@ -10026,10 +10014,10 @@
         ]
       ],
       "optionExplanations": [
-        "Không phải buổi sáng.",
-        "Người phụ nữ đã đặt lịch vào lúc 6 giờ chiều ngày mai (thứ Tư).",
-        "Lịch ngày thứ Năm đã kín.",
-        "Lịch ngày thứ Năm đã kín."
+        "Người phụ nữ hỏi buổi sáng nhưng phía tiệm không nhận được lịch buổi sáng.",
+        "Đúng: cô ấy chốt 6 giờ chiều ngày mai, thứ Tư.",
+        "Buổi sáng thứ Năm không nhận được lịch; nhân viên nói buổi sáng cũng không tiện.",
+        "Buổi chiều thứ Năm đã kín lịch với nhân viên Tanaka."
       ]
     },
     {
@@ -14900,10 +14888,10 @@
         ]
       ],
       "optionExplanations": [
-        "Không phải nội dung chính được truyền đạt.",
-        "Không phải nội dung chính được truyền đạt.",
-        "Không phải nội dung chính được truyền đạt.",
-        "Đây là lựa chọn đúng vì người phụ nữ xác nhận trên hệ thống rằng người đàn ông hiện không mượn cuốn sách đó."
+        "Hệ thống cho thấy ngày 15 tháng 10 anh chỉ mượn bốn cuốn, không có cuốn này để trả.",
+        "Cuộc trò chuyện không hẹn trả cuốn sách vào lần tới; nhân viên nói anh đã trả sách mượn trước đó.",
+        "Lựa chọn này nói về khả năng mượn sách, nhưng câu hỏi hỏi điều người phụ nữ xác nhận: anh hiện không mượn cuốn đó.",
+        "Đúng: hệ thống cho thấy anh đã trả sách và hiện không mượn cuốn này."
       ]
     },
     {

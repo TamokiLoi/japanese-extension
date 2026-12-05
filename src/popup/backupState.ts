@@ -26,6 +26,10 @@ const BACKUP_KEYS = [
   "dictationProgress",
   "dethiHistory",
   "jlptQuestionPracticeProgress",
+  "jlptQuestionStudyFilters:n3-goi",
+  "jlptQuestionStudyFilters:n3-bunpo",
+  "jlptQuestionStudyFilters:n3-reading",
+  "jlptQuestionStudyFilters:n3-listening",
   "dailyGoals",
   "roadmapSettings",
   "lastActiveScreen",
@@ -47,9 +51,10 @@ const BACKUP_KEYS = [
 // NOTE: "quizSessionSlots" was previously (wrongly) listed as "quizSession"
 // -- a key nothing ever actually wrote to, so Quiz's in-progress sessions
 // were silently never backed up. "matchGameSessionSlots" and the 3 podcast
-// keys (podcastState.ts) were missing entirely. Verify against each state
-// module's own STORAGE_KEY/*_KEY const when adding a new feature here --
-// see the comment above BACKUP_KEYS.
+// keys (podcastState.ts) were missing entirely. JLPT question-bank filters
+// use one key per N3 bank and must be listed explicitly here as well. Verify
+// against each state module's own STORAGE_KEY/*_KEY const when adding a new
+// feature here -- see the comment above BACKUP_KEYS.
 
 const BACKUP_VERSION = 1;
 
