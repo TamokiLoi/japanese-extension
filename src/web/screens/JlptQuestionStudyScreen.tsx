@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, BookOpenText, ChevronDown, ChevronLeft, ChevronRight, Languages, RotateCcw } from "lucide-react";
+import { ArrowLeft, BookOpenText, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Languages, RotateCcw } from "lucide-react";
 import { ALL_EXAMS } from "../../popup/dethiCatalog.ts";
 import { N3_PREDICTION_EXAM, N3_PREDICTION_PROGRESS_KEYS, N3_PREDICTION_SOURCE } from "../../popup/n3Prediction2026.ts";
 import {
@@ -25,11 +25,12 @@ import { QuestionExplanationBlock } from "../components/QuestionExplanationBlock
 import { JlptSessionSetup, type SessionSize } from "../components/JlptSessionSetup.tsx";
 import { JlptBankListeningAudio, JlptBankListeningReview, prepareListeningBankQuestion } from "../components/JlptBankListening.tsx";
 import { reconstructOrderingQuestion } from "../../lib/jlptOrdering.ts";
-import { resolvePassage, stableHash } from "../../lib/jlptReading.ts";
+import { jlptReadingPassageId, resolvePassage, stableHash } from "../../lib/jlptReading.ts";
 import { readingPassageUnderlineRange, readingPassageUnderlineRanges, readingQuestionUnderline } from "../../lib/jlptReadingAnnotations.ts";
 import { findMarkdownPipeTables } from "../../lib/markdownpipetable.ts";
 import { MarkdownTableText } from "../../components/markdowntabletext.tsx";
 import { alignTextSegmentsToLineBreaks } from "../../lib/alignTextSegments.ts";
+import { JLPT_LEISURE_BY_ID } from "../data/jlptLeisurePilot.ts";
 
 type QuestionCategory = "goi" | "grammar" | "reading" | "listening";
 type StudyBank = "n3-goi" | "n3-bunpo" | "n3-reading" | "n3-listening";
@@ -952,6 +953,11 @@ function ReadingGroupDetail({
   const [visibleQuestionTranslations, setVisibleQuestionTranslations] = useState<Record<string, boolean>>({});
   const first = group[0];
   const passage = findStudyPassage(first);
+  const sourcePassage = first.category === "reading" ? resolvePassage(first.paper, first.paperIndex) : null;
+  const leisureEntry = sourcePassage
+    ? JLPT_LEISURE_BY_ID.get(jlptReadingPassageId(first.exam, first.paper, first.question.problemGroup, sourcePassage))
+    : undefined;
+  const illustration = leisureEntry?.scenes[0];
   const start = questions.findIndex((item) => item.key === first.key);
   const end = start + group.length;
   const firstUnanswered = requireAnswer ? questions.findIndex((item) => !progress[item.key]) : -1;
@@ -1015,6 +1021,29 @@ function ReadingGroupDetail({
       {passage ? (
         <Card className="mt-3 gap-0 rounded-2xl border-neutral-200 p-3 ring-0 sm:p-5">
           <div className="mb-2 text-xs font-semibold text-neutral-500">Đoạn văn · dùng chung cho {group.length} câu hỏi</div>
+          {leisureEntry ? (
+            <a
+              href={`${import.meta.env.BASE_URL}aiStories/${encodeURIComponent(leisureEntry.passageId)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mb-3 flex w-fit max-w-full items-center gap-3 rounded-xl border border-neutral-200 p-1.5 pr-3 text-sm text-neutral-700 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-rose-600"
+            >
+              {illustration ? (
+                <img
+                  src={`${import.meta.env.BASE_URL}${illustration.path}`}
+                  alt={illustration.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-14 w-24 shrink-0 rounded-lg object-cover"
+                />
+              ) : null}
+              <span className="min-w-0">
+                <span className="block font-semibold">Đọc bản minh họa</span>
+                <span className="block text-xs text-neutral-500">Mở Thư viện đọc trong tab mới</span>
+              </span>
+              <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
+            </a>
+          ) : null}
           <div lang="ja" className="min-w-0 overflow-x-auto whitespace-pre-line text-sm leading-relaxed text-neutral-800 sm:text-base">
             {findMarkdownPipeTables(passage.text).length
               ? <MarkdownTableText text={passage.text} />

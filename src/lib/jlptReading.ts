@@ -1,6 +1,6 @@
 // Pure display adapter: content always comes from the registered exam datasets.
 // Keep the legacy passage ID recipe to preserve bookmarks and question progress.
-import type { DeThiDataset, DeThiQuestion, DeThiPaper } from "../types/dethi.ts";
+import type { DeThiDataset, DeThiExam, DeThiQuestion, DeThiPaper } from "../types/dethi.ts";
 import type { ReadingLength, ReadingPassage, ReadingQuestion } from "../types/reading.ts";
 import { readingPassageUnderlineRanges, readingQuestionUnderline } from "./jlptReadingAnnotations.ts";
 
@@ -33,6 +33,11 @@ export function stableHash(text: string): string {
     hash = Math.imul(hash, 0x01000193);
   }
   return (hash >>> 0).toString(36);
+}
+
+export function jlptReadingPassageId(exam: DeThiExam, paper: DeThiPaper, problemGroup: string, passage: string): string {
+  const prefix = exam.source === "de-n3" ? "de-n3" : "jlpt";
+  return `${prefix}-${exam.id}-${paper.id}-${stableHash(`${problemGroup}\u0000${passage}`)}`;
 }
 
 function inferLength(passage: string, level: string, problemGroup: string): ReadingLength {
@@ -115,8 +120,7 @@ export function collectJlptReading(datasets: readonly DeThiDataset[]): ReadingPa
         let passageNumber = 0;
         for (const group of groups.values()) {
           passageNumber++;
-          const idPrefix = isMockN3Set ? "de-n3" : "jlpt";
-          const id = `${idPrefix}-${exam.id}-${paper.id}-${stableHash(`${group.problemGroup}\u0000${group.passage}`)}`;
+          const id = jlptReadingPassageId(exam, paper, group.problemGroup, group.passage);
           if (ids.has(id)) throw new Error(`Duplicate extracted reading passage id: ${id}`);
           ids.add(id);
 
