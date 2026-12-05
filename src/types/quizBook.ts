@@ -16,6 +16,9 @@ export interface QuizBookQuestion {
   // Optional source exercise label (e.g. Darakwon's exercise number).
   sourceGroup?: string;
   questionFurigana?: ReadingBodySegment[];
+  // Tested word on vocabulary-usage questions, highlighted in the choices.
+  underline?: string;
+  underlineForms?: string[];
   options: string[];
   // Vietnamese glosses aligned with each Japanese answer choice. Shown after
   // the learner answers, just like `optionsVi` on JLPT exam questions.

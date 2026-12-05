@@ -64,7 +64,7 @@ export interface DeThiQuestion {
   // Zero-based occurrence when the underlined passage phrase appears more
   // than once. Useful when the source underlines one repeated phrase only.
   passageUnderlineOccurrence?: number;
-  // Vocabulary usage: 問題4 in N1, 問題5 in some other levels. `question` holds
+  // Vocabulary usage: 問題4 in N1, 問題6 in N2, 問題5 in N3. `question` holds
   // the tested word in dictionary/citation form,
   // but each option sentence uses it inflected (e.g. question "にぎる" appears
   // as "にぎった"/"にぎって" in the options) -- plain substring match on

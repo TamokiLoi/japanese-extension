@@ -883,9 +883,11 @@ function QuestionDetail({
   const isReading = item.category === "reading";
   const isListening = item.category === "listening";
   const passage = isReading || (isBank && item.category === "grammar") ? findStudyPassage(item) : null;
-  const passageRange = isReading && passage ? readingPassageUnderlineRange(question.question, question.underline,
+  const usageTarget = item.category === "goi" && groupNumber(question) === 5 ? question.question.trim() : undefined;
+  const underline = question.underline ?? usageTarget;
+  const passageRange = isReading && passage ? readingPassageUnderlineRange(question.question, underline,
     question.passageUnderline, passage.text, question.passageUnderlineOccurrence) : undefined;
-  const promptUnderline = isReading ? readingQuestionUnderline(question.question, question.underline, passage?.text ?? null) : question.underline;
+  const promptUnderline = isReading ? readingQuestionUnderline(question.question, underline, passage?.text ?? null) : underline;
   const orderingReconstruction = reconstructOrderingQuestion(question);
   const answered = savedIndex !== undefined;
   const locked = answered || saving;
@@ -1000,7 +1002,7 @@ function QuestionDetail({
                 className={`min-h-10 rounded-xl border px-2.5 py-2 text-left text-sm font-medium text-neutral-800 transition-colors disabled:cursor-default ${optionClass}`}
               >
                 <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full border border-current/20 text-xs text-neutral-400">{displayIndex + 1}</span>
-                {renderFuriganaText(option, question.optionsFurigana?.[optionIndex] ?? undefined, furiganaVisible, [question.underlineForms?.[optionIndex], question.underline])}
+                {renderFuriganaText(option, question.optionsFurigana?.[optionIndex] ?? undefined, furiganaVisible, [...(question.underlineForms ?? []), underline])}
                 {answered && (question.optionsVi?.[optionIndex] || question.optionExplanations?.[optionIndex]) ? (
                   <span className="mt-1 hidden space-y-1 pl-8 text-xs font-normal text-neutral-500 sm:block">
                     {question.optionsVi?.[optionIndex] ? <span className="block"><strong className="font-semibold">Nghĩa: </strong>{question.optionsVi[optionIndex]}</span> : null}
@@ -1044,7 +1046,7 @@ function QuestionDetail({
                       <div key={optionIndex} className={`border-l-2 pl-2.5 ${isCorrect ? "border-emerald-400" : "border-neutral-200"}`}>
                         <p className="font-semibold leading-snug text-neutral-700">
                           <span className="mr-1.5 text-neutral-400">{displayIndex + 1}.</span>
-                          {renderFuriganaText(optionText, question.optionsFurigana?.[optionIndex] ?? undefined, furiganaVisible, [question.underlineForms?.[optionIndex], question.underline])}
+                          {renderFuriganaText(optionText, question.optionsFurigana?.[optionIndex] ?? undefined, furiganaVisible, [...(question.underlineForms ?? []), underline])}
                           {isCorrect ? <span className="ml-2 text-xs font-bold text-emerald-700">Đáp án đúng</span> : null}
                         </p>
                         {question.optionsVi?.[optionIndex] ? <p className="mt-0.5 text-xs leading-snug text-neutral-500"><strong className="font-semibold">Nghĩa: </strong>{question.optionsVi[optionIndex]}</p> : null}

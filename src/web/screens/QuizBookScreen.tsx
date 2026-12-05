@@ -46,14 +46,41 @@ import { LoadingScreen } from "../components/LoadingScreen.tsx";
 import { useConfirm } from "../components/ConfirmDialog.tsx";
 import { useFloatingNav } from "../WebAppShell.tsx";
 
-function furiganaText(text: string, segments: ReadingBodySegment[] | null | undefined, visible: boolean) {
+function furiganaText(text: string, segments: ReadingBodySegment[] | null | undefined, visible: boolean, underline?: string) {
   const alignedSegments = alignTextSegmentsToLineBreaks(segments, text);
-  if (!visible || !alignedSegments?.length) return text;
-  return alignedSegments.map((segment, index) => (
-    <span key={index}>
-      {segment.furigana ? <ruby>{segment.text}<rt className="text-[10px] font-normal text-neutral-400">{segment.furigana}</rt></ruby> : segment.text}
-    </span>
-  ));
+  const start = underline ? text.indexOf(underline) : -1;
+  const end = start >= 0 && underline ? start + underline.length : -1;
+  const renderPlain = () => start < 0 || !underline ? text : (
+    <>
+      {text.slice(0, start)}
+      <span className="font-bold underline decoration-2 underline-offset-2">{underline}</span>
+      {text.slice(end)}
+    </>
+  );
+  if (!visible || !alignedSegments?.length) return renderPlain();
+  let offset = 0;
+  return alignedSegments.map((segment, index) => {
+    const segmentStart = offset;
+    const segmentEnd = offset + segment.text.length;
+    offset = segmentEnd;
+    const markedStart = start >= 0 ? Math.max(0, start - segmentStart) : segment.text.length;
+    const markedEnd = start >= 0 ? Math.min(segment.text.length, end - segmentStart) : 0;
+    const content = markedStart < markedEnd ? (
+      <>
+        {segment.text.slice(0, markedStart)}
+        <span className="font-bold underline decoration-2 underline-offset-2">{segment.text.slice(markedStart, markedEnd)}</span>
+        {segment.text.slice(markedEnd)}
+      </>
+    ) : segment.text;
+    return <span key={index}>{segment.furigana ? <ruby>{content}<rt className="text-[10px] font-normal text-neutral-400">{segment.furigana}</rt></ruby> : content}</span>;
+  });
+}
+
+function quizBookOptionUnderline(q: QuizBookQuestion, option: string): string | undefined {
+  if (q.category !== "goi") return undefined;
+  return [...(q.underlineForms ?? []), ...(q.underline ? [q.underline] : [])]
+    .filter((form) => form && option.includes(form))
+    .sort((a, b) => b.length - a.length)[0];
 }
 
 export function QuizBookScreen({
@@ -600,7 +627,7 @@ function QuestionView({
                 }}
                 className={`rounded-lg border px-3 py-2 text-left text-sm ${cls}`}
               >
-                {furiganaText(opt, q.optionsFurigana?.[oi], furiganaAllowed)}
+                {furiganaText(opt, q.optionsFurigana?.[oi], furiganaAllowed, quizBookOptionUnderline(q, opt))}
                 {answered !== null && q.optionsVi?.[oi] ? (
                   <span className="mt-1 block text-xs font-normal opacity-80">{q.optionsVi[oi]}</span>
                 ) : null}

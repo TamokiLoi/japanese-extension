@@ -90,15 +90,36 @@ function usageWordInOption(question: string, forms: string[] | undefined, opt: s
     ?? (opt.includes(question) ? question : undefined);
 }
 
-function optionUnderline(group: string, question: string, forms: string[] | undefined, opt: string): string | undefined {
-  if (group !== "問題4" && group !== "問題5") return undefined;
-  // Converted sets can store the target word alone (without the generic prompt).
-  // An explicitly empty list means this option must remain unmarked, as with N3
-  // 問題4 synonym questions. Only use prompt-based fallback for legacy records.
+function optionUnderline(
+  level: JlptLevel,
+  paperId: string,
+  group: string,
+  question: string,
+  underline: string | undefined,
+  forms: string[] | undefined,
+  opt: string,
+): string | undefined {
+  const usageQuestion =
+    (level === "N1" && paperId === "language-reading" && group === "問題4") ||
+    (level === "N2" && paperId === "language-reading" && group === "問題6") ||
+    (level === "N3" && paperId === "moji-goi" && group === "問題5");
+
+  if (usageQuestion) {
+    // N1/N3 items often store only the tested word in `question`; N2 stores a
+    // full example sentence and therefore needs an explicit target annotation.
+    // Search both the target and all observed inflections, since either may be
+    // what appears in a particular choice.
+    const target = underline ?? (level === "N1" || level === "N3" ? question.replace(/^\s*\[\d+\]\s*/u, "").trim() : undefined);
+    return usageWordInOption(question, [...(forms ?? []), ...(target ? [target] : [])], opt);
+  }
+
+  // Retain the conservative legacy behavior for converted sets that use a
+  // printed generic usage prompt. Other problem groups (notably N3 問題4
+  // synonym questions and reading 問題5) must not inherit a target underline.
+  if ((group !== "問題4" && group !== "問題5") || forms?.length === 0) return undefined;
   if (forms?.length) return usageWordInOption(question, forms, opt);
-  if (forms) return undefined;
-  const isUsageQuestion = /次の(?:言葉|語)の(?:使い方|用法)として/u.test(question);
-  return isUsageQuestion ? usageWordInOption(question, forms, opt) : undefined;
+  const isUsagePrompt = /次の(?:言葉|語)の(?:使い方|用法)として/u.test(question);
+  return isUsagePrompt ? usageWordInOption(question, undefined, opt) : undefined;
 }
 
 // Dialogue items sometimes have the next speaker attached directly after the
@@ -1607,7 +1628,7 @@ function TakingView({
                       {question.listeningDelivery !== "prompt-and-options-spoken" ? <span className="min-w-0 flex-1 whitespace-normal">
                         <QuestionText
                           text={opt}
-                          underline={optionUnderline(question.problemGroup, question.question, question.underlineForms, opt)}
+                          underline={optionUnderline(exam.level, paper.id, question.problemGroup, question.question, question.underline, question.underlineForms, opt)}
                           keepUnderlineTogether
                         />
                       </span> : null}
@@ -1780,6 +1801,7 @@ function ResultView({
               feedbackEntityId={`study:jlpt:${entry.examId}:${entry.paperId}:q${question.number}`}
               feedbackSnapshot={jlptQuestionFeedbackSnapshot(found.exam.examLabel, found.paper.label, found.exam.level, withListeningContent(found.exam.id, found.paper.id, question))}
               level={found.exam.level}
+              paperId={found.paper.id}
               passage={passageForQuestion(found.paper, i)}
               passageFurigana={passageFuriganaForQuestion(found.paper, i)}
               passageVi={passageTranslationForQuestion(found.paper, i)}
@@ -1820,6 +1842,7 @@ function ResultView({
                     feedbackEntityId={`study:jlpt:${entry.examId}:${entry.paperId}:q${found.paper.questions[i].number}`}
                     feedbackSnapshot={jlptQuestionFeedbackSnapshot(found.exam.examLabel, found.paper.label, found.exam.level, withListeningContent(found.exam.id, found.paper.id, found.paper.questions[i]))}
                     level={found.exam.level}
+                    paperId={found.paper.id}
                     passage={passageForQuestion(found.paper, i)}
                     passageFurigana={passageFuriganaForQuestion(found.paper, i)}
                     passageVi={passageTranslationForQuestion(found.paper, i)}
@@ -1940,6 +1963,7 @@ function ReviewQuestion({
   feedbackEntityId,
   feedbackSnapshot,
   level,
+  paperId,
   passage,
   passageFurigana,
   passageVi,
@@ -1957,6 +1981,7 @@ function ReviewQuestion({
   feedbackEntityId?: string;
   feedbackSnapshot?: StudyCorrectionSnapshot;
   level: JlptLevel;
+  paperId: string;
   passage: string | null;
   passageFurigana: { text: string; furigana: string | null }[] | null;
   passageVi: string | null;
@@ -2326,7 +2351,7 @@ function ReviewQuestion({
                 <div className="leading-loose">
                   <QuestionText
                     text={opt}
-                    underline={optionUnderline(question.problemGroup, question.question, question.underlineForms, opt)}
+                    underline={optionUnderline(level, paperId, question.problemGroup, question.question, question.underline, question.underlineForms, opt)}
                     keepUnderlineTogether
                     furigana={question.optionsFurigana?.[oi] ?? undefined}
                     showFurigana={showFurigana}
