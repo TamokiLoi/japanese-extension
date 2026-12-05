@@ -199421,7 +199421,7 @@
             {
               "number": 27,
               "problemGroup": "問題4",
-              "question": "来週、ここで企業の（　）があります。",
+              "question": "来週、ここで企業の説明会があります。",
               "options": [
                 "旅行",
                 "会社",
@@ -199439,7 +199439,7 @@
               "passage": null,
               "explanation": "「企業」(doanh nghiệp) có nghĩa tương đồng với「会社」(công ty).",
               "underline": "企業",
-              "questionVi": "Tuần sau, ở đây sẽ có（　）của doanh nghiệp.",
+              "questionVi": "Tuần sau ở đây sẽ có buổi giới thiệu doanh nghiệp.",
               "questionFurigana": [
                 {
                   "text": "来週",
@@ -199454,7 +199454,15 @@
                   "furigana": "きぎょう"
                 },
                 {
-                  "text": "の（　）があります。",
+                  "text": "の",
+                  "furigana": null
+                },
+                {
+                  "text": "説明会",
+                  "furigana": "せつめいかい"
+                },
+                {
+                  "text": "があります。",
                   "furigana": null
                 }
               ],
