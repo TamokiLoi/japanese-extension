@@ -908,6 +908,8 @@ export function JlptQuestionStudyScreen({
 
 function ReadingGroupDetail({
   group,
+  categoryLabel,
+  groupLabel,
   groupIndex,
   groupCount,
   selectedKey,
