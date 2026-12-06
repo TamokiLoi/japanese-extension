@@ -168,6 +168,7 @@ export function VocabScreen({
   onOpenReading,
   onOpenQuizBook,
   onOpenVocab,
+  onOpenOnomatopoeia,
   jumpToId,
   jumpToReading,
   onCurrentItemChange,
@@ -178,6 +179,7 @@ export function VocabScreen({
   onOpenQuizBook: (questionId: string) => void;
   onOpenQuiz: () => void;
   onOpenVocab: (vocabId: string) => void;
+  onOpenOnomatopoeia?: () => void;
   jumpToId?: string;
   jumpToReading?: string;
   onCurrentItemChange?: (id: string | undefined, text?: string, senseId?: string, reading?: string) => void;
@@ -500,6 +502,12 @@ export function VocabScreen({
           <Shuffle size={14} />
         </button>
       </FilterBar>
+
+      {onOpenOnomatopoeia && !allChecked && state.selectedSources.includes("tu-lay") ? (
+        <button type="button" onClick={onOpenOnomatopoeia} className="mb-2 min-h-10 rounded-xl border border-sky-200 bg-sky-50 px-3 text-sm font-semibold text-sky-800">
+          Bảng ôn nhanh từ láy
+        </button>
+      ) : null}
 
       <ActiveFilters
         chips={[

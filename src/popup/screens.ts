@@ -20,6 +20,7 @@ export type Screen =
   | "listening"
   | "dictation"
   | "exams"
+  | "jlptPrediction"
   | "backup"
   | "itBookVocab"
   | "itBookLessons"
@@ -51,6 +52,7 @@ export const VALID_SCREENS: Screen[] = [
   "listening",
   "dictation",
   "exams",
+  "jlptPrediction",
   "backup",
   "itBookVocab",
   "itBookLessons",

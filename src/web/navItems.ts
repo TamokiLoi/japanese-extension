@@ -23,6 +23,7 @@ import {
   Puzzle,
   Settings,
   Lightbulb,
+  FileSearch,
 } from "lucide-react";
 
 export interface NavItem {
@@ -52,6 +53,7 @@ export const NAV_ITEMS: NavItem[] = [
   { screen: "examTips", label: "Mẹo làm bài thi", icon: Lightbulb },
   { screen: "quizBook", label: "Luyện đề", icon: GraduationCap },
   { screen: "exams", label: "Đề thi JLPT", icon: ClipboardCheck },
+  { screen: "jlptPrediction", label: "Dự đoán đề JLPT", icon: FileSearch },
   { screen: "roadmap", label: "Lộ trình N3", icon: CalendarCheck },
   { screen: "quiz", label: "Quiz", icon: HelpCircle },
   { screen: "matchGame", label: "Ghép cặp", icon: Puzzle },
@@ -75,7 +77,7 @@ export interface NavGroup {
 export const NAV_GROUPS: NavGroup[] = [
   { screens: ["menu", "search"] },
   { label: "Học", screens: ["kanji", "vocab", "flashcards", "bunpo", "reading", "listening"] },
-  { label: "Luyện thi", screens: ["examTips", "quizBook", "exams", "quiz", "matchGame"] },
+  { label: "Luyện thi", screens: ["examTips", "quizBook", "exams", "jlptPrediction", "quiz", "matchGame"] },
   { label: "IT Book", screens: ["itBookLessons", "itBookVocab"] },
   { label: "Giải trí", screens: ["news", "aiStories", "savedStories", "podcast"] },
   { label: "Công cụ", screens: ["stats", "backup", "guide", "settings"] },

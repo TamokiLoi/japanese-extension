@@ -1,0 +1,19 @@
+// The screenshots show selected options rather than the complete passages.
+export const N3_DEC_2026_READING = [
+  { number: 23, group: 4, answer: 3, ja: "訓練は13日の午前10時に変わり、場所は同じである", vi: "Buổi tập chuyển sang 10 giờ sáng ngày 13, địa điểm giữ nguyên.", explanation: "Đáp án tóm tắt hai thông tin cần phân biệt: giờ thay đổi, địa điểm giữ nguyên." },
+  { number: 24, group: 4, answer: 1, ja: "読み返すと新しい発見があるから", vi: "Vì đọc lại thì sẽ có những phát hiện mới.", explanation: "読み返す là đọc lại. から diễn đạt lý do, còn と nối việc đọc lại với kết quả." },
+  { number: 25, group: 4, answer: 4, ja: "二人とも入れない（水曜は午後3時で閉まる）", vi: "Cả hai đều không vào được (thứ Tư đóng cửa lúc 3 giờ chiều).", explanation: "二人とも đi với 入れない mang nghĩa cả hai đều không thể vào. Mốc đóng cửa là dữ kiện cần chú ý." },
+  { number: 26, group: 4, answer: 2, ja: "便利なセルフレジを使いながら、人との会話も大切にしたい", vi: "Tôi muốn vừa dùng quầy tự thanh toán tiện lợi, vừa coi trọng việc trò chuyện với mọi người.", explanation: "ながら nối việc dùng quầy tự thanh toán với mong muốn vẫn giữ giao tiếp." },
+  { number: 27, group: 5, answer: 4, ja: "遅い自分を人に見られるのが恥ずかしかったから", vi: "Vì thấy xấu hổ khi người khác nhìn thấy mình chạy chậm.", explanation: "人に見られる là thể bị động, nghĩa là bị người khác nhìn thấy. から đưa ra lý do." },
+  { number: 28, group: 5, answer: 1, ja: "昨日の自分より少し長く走れれば十分だということ", vi: "Chỉ cần chạy lâu hơn chính mình hôm qua một chút là đủ.", explanation: "より đặt mốc so sánh là bản thân hôm qua. ～れば十分 diễn tả một điều kiện đã đủ." },
+  { number: 29, group: 5, answer: 2, ja: "速さを気にしなくてよいと分かったから", vi: "Vì đã hiểu rằng mình không cần bận tâm đến tốc độ.", explanation: "～なくてよい nghĩa là không cần làm gì. Ở đây người chạy không cần để tâm đến tốc độ." },
+  { number: 30, group: 5, answer: 3, ja: "傘を持ち歩かない人が増え、ビニール傘を減らしたいから", vi: "Vì ngày càng nhiều người không mang ô theo, và người ta muốn giảm số ô nhựa.", explanation: "増え nói về số người tăng. 減らしたい diễn tả mục tiêu giảm số ô nhựa." },
+  { number: 31, group: 5, answer: 4, ja: "傘が返されないことが多く、費用がかかること", vi: "Ô thường không được trả lại, khiến phát sinh chi phí.", explanation: "返されない là thể bị động phủ định. 費用がかかる nghĩa là tốn chi phí." },
+  { number: 32, group: 5, answer: 1, ja: "返す場所を増やし、返すとポイントがもらえるようにする", vi: "Tăng số điểm trả ô và thiết lập cơ chế nhận điểm khi trả.", explanation: "Đáp án nêu hai biện pháp: thêm nơi trả và thưởng điểm để khuyến khích trả ô." },
+  { number: 33, group: 6, answer: 2, ja: "買い物客が大型…なったから", vi: "Vì khách mua sắm…", explanation: "Chỉ đọc được phần mở đầu và đuôi chỉ lý do. Cần bản ảnh không bị che để xác định trọn ý.", note: "Một phần lựa chọn bị lớp tìm kiếm của TikTok che." },
+  { number: 34, group: 6, answer: 3, ja: "若者が店の前を掃除し、お年寄りにも声をかけていたから", vi: "Vì các bạn trẻ đã dọn trước cửa hàng và chủ động bắt chuyện với người lớn tuổi.", explanation: "声をかける nghĩa là chủ động lên tiếng chào hoặc bắt chuyện. にも cho thấy họ làm vậy cả với người lớn tuổi." },
+  { number: 35, group: 6, answer: 1, ja: "続けられない店があっても、人が集まる場所を応援していきたい", vi: "Dù có cửa hàng không thể tiếp tục hoạt động, tôi vẫn muốn tiếp tục ủng hộ những nơi mọi người tụ họp.", explanation: "～ても dẫn một điều kiện nhượng bộ. 応援していきたい diễn tả mong muốn tiếp tục ủng hộ về sau." },
+  { number: 36, group: 6, answer: 4, ja: "若者の店で変わってきた商店街と町の人たちの考え", vi: "Khu phố mua sắm đã dần đổi thay nhờ cửa hàng của người trẻ, và suy nghĩ của người dân trong thị trấn.", explanation: "変わってきた chỉ sự thay đổi diễn ra dần đến hiện tại. Phương án bao quát cả khu phố và suy nghĩ của người dân." },
+  { number: 37, group: 7, answer: 3, ja: "A（土曜10:00〜12:00）", vi: "A (thứ Bảy, 10:00–12:00).", explanation: "Ảnh ghi phương án A và khung giờ tương ứng. Cần bảng thông tin gốc để đối chiếu điều kiện chọn." },
+  { number: 38, group: 7, answer: 2, ja: "参加できるかどうかは、2月25日までにメールで知らせてもらえる", vi: "Bạn sẽ được báo qua email chậm nhất ngày 25/2 về việc có thể tham gia hay không.", explanation: "かどうか là có hay không. までに chỉ hạn chót, còn メールで chỉ cách thông báo." },
+];

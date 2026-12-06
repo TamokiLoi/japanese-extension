@@ -46,6 +46,7 @@ const GuideScreen = lazy(() => import("./screens/GuideScreen.tsx").then((module)
 const BackupScreen = lazy(() => import("./screens/BackupScreen.tsx").then((module) => ({ default: module.BackupScreen })));
 const ListeningHubScreen = lazy(() => import("./screens/ListeningHubScreen.tsx").then((module) => ({ default: module.ListeningHubScreen })));
 const DeThiScreen = lazy(() => import("./screens/DeThiScreen.tsx").then((module) => ({ default: module.DeThiScreen })));
+const JlptPredictionScreen = lazy(() => import("./screens/JlptPredictionScreen.tsx").then((module) => ({ default: module.JlptPredictionScreen })));
 const ItBookVocabScreen = lazy(() => import("./screens/ItBookVocabScreen.tsx").then((module) => ({ default: module.ItBookVocabScreen })));
 const ItBookLessonsScreen = lazy(() => import("./screens/ItBookLessonsScreen.tsx").then((module) => ({ default: module.ItBookLessonsScreen })));
 const RoadmapScreen = lazy(() => import("./screens/RoadmapScreen.tsx").then((module) => ({ default: module.RoadmapScreen })));
@@ -79,6 +80,7 @@ function getLoadingPresentation(screen: Screen): { variant: LoadingVariant; titl
   if (screen === "exams" || screen === "jlptHistory") {
     return { variant: "exam", title: screen === "exams" ? "Đề thi JLPT" : "Lịch sử đề thi" };
   }
+  if (screen === "jlptPrediction") return { variant: "exam", title: "Dự đoán đề JLPT" };
   if (screen === "quiz" || screen === "quizBook" || screen === "translationPractice") {
     const titles = { quiz: "Quiz", quizBook: "Luyện đề", translationPractice: "Luyện dịch" };
     return { variant: "quiz", title: titles[screen] };
@@ -423,6 +425,7 @@ export function WebApp() {
         onOpenQuizBook={(questionId) => go("quizBook", questionId)}
         onOpenQuiz={() => go("quiz")}
         onOpenVocab={(vocabId) => go("vocab", vocabId)}
+        onOpenOnomatopoeia={() => go("jlptPrediction", "tu-lay")}
         jumpToId={targetId}
         onCurrentItemChange={syncCurrentItem}
       />
@@ -523,6 +526,8 @@ export function WebApp() {
     content = <ListeningHubScreen initialTab="dictation" jumpToId={targetId} onCurrentItemChange={syncCurrentItem} onOpenExamTips={() => go("examTips", undefined, { examTipsSkill: "listening" })} />;
   } else if (screen === "exams") {
     content = <DeThiScreen targetId={targetId} onNavigate={go} onCurrentItemChange={syncCurrentItem} />;
+  } else if (screen === "jlptPrediction") {
+    content = <JlptPredictionScreen key={targetId} targetId={targetId} />;
   } else if (screen === "itBookVocab") {
     content = <ItBookVocabScreen jumpToLesson={targetId ? Number(targetId) : undefined} />;
   } else if (screen === "itBookLessons") {

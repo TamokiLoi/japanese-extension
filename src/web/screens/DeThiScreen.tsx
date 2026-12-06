@@ -918,7 +918,13 @@ export function DeThiScreen({
   if (!step) return <LoadingScreen variant="exam" title="Đề thi JLPT" />;
 
   if (step.name === "examList") {
-    return <ExamListView onOpen={(examId) => setStep({ name: "examDetail", examId })} onOpenStudyBank={onNavigate && ((targetId) => onNavigate("exams", targetId, { linking: false }))} />;
+    return (
+      <ExamListView
+        onOpen={(examId) => setStep({ name: "examDetail", examId })}
+        onOpenStudyBank={onNavigate && ((targetId) => onNavigate("exams", targetId, { linking: false }))}
+        onOpenPrediction={onNavigate && (() => onNavigate("jlptPrediction", undefined, { linking: false }))}
+      />
+    );
   }
   if (step.name === "examDetail") {
     const exam = findExamById(step.examId);
@@ -980,7 +986,11 @@ export function DeThiScreen({
   );
 }
 
-function ExamListView({ onOpen, onOpenStudyBank }: { onOpen: (examId: string) => void; onOpenStudyBank?: (targetId: string) => void }) {
+function ExamListView({ onOpen, onOpenStudyBank, onOpenPrediction }: {
+  onOpen: (examId: string) => void;
+  onOpenStudyBank?: (targetId: string) => void;
+  onOpenPrediction?: () => void;
+}) {
   const [summaries, setSummaries] = useState<Record<string, Record<string, DeThiPaperSummary>>>({});
   const [history, setHistory] = useState<DeThiHistoryEntry[]>([]);
   const [expandedSources, setExpandedSources] = useState<string[]>([]);
@@ -1023,6 +1033,11 @@ function ExamListView({ onOpen, onOpenStudyBank }: { onOpen: (examId: string) =>
     <div className="mx-auto max-w-6xl px-2.5 py-2 md:px-8 md:py-6">
       <div className="mb-1 text-xs font-medium text-neutral-400">Luyện thi JLPT</div>
       <PageHeader title="Đề mô phỏng" icon={{ img: "icon-jlpt.png", bg: "#fef3c7" }} />
+      {onOpenPrediction ? (
+        <button type="button" onClick={onOpenPrediction} className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-neutral-200 px-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-100">
+          Dự đoán đề JLPT <ChevronRight size={16} aria-hidden="true" />
+        </button>
+      ) : null}
 
       {onOpenStudyBank ? (
         <section className="mt-4" aria-labelledby="study-by-type-heading">
