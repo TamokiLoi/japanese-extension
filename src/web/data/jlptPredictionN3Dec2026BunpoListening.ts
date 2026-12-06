@@ -4,6 +4,7 @@ export interface N3PredictionBunpoListeningItem {
   ja: string;
   vi: string;
   explanation: string;
+  explanationReadings?: Readonly<Record<string, string>>;
   answer?: number;
   note?: string;
   answerNeedsVerification?: boolean;
@@ -16,8 +17,8 @@ export const N3_DEC_2026_BUNPO: N3PredictionBunpoListeningItem[] = [
   { number: 2, group: 1, answer: 1, ja: "子どもが寝ている（あいだに）、掃除を済ませた。", vi: "Trong lúc con đang ngủ, tôi đã dọn dẹp xong.", explanation: "あいだに chỉ một việc xảy ra trong khoảng thời gian một trạng thái khác đang tiếp diễn." },
   { number: 3, group: 1, answer: 4, ja: "昼ご飯を食べた（ばかり）なのに、もうおなかがすいた。", vi: "Vừa mới ăn trưa xong mà tôi đã đói bụng rồi.", explanation: "Vたばかり diễn tả việc vừa mới xảy ra; なのに thể hiện sự trái với dự đoán." },
   { number: 4, group: 1, answer: 2, ja: "夏休みは、朝早く起きて勉強する（ように）している。", vi: "Trong kỳ nghỉ hè, tôi cố gắng dậy sớm học bài.", explanation: "ようにしている diễn tả việc cố gắng duy trì một thói quen hoặc hành động." },
-  { number: 5, group: 1, answer: 1, ja: "駅で友達を待っていたら、（いつのまにか）三十分も過ぎていた。", vi: "Trong lúc chờ bạn ở ga, chẳng biết từ lúc nào đã trôi qua tận 30 phút.", explanation: "いつの間にか diễn tả sự thay đổi đã xảy ra mà người nói không để ý." },
-  { number: 6, group: 1, answer: 3, ja: "こちらの資料を（ご覧）ください。", vi: "Xin hãy xem tài liệu này.", explanation: "ご覧ください là cách nói kính trọng của 見てください, dùng khi đề nghị người nghe xem." },
+  { number: 5, group: 1, answer: 1, ja: "駅で友達を待っていたら、（いつのまにか）三十分も過ぎていた。", vi: "Trong lúc chờ bạn ở ga, chẳng biết từ lúc nào đã trôi qua tận 30 phút.", explanation: "いつの間にか diễn tả sự thay đổi đã xảy ra mà người nói không để ý.", explanationReadings: { 間: "ま" } },
+  { number: 6, group: 1, answer: 3, ja: "こちらの資料を（ご覧）ください。", vi: "Xin hãy xem tài liệu này.", explanation: "ご覧ください là cách nói kính trọng của 見てください, dùng khi đề nghị người nghe xem.", explanationReadings: { 見: "み" } },
   { number: 7, group: 1, answer: 4, ja: "山田は今、席を外…", vi: "Yamada hiện đang rời chỗ…", explanation: "席を外す nghĩa là tạm rời chỗ ngồi. Không đọc được phần ngữ pháp điền vào.", note: "Phần cuối câu bị lớp phủ che." },
   { number: 8, group: 1, answer: 2, ja: "どちらが勝っても（不思議ではない）。", vi: "Dù bên nào thắng cũng không có gì lạ.", explanation: "不思議ではない nghĩa là không có gì lạ. 勝っても nêu tình huống giả định nhượng bộ." },
   { number: 9, group: 1, answer: 1, ja: "彼ほどやさしい人は（いない）。", vi: "Không có ai tốt bụng bằng anh ấy.", explanation: "～ほど…いない dùng để nói không ai đạt đến mức độ của người được đem ra so sánh." },
@@ -50,7 +51,7 @@ export const N3_DEC_2026_LISTENING: N3PredictionBunpoListeningItem[] = [
   { number: 5, group: 2, answer: 3, ja: "色が気に入らなかったから", vi: "Vì không thích màu sắc đó.", explanation: "気に入らなかった là dạng quá khứ phủ định của 気に入る, nghĩa là không ưng ý." },
   { number: 6, group: 2, answer: 1, ja: "駅まで遠いから", vi: "Vì xa đến ga.", explanation: "まで chỉ điểm đến; 遠いから nêu lý do là khoảng cách xa." },
   { number: 1, group: 3, answer: 4, ja: "朝ごはんを食べることの大切さ", vi: "Tầm quan trọng của việc ăn sáng.", explanation: "こと danh từ hóa hành động 食べる; 大切さ là tầm quan trọng." },
-  { number: 2, group: 3, answer: 2, ja: "集合場所と時間", vi: "Địa điểm và thời gian tập trung.", explanation: "集合場所 là địa điểm tập trung; と nối hai nội dung được nêu." },
+  { number: 2, group: 3, answer: 2, ja: "集合場所と時間", vi: "Địa điểm và thời gian tập trung.", explanation: "集合場所 là địa điểm tập trung; と nối hai nội dung được nêu.", explanationReadings: { 集合場所: "しゅうごうばしょ" } },
   { number: 3, group: 3, answer: 1, ja: "スマートフォンの使いすぎを防ぐ方法", vi: "Cách ngăn việc sử dụng điện thoại thông minh quá nhiều.", explanation: "使いすぎ là dùng quá mức; 防ぐ方法 nghĩa là phương pháp ngăn chặn." },
   { number: 1, group: 4, answer: 3, ja: "こちらへどうぞ。", vi: "Xin mời đi lối này / mời vào đây.", explanation: "どうぞ là cách nói lịch sự để mời hoặc hướng dẫn người nghe." },
   { number: 2, group: 4, answer: 2, ja: "消しゴム、ちょっと借りてもいい？", vi: "Cho mình mượn cục tẩy một chút được không?", explanation: "Vてもいい？ dùng để xin phép làm việc gì đó." },
@@ -63,6 +64,6 @@ export const N3_DEC_2026_LISTENING: N3PredictionBunpoListeningItem[] = [
   { number: 5, group: 5, answer: 2, ja: "気に入ってもらえてよかった。", vi: "Bạn thích nó thì tốt quá.", explanation: "気に入ってもらえて diễn tả việc người khác ưng ý; よかった thể hiện vui mừng." },
   { number: 6, group: 5, answer: 4, ja: "じゃあ、私のを貸しましょうか。", vi: "Vậy tôi cho bạn mượn cái của tôi nhé?", explanation: "貸しましょうか là lời đề nghị cho mượn.", note: "Đáp án 4 vượt ngoài lựa chọn 1–3 thường thấy ở dạng này; cần kiểm tra key/ảnh gốc.", answerNeedsVerification: true },
   { number: 7, group: 5, answer: 3, ja: "分かった。じゃあ、決まったら教えてね。", vi: "Hiểu rồi. Vậy khi quyết định xong thì báo mình nhé.", explanation: "決まったら nghĩa là khi đã quyết định xong. 教えてね là lời nhờ báo lại, nói theo cách thân mật." },
-  { number: 8, group: 5, answer: 1, ja: "うん、全然平気。", vi: "Ừ, hoàn toàn không sao.", explanation: "全然平気 là cách đáp thân mật, nghĩa là hoàn toàn ổn/không vấn đề gì." },
+  { number: 8, group: 5, answer: 1, ja: "うん、全然平気。", vi: "Ừ, hoàn toàn không sao.", explanation: "全然平気 là cách đáp thân mật, nghĩa là hoàn toàn ổn/không vấn đề gì.", explanationReadings: { 全然平気: "ぜんぜんへいき" } },
   { number: 9, group: 5, answer: 2, ja: "間に合わなかったの？", vi: "Bạn đã không kịp à?", explanation: "間に合わなかった là dạng quá khứ phủ định của 間に合う; の？ hỏi xác nhận thân mật." },
 ];

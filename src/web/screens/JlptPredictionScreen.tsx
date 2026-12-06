@@ -1,11 +1,14 @@
-import { useState } from "react";
-import { Info } from "lucide-react";
+import { useMemo, useState } from "react";
+import { BookOpenText, Info } from "lucide-react";
 import { PageHeader } from "../components/PageHeader.tsx";
 import { Card } from "../components/ui/card.tsx";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select.tsx";
 import { JLPT_PREDICTION_ARCHIVE, type PredictionEntry, type PredictionLevel, type PredictionMonth, type PredictionSection } from "../data/jlptPredictionArchive.ts";
 import { JLPT_KEIGO_GUIDE_URL, JLPT_KEIGO_ROWS } from "../data/jlptPredictionKeigo.ts";
 import { OnomatopoeiaReference } from "../components/OnomatopoeiaReference.tsx";
+import { sliceReadingBody } from "../../lib/passageParagraphs.ts";
+import type { ReadingBodySegment } from "../../types/reading.ts";
+import { annotatePredictionExplanation, parsePredictionFurigana, predictionAnswerRange, predictionReadingGlossary } from "../lib/jlptPredictionText.ts";
 
 const LEVELS: PredictionLevel[] = ["N5", "N4", "N3", "N2", "N1"];
 const YEARS = [...new Set(JLPT_PREDICTION_ARCHIVE.map((edition) => edition.year))].sort((a, b) => b - a);
@@ -16,24 +19,48 @@ const SECTIONS = [
   { id: "listening", label: "Nghe hiểu" },
 ] as const;
 
-function PredictionItem({ entry }: { entry: PredictionEntry }) {
+function PredictionRuby({ segments }: { segments: readonly ReadingBodySegment[] }) {
+  return <>{segments.map(({ text, furigana }, index) => (
+    furigana ? <ruby key={index} lang="ja">{text}<rt className="text-[10px] font-normal text-neutral-500">{furigana}</rt></ruby> : text
+  ))}</>;
+}
+
+function PredictionItem({ entry, section, editionId, markup, showFurigana, glossary }: {
+  entry: PredictionEntry;
+  section: PredictionSection;
+  editionId: string;
+  markup?: string;
+  showFurigana: boolean;
+  glossary: ReadonlyMap<string, string | null>;
+}) {
   const needsVerification = entry.answerNeedsVerification;
+  const answer = predictionAnswerRange(section, entry, editionId);
+  const segments = parsePredictionFurigana(entry.ja, showFurigana ? markup : undefined);
+  const explanation = showFurigana
+    ? annotatePredictionExplanation(entry.explanation, glossary, segments, entry.explanationReadings)
+    : [{ text: entry.explanation, furigana: null }];
   return (
     <li className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 border-b border-neutral-100 py-3 last:border-b-0 sm:gap-x-4">
       <span className="min-w-7 self-start rounded-md bg-neutral-100 px-1.5 py-0.5 text-center text-xs font-semibold text-neutral-600">{entry.number}</span>
       <div className="min-w-0 space-y-1">
-        <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
-          {entry.ja ? (
-            <p lang="ja" className="min-w-0 flex-1 font-semibold leading-relaxed text-neutral-800">{entry.ja}</p>
-          ) : <p className="flex-1 text-sm text-neutral-500">Nội dung tiếng Nhật chưa rõ</p>}
-          {entry.answer !== undefined ? (
-            <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${needsVerification ? "bg-amber-50 text-amber-800" : "bg-rose-50 text-rose-700"}`}>
-              {needsVerification ? "Ảnh ghi" : "Đáp án theo ảnh"} {entry.answer}
-            </span>
-          ) : null}
-        </div>
+        {entry.ja ? (
+          <p lang="ja" className="break-words font-medium leading-relaxed text-neutral-800">
+            {answer ? (
+              <>
+                <PredictionRuby segments={sliceReadingBody(segments, 0, answer.start)} />
+                <strong className={`font-extrabold ${needsVerification ? "text-amber-800" : "text-rose-700"}`}><PredictionRuby segments={sliceReadingBody(segments, answer.start, answer.end)} /></strong>
+                <PredictionRuby segments={sliceReadingBody(segments, answer.end, entry.ja.length)} />
+              </>
+            ) : <PredictionRuby segments={segments} />}
+          </p>
+        ) : <p className="text-sm text-neutral-500">Nội dung tiếng Nhật chưa rõ</p>}
+        {entry.answer !== undefined ? (
+          <p className={`text-xs font-medium ${needsVerification ? "text-amber-800" : "text-neutral-500"}`}>
+            Lựa chọn {entry.answer}{needsVerification ? " · Cần đối chiếu" : ""}
+          </p>
+        ) : null}
         {entry.vi ? <p className="text-sm leading-relaxed text-neutral-700">{entry.vi}</p> : null}
-        <p className="text-sm leading-relaxed text-neutral-500"><strong>Giải thích</strong> · {entry.explanation}</p>
+        <p className="text-sm leading-relaxed text-neutral-500"><strong>Giải thích</strong> · <PredictionRuby segments={explanation} /></p>
         {entry.note ? <p className="text-xs leading-relaxed text-amber-800">{entry.note}</p> : null}
       </div>
     </li>
@@ -46,10 +73,15 @@ function PredictionAnswers() {
   const [year, setYear] = useState(initial.year);
   const [month, setMonth] = useState<PredictionMonth>(initial.month);
   const [section, setSection] = useState<PredictionSection>("goi");
+  const [showFurigana, setShowFurigana] = useState(false);
   const edition = JLPT_PREDICTION_ARCHIVE.find((item) => item.level === level && item.year === year && item.month === month);
   const entries = edition?.sections[section] ?? [];
   const sectionNote = edition?.sectionNotes?.[section];
   const groups = [...new Set(entries.map((entry) => entry.group))];
+  const editionFurigana = edition?.furigana;
+  const glossary = useMemo(() => predictionReadingGlossary(
+    Object.values(editionFurigana ?? {}).flatMap((items) => Object.values(items).filter((text): text is string => !!text)),
+  ), [editionFurigana]);
 
   return (
     <>
@@ -99,6 +131,12 @@ function PredictionAnswers() {
               </button>
             ))}
           </div>
+          {editionFurigana ? (
+            <button type="button" aria-pressed={showFurigana} onClick={() => setShowFurigana((visible) => !visible)}
+              className={`mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-xl border px-3 text-sm font-semibold ${showFurigana ? "border-rose-300 bg-rose-50 text-rose-700" : "border-neutral-200 text-neutral-700 hover:bg-neutral-100"}`}>
+              <BookOpenText size={16} aria-hidden="true" /> {showFurigana ? "Ẩn furigana" : "Hiện furigana"}
+            </button>
+          ) : null}
           {sectionNote ? (
             <p className="mt-3 text-xs leading-relaxed text-neutral-500">{sectionNote}</p>
           ) : null}
@@ -110,7 +148,9 @@ function PredictionAnswers() {
                 </h2>
                 <ol className="m-0 list-none p-0">
                   {entries.filter((entry) => entry.group === group).map((entry) => (
-                    <PredictionItem key={entry.number} entry={entry} />
+                    <PredictionItem key={entry.number} entry={entry} section={section} editionId={edition.id}
+                      markup={editionFurigana?.[section][section === "listening" ? `${entry.group}-${entry.number}` : String(entry.number)]}
+                      showFurigana={showFurigana} glossary={glossary} />
                   ))}
                 </ol>
               </Card>
