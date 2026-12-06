@@ -79,7 +79,7 @@ assert.ok(n3T7Q27TargetStart >= 0 && n3T7Q27?.underlinedRanges?.some(range => ra
 const n3T7Q34 = passages.find(passage => passage.examId === "cacnam-n3-2025-07" && passage.questions.some(question => question.sourceNumber === 34));
 assert.equal(n3T7Q34?.questions.find(question => question.sourceNumber === 34)?.underline, "説明してくれた");
 const n3T7Q34Text = n3T7Q34?.body.map(segment => segment.text).join("") ?? "";
-assert.ok(!n3T7Q34?.underlinedPhrases?.includes("説明してくれた") && !n3T7Q34?.underlinedRanges?.some(range => n3T7Q34Text.slice(range.start, range.end) === "説明してくれた"));
+assert.ok(n3T7Q34?.underlinedRanges?.some(range => n3T7Q34Text.slice(range.start, range.end) === "説明してくれた"));
 const n1Q57 = passages.find(passage => passage.examId === "cacnam-n1-2026-07" && passage.questions.some(question => question.sourceNumber === 57));
 assert.equal(n1Q57?.questions.find(question => question.sourceNumber === 57)?.underline, "子どもの要求");
 const n1Q57Text = n1Q57?.body.map(segment => segment.text).join("") ?? "";
