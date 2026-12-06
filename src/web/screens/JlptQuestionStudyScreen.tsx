@@ -30,6 +30,7 @@ import { readingPassageUnderlineRange, readingPassageUnderlineRanges, readingQue
 import { findMarkdownPipeTables } from "../../lib/markdownpipetable.ts";
 import { MarkdownTableText } from "../../components/markdowntabletext.tsx";
 import { alignTextSegmentsToLineBreaks } from "../../lib/alignTextSegments.ts";
+import { sliceReadingBody, splitPassageParagraphs } from "../../lib/passageParagraphs.ts";
 import { JLPT_LEISURE_BY_ID } from "../data/jlptLeisurePilot.ts";
 
 type QuestionCategory = "goi" | "grammar" | "reading" | "listening";
@@ -965,6 +966,13 @@ function ReadingGroupDetail({
   const hasPassageFurigana = !!passage?.furigana?.length && !findMarkdownPipeTables(passage.text).length;
   const hasQuestionFurigana = group.some((item) => !!item.question.questionFurigana?.length || !!item.question.optionsFurigana?.some((segments) => segments?.length));
   const passageRanges = passage ? readingPassageUnderlineRanges(group.map((item) => item.question), passage.text) : [];
+  // Some N3 passages use single newlines around headings, paragraphs and notes.
+  const displayParagraphs = passage ? splitPassageParagraphs(passage.text, {
+    useSourceLinesWhenUnsplit: first.category === "reading" && [5, 6].includes(groupNumber(first.question)),
+  }) : [];
+  const passageBody = showFurigana && passage
+    ? alignTextSegmentsToLineBreaks(passage.furigana, passage.text)
+    : undefined;
   const paletteItems = questions.map((item, index) => ({
     id: `${item.question.number}-${index}`,
     status: item.key === selectedKey ? "current" as const : progress[item.key]?.status ?? "unanswered" as const,
@@ -1044,10 +1052,20 @@ function ReadingGroupDetail({
               <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
             </a>
           ) : null}
-          <div lang="ja" className="min-w-0 overflow-x-auto whitespace-pre-line text-sm leading-relaxed text-neutral-800 sm:text-base">
+          <div lang="ja" className="min-w-0 space-y-4 overflow-x-auto text-sm leading-relaxed text-neutral-800 sm:text-base">
             {findMarkdownPipeTables(passage.text).length
               ? <MarkdownTableText text={passage.text} />
-              : renderFuriganaText(passage.text, passage.furigana, showFurigana, [], passageRanges)}
+              : displayParagraphs.map(({ text, start, end }) => (
+                <p key={start} className="whitespace-pre-line">
+                  {renderFuriganaText(
+                    text,
+                    passageBody ? sliceReadingBody(passageBody, start, end) : undefined,
+                    showFurigana,
+                    [],
+                    passageRanges.map((range) => ({ start: range.start - start, end: range.end - start })),
+                  )}
+                </p>
+              ))}
           </div>
           {showPassageTranslation && passage.translation ? (
             <div className="mt-3 rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-900 sm:p-4">

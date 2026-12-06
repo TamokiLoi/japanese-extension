@@ -8,7 +8,7 @@ export interface PassageParagraphRange {
 
 // Keep source offsets so furigana and underlined exam phrases still point to
 // the original passage after its visual paragraphs have been separated.
-export function splitPassageParagraphs(text: string): PassageParagraphRange[] {
+export function splitPassageParagraphs(text: string, options: { useSourceLinesWhenUnsplit?: boolean } = {}): PassageParagraphRange[] {
   const ranges: PassageParagraphRange[] = [];
   const separator = /\r?\n[\t ]*\r?\n/gu;
   let cursor = 0;
@@ -30,11 +30,14 @@ export function splitPassageParagraphs(text: string): PassageParagraphRange[] {
       text: match[0],
       start: match.index ?? 0,
     }));
-    if (lines.length < 2 || lines.length > 12 || paragraph.text.includes("|")) return [paragraph];
+    if (lines.length < 2 || paragraph.text.includes("|")) return [paragraph];
+
+    const useSourceLines = options.useSourceLinesWhenUnsplit && ranges.length === 1;
+    if (!useSourceLines && lines.length > 12) return [paragraph];
 
     const isStructuredLine = (line: string) =>
       /^\s*(?:[-*•・※]|\(?\d+\)?[.)、]|(?:日時|日\s*時|場所|料金|電話|営業時間|開室時間|連絡先|参加方法|持ち物|対象|申込)[：:])/u.test(line);
-    if (lines.some(({ text: line }) => isStructuredLine(line))) return [paragraph];
+    if (!useSourceLines && lines.some(({ text: line }) => isStructuredLine(line))) return [paragraph];
 
     const longLines = lines.filter(({ text: line }) => line.trim().length >= 50).length;
     const hasShortTitle = lines[0].text.trim().length <= 40 && !/[。！？!?」』）)]\s*$/u.test(lines[0].text.trim());
@@ -43,7 +46,7 @@ export function splitPassageParagraphs(text: string): PassageParagraphRange[] {
     const hasParagraphLikeBreaks = candidateBreakLines.length === 0
       ? hasShortTitle
       : sentenceEndedLines === candidateBreakLines.length;
-    if (!hasParagraphLikeBreaks || longLines < Math.ceil(lines.length / 2)) return [paragraph];
+    if (!useSourceLines && (!hasParagraphLikeBreaks || longLines < Math.ceil(lines.length / 2))) return [paragraph];
 
     return lines.map(({ text: line, start }) => {
       const leading = line.length - line.trimStart().length;
