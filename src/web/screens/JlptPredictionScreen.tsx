@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BookOpenText, Info } from "lucide-react";
 import { PageHeader } from "../components/PageHeader.tsx";
 import { Card } from "../components/ui/card.tsx";
@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { JLPT_PREDICTION_ARCHIVE, type PredictionEntry, type PredictionLevel, type PredictionMonth, type PredictionSection } from "../data/jlptPredictionArchive.ts";
 import { JLPT_KEIGO_GUIDE_URL, JLPT_KEIGO_ROWS } from "../data/jlptPredictionKeigo.ts";
 import { OnomatopoeiaReference } from "../components/OnomatopoeiaReference.tsx";
+import { N3ConnectorReference } from "../components/N3ConnectorReference.tsx";
 import { sliceReadingBody } from "../../lib/passageParagraphs.ts";
 import type { ReadingBodySegment } from "../../types/reading.ts";
 import { annotatePredictionExplanation, parsePredictionFurigana, predictionAnswerRange, predictionReadingGlossary } from "../lib/jlptPredictionText.ts";
@@ -219,13 +220,29 @@ function KeigoReference() {
   );
 }
 
-export function JlptPredictionScreen({ targetId }: { targetId?: string }) {
-  const [view, setView] = useState<"answers" | "keigo" | "onomatopoeia">(targetId === "tu-lay" ? "onomatopoeia" : "answers");
+const PREDICTION_VIEWS = [
+  { id: "answers", target: undefined, label: "Đáp án theo kỳ" },
+  { id: "keigo", target: "kinh-ngu", label: "Kính ngữ" },
+  { id: "onomatopoeia", target: "tu-lay", label: "Từ láy" },
+  { id: "connectors", target: "lien-tu", label: "Liên từ N3" },
+] as const;
+
+export function JlptPredictionScreen({ targetId, onOpenVocab, onCurrentItemChange }: {
+  targetId?: string;
+  onOpenVocab?: (vocabId: string) => void;
+  onCurrentItemChange?: (targetId: string | undefined) => void;
+}) {
+  const [view, setView] = useState<(typeof PREDICTION_VIEWS)[number]["id"]>(
+    () => PREDICTION_VIEWS.find((item) => item.target === targetId)?.id ?? "answers",
+  );
+  useEffect(() => {
+    onCurrentItemChange?.(PREDICTION_VIEWS.find((item) => item.id === view)?.target);
+  }, [view, onCurrentItemChange]);
   return (
     <div className="mx-auto max-w-5xl px-3 py-4 sm:px-6 sm:py-6">
       <PageHeader title="Dự đoán đề JLPT" icon={{ img: "icon-jlpt.png", bg: "#fef3c7" }} />
       <div role="group" aria-label="Nội dung dự đoán" className="mt-4 flex flex-wrap gap-2">
-        {([{ id: "answers", label: "Đáp án theo kỳ" }, { id: "keigo", label: "Kính ngữ" }, { id: "onomatopoeia", label: "Từ láy" }] as const).map(({ id, label }) => (
+        {PREDICTION_VIEWS.map(({ id, label }) => (
           <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}
             className={`min-h-10 rounded-xl border px-3 py-2 text-sm font-semibold ${view === id ? "border-rose-300 bg-rose-50 text-rose-700" : "border-neutral-200 text-neutral-700 hover:bg-neutral-100"}`}>
             {label}
@@ -235,6 +252,7 @@ export function JlptPredictionScreen({ targetId }: { targetId?: string }) {
       <div hidden={view !== "answers"}><PredictionAnswers /></div>
       {view === "keigo" ? <KeigoReference /> : null}
       {view === "onomatopoeia" ? <OnomatopoeiaReference /> : null}
+      {view === "connectors" ? <N3ConnectorReference onOpenVocab={onOpenVocab} /> : null}
     </div>
   );
 }

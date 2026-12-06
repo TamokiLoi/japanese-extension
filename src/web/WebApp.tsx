@@ -527,7 +527,14 @@ export function WebApp() {
   } else if (screen === "exams") {
     content = <DeThiScreen targetId={targetId} onNavigate={go} onCurrentItemChange={syncCurrentItem} />;
   } else if (screen === "jlptPrediction") {
-    content = <JlptPredictionScreen key={targetId} targetId={targetId} />;
+    content = (
+      <JlptPredictionScreen
+        key={targetId}
+        targetId={targetId}
+        onOpenVocab={(vocabId) => go("vocab", vocabId)}
+        onCurrentItemChange={syncCurrentItem}
+      />
+    );
   } else if (screen === "itBookVocab") {
     content = <ItBookVocabScreen jumpToLesson={targetId ? Number(targetId) : undefined} />;
   } else if (screen === "itBookLessons") {
