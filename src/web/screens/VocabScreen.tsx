@@ -14,10 +14,15 @@ import {
   getVocabMnemonic,
   AVAILABLE_SOURCES,
   AVAILABLE_LEVELS,
+  MIMIKARA_N2_GOI_LESSONS,
+  MIMIKARA_N2_GOI_WORDS,
   SOURCE_LABELS,
   SOURCE_GROUPS,
   countForSource,
   countForLevel,
+  defaultViewerState,
+  mimikaraGoiN2LessonMatchedTermCount,
+  mimikaraGoiN2LessonTermCount,
   getOrderedList,
   groupVocabCardsBySpelling,
   loadViewerState,
@@ -167,6 +172,7 @@ export function VocabScreen({
   onOpenKanjiVocabMap,
   onOpenReading,
   onOpenQuizBook,
+  onOpenQuiz,
   onOpenVocab,
   onOpenOnomatopoeia,
   jumpToId,
@@ -191,6 +197,7 @@ export function VocabScreen({
   const [filterOpen, setFilterOpen] = useState(false);
   const [correctionOpen, setCorrectionOpen] = useState(false);
   const [corrections, setCorrections] = useState<DataCorrectionEntry[]>([]);
+  const [goiBookExpanded, setGoiBookExpanded] = useState(false);
   const [furiganaCardId, setFuriganaCardId] = useState<string | null>(null);
   const [readingTab, setReadingTab] = useState<{ cardId: string; reading: string } | null>(null);
   const [floatingNavVisible, setFloatingNavVisible] = useState(false);
@@ -236,8 +243,8 @@ export function VocabScreen({
   // Japanese TTS voice pack while this screen is still open), so keep
   // listening instead of only checking once.
 
-  // While a jump view is open, holds the selectedSources/selectedLevels/
-  // progressFilter/viewMode that were actually persisted BEFORE
+  // While a jump view is open, holds the source/level/book selection,
+  // progress filter and view mode that were persisted BEFORE
   // resolveJumpState overrode them for display -- mutate() below keeps
   // saving these instead of the jump-view ones (refreshing progressFilter/
   // viewMode here as the user changes them, see mutate()), so e.g. opening
@@ -245,7 +252,7 @@ export function VocabScreen({
   // permanently changes the study filter or clears "Đến hạn ôn lại" used
   // elsewhere (Quiz, reminders). Cleared (null) outside a jump view, or once
   // the user explicitly edits the source/level filter themselves.
-  const baseFilterRef = useRef<Pick<VocabViewerState, "selectedSources" | "selectedLevels" | "progressFilter" | "viewMode"> | null>(null);
+  const baseFilterRef = useRef<Pick<VocabViewerState, "selectedSources" | "selectedLevels" | "progressFilter" | "viewMode" | "mimikaraGoiN2LessonId"> | null>(null);
 
   useEffect(() => {
     setReadingTab(routeCardId && jumpToReading ? { cardId: routeCardId, reading: jumpToReading } : null);
@@ -267,7 +274,13 @@ export function VocabScreen({
         const jumpTargetId = jumpTarget?.id ?? jumpToId;
         const jumped = resolveJumpState(s, jumpTargetId);
         if (jumped) {
-          nextBase = { selectedSources: s.selectedSources, selectedLevels: s.selectedLevels, progressFilter: s.progressFilter, viewMode: s.viewMode };
+          nextBase = {
+            selectedSources: s.selectedSources,
+            selectedLevels: s.selectedLevels,
+            progressFilter: s.progressFilter,
+            viewMode: s.viewMode,
+            mimikaraGoiN2LessonId: s.mimikaraGoiN2LessonId,
+          };
           s = jumped;
           l = groupVocabCardsBySpelling(getOrderedList(s));
           const targetIndex = l.findIndex((card) => card.word === jumpTarget?.word);
@@ -323,7 +336,7 @@ export function VocabScreen({
   async function mutate(partial: Partial<VocabViewerState>, recomputeList = true) {
     if (!state) return;
     const next: VocabViewerState = { ...state, ...partial };
-    // Restore the pre-jump base for these 4 fields, then re-apply `partial`
+    // Restore the pre-jump base for these filter/view fields, then re-apply `partial`
     // on top -- so an explicit change made THIS call (e.g. toggling "Đến
     // hạn ôn lại" or the grid/card button while a jump view is open) always
     // wins over the stale base, instead of resolveJumpState's display-only
@@ -331,12 +344,17 @@ export function VocabScreen({
     // the user's real saved filter.
     const toPersist = baseFilterRef.current ? { ...next, ...baseFilterRef.current, ...partial } : next;
     await saveViewerState(toPersist);
-    // Keep the ref's progressFilter/viewMode in sync with whatever just got
+    // Keep the ref's progressFilter/viewMode/book selection in sync with whatever just got
     // persisted, so the NEXT mutate() call (one that doesn't touch these
     // fields) preserves this call's explicit change instead of reverting to
     // the original pre-jump value.
     if (baseFilterRef.current) {
-      baseFilterRef.current = { ...baseFilterRef.current, progressFilter: toPersist.progressFilter, viewMode: toPersist.viewMode };
+      baseFilterRef.current = {
+        ...baseFilterRef.current,
+        progressFilter: toPersist.progressFilter,
+        viewMode: toPersist.viewMode,
+        mimikaraGoiN2LessonId: toPersist.mimikaraGoiN2LessonId,
+      };
     }
     const newList = recomputeList ? await getFilteredList(next) : list;
     setState(next);
@@ -349,7 +367,7 @@ export function VocabScreen({
     // overriding whatever pre-jump filter mutate() would otherwise keep
     // persisting instead.
     baseFilterRef.current = null;
-    await mutate({ selectedSources: newSources, index: 0 });
+    await mutate({ selectedSources: newSources, mimikaraGoiN2LessonId: null, index: 0 });
   }
 
   // Gộp các nguồn đang chọn theo SOURCE_GROUPS để hiển thị active-filter
@@ -387,7 +405,7 @@ export function VocabScreen({
     const nextSources = pruneToggle(state!.selectedSources, AVAILABLE_SOURCES, (source) =>
       ALL_VOCAB.some((v) => v.sources.includes(source) && newLevels.includes(v.level)),
     );
-    await mutate({ selectedLevels: newLevels, selectedSources: nextSources, index: 0 });
+    await mutate({ selectedLevels: newLevels, selectedSources: nextSources, mimikaraGoiN2LessonId: null, index: 0 });
   }
 
   async function refreshProgress() {
@@ -415,8 +433,13 @@ export function VocabScreen({
 
   const floatingNavBottom = useFloatingNav(!!state && state.viewMode !== "grid", floatingNavVisible);
 
-  const currentId = currentListCard?.id;
-  const currentText = currentListCard?.word;
+  // A book lesson is a study sequence, not a one-card deep link. Keep its
+  // selected lesson in persisted viewer state and leave the route at /vocab,
+  // so refresh/back from Quiz restores the full book sequence instead of
+  // reopening only the current card as a jump view.
+  const inMimikaraGoiN2BookView = Boolean(state?.mimikaraGoiN2LessonId);
+  const currentId = inMimikaraGoiN2BookView ? undefined : currentListCard?.id;
+  const currentText = inMimikaraGoiN2BookView ? undefined : currentListCard?.word;
   useEffect(() => {
     onCurrentItemChange?.(currentId, currentText, undefined, currentListCard ? selectedReading : undefined);
   }, [currentId, currentText, selectedReading, currentListCard, onCurrentItemChange]);
@@ -461,6 +484,15 @@ export function VocabScreen({
   const allLevelsChecked = state.selectedLevels.length === AVAILABLE_LEVELS.length;
   const readingMatches = contentCard ? findMatchingReadingPassages(contentCard) : [];
   const quizBookMatches = contentCard ? findMatchingQuizBookQuestions(contentCard) : [];
+  const goiBookSelected = state.mimikaraGoiN2LessonId !== null;
+  const goiBookActiveLesson = MIMIKARA_N2_GOI_LESSONS.find((lesson) => lesson.id === state.mimikaraGoiN2LessonId);
+  const goiBookWordCount = mimikaraGoiN2LessonTermCount("all");
+  const goiBookMatchedCount = mimikaraGoiN2LessonMatchedTermCount("all");
+  const goiBookSummary = state.mimikaraGoiN2LessonId === "all"
+    ? `Đang học toàn bộ sách · ${goiBookMatchedCount}/${goiBookWordCount} từ đã liên kết`
+    : goiBookActiveLesson
+      ? `Đang học ${goiBookActiveLesson.titleJa} · ${mimikaraGoiN2LessonMatchedTermCount(goiBookActiveLesson.id)}/${mimikaraGoiN2LessonTermCount(goiBookActiveLesson.id)} từ đã liên kết`
+      : `Mimi Kara · ${goiBookMatchedCount}/${goiBookWordCount} từ đã liên kết với thẻ vocab`;
 
   return (
     <div className="mx-auto max-w-6xl px-2.5 py-2 md:px-8 md:py-6">
@@ -474,6 +506,110 @@ export function VocabScreen({
           </Button>
         }
       />
+
+      <section className="mb-3 overflow-hidden rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50/90 via-white to-white">
+        <button
+          type="button"
+          aria-expanded={goiBookExpanded}
+          onClick={() => setGoiBookExpanded((open) => !open)}
+          className="flex min-h-14 w-full items-center justify-between gap-3 px-3.5 py-3 text-left hover:bg-amber-50/50 sm:px-4"
+        >
+          <span className="flex min-w-0 items-center gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700"><BookOpenText size={18} /></span>
+            <span className="min-w-0">
+              <span className="block text-sm font-bold text-neutral-800">Học GoI N2 theo sách</span>
+              <span className="mt-0.5 block text-xs text-neutral-500">{goiBookSummary}</span>
+            </span>
+          </span>
+          <ChevronDown size={17} className={`shrink-0 text-neutral-400 transition-transform ${goiBookExpanded ? "rotate-180" : ""}`} />
+        </button>
+
+        {goiBookExpanded ? (
+          <div className="border-t border-amber-100 px-3 py-3 sm:px-4">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              <button
+                type="button"
+                disabled={goiBookMatchedCount === 0}
+                onClick={() => {
+                  baseFilterRef.current = null;
+                  setGoiBookExpanded(false);
+                  void mutate({
+                    selectedSources: ["mimikara-n2-goi"],
+                    selectedLevels: ["N2"],
+                    mimikaraGoiN2LessonId: "all",
+                    progressFilter: "all",
+                    randomOrder: false,
+                    index: 0,
+                    viewMode: "card",
+                  });
+                }}
+                className={`rounded-xl border bg-white p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${state.mimikaraGoiN2LessonId === "all" ? "border-amber-400 ring-2 ring-amber-100" : "border-amber-200 hover:border-amber-300"}`}
+              >
+                <span className="block text-sm font-bold text-amber-800">Tất cả bài</span>
+                <span className="mt-1 block text-xs text-neutral-500">{goiBookMatchedCount}/{goiBookWordCount} từ · theo thứ tự sách</span>
+              </button>
+              {MIMIKARA_N2_GOI_LESSONS.map((lesson) => {
+                const total = mimikaraGoiN2LessonTermCount(lesson.id);
+                const linked = mimikaraGoiN2LessonMatchedTermCount(lesson.id);
+                const active = state.mimikaraGoiN2LessonId === lesson.id;
+                return (
+                  <button
+                    key={lesson.id}
+                    type="button"
+                    disabled={linked === 0}
+                    onClick={() => {
+                      baseFilterRef.current = null;
+                      setGoiBookExpanded(false);
+                      void mutate({
+                        selectedSources: ["mimikara-n2-goi"],
+                        selectedLevels: ["N2"],
+                        mimikaraGoiN2LessonId: lesson.id,
+                        progressFilter: "all",
+                        randomOrder: false,
+                        index: 0,
+                        viewMode: "card",
+                      });
+                    }}
+                    className={`rounded-xl border bg-white p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${active ? "border-amber-400 ring-2 ring-amber-100" : "border-neutral-200 hover:border-amber-200"}`}
+                  >
+                    <span className="block text-sm font-bold text-neutral-800">{lesson.titleJa}</span>
+                    <span className="mt-0.5 block text-xs text-neutral-500">{lesson.titleVi} · tr. {lesson.pageStart}–{lesson.pageEnd}</span>
+                    <span className="mt-1 block text-[11px] font-medium text-amber-700">{linked}/{total} từ đã có thẻ</span>
+                  </button>
+                );
+              })}
+            </div>
+            {goiBookSelected ? (
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs text-neutral-600 ring-1 ring-amber-100">
+                <span>Đang học theo thứ tự trong sách; thẻ cũ giữ nghĩa, ví dụ và tiến độ, từ mới đã có nghĩa tiếng Việt.</span>
+                <span className="flex shrink-0 items-center gap-3">
+                  <button type="button" onClick={onOpenQuiz} className="font-semibold text-amber-800 underline underline-offset-2">Làm quiz</button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      baseFilterRef.current = null;
+                      void mutate({
+                        selectedSources: defaultViewerState().selectedSources,
+                        selectedLevels: defaultViewerState().selectedLevels,
+                        mimikaraGoiN2LessonId: null,
+                        progressFilter: "all",
+                        index: 0,
+                        viewMode: "grid",
+                      });
+                    }}
+                    className="font-semibold text-neutral-500 underline underline-offset-2"
+                  >
+                    Bỏ lọc sách
+                  </button>
+                </span>
+              </div>
+            ) : null}
+            {MIMIKARA_N2_GOI_WORDS.length < 1160 ? (
+              <p className="mt-2 text-[11px] text-amber-800">Danh mục sách đang được kiểm tra và bổ sung ({MIMIKARA_N2_GOI_WORDS.length}/1.160 mục đã rà).</p>
+            ) : null}
+          </div>
+        ) : null}
+      </section>
 
       <FilterBar>
         <FilterTrigger

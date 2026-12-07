@@ -16,7 +16,9 @@ export type BunpoSource =
   | "n4-infographic"
   | "the-dong-tu"
   | "kinh-ngu"
-  | "kaiwa";
+  | "kaiwa"
+  | "mimi-kara-n2"
+  | "shin-kanzen-n2";
 
 export type BunpoRelatedKind = "form" | "meaning" | "both" | "confusable";
 
@@ -27,7 +29,7 @@ export interface BunpoRelatedGrammar {
 }
 
 export interface BunpoChapterReference {
-  source: "theo-chuong";
+  source: BunpoSource;
   chapter: number;
   chapterTitle?: string;
 }
@@ -69,8 +71,8 @@ export interface BunpoGrammarPoint {
   // duy nhất, gộp nội dung chi tiết nhất, và liệt kê đủ các nguồn ở đây
   // thay vì tạo thẻ trùng lặp cho mỗi nguồn.
   sources: BunpoSource[];
-  chapter?: number; // chỉ có ở nguồn "theo-chuong"
-  chapterTitle?: string; // vd "Biểu hiện mục đích / thay đổi"
+  chapter?: number; // chương của lộ trình nội bộ hoặc bài trong sách nguồn
+  chapterTitle?: string; // tên chương/bài của lộ trình hoặc sách nguồn
   pattern: string; // vd "〜ようになる"
   meaningVi: string; // Nghĩa / Ý nghĩa
   usage?: string; // Giải thích cách dùng, sắc thái hoặc lưu ý
@@ -106,4 +108,28 @@ export interface TryN3Chapter {
   quizCount: number;
   /** Canonical grammar meanings manually linked to this book unit. */
   grammarRefs?: { grammarId: string; senseId: string }[];
+}
+
+export interface BunpoBookLesson {
+  id: string;
+  number: number;
+  part?: number;
+  titleJa: string;
+  titleVi: string;
+  pageStart: number;
+  patterns: string[];
+  grammarIds?: string[];
+  /** Canonical, sense-specific links populated from the source IDs in the lesson manifest. */
+  grammarRefs?: { grammarId: string; senseId: string }[];
+  moduleType?: "sentence-structure" | "text-grammar";
+  /** Original study guidance for sentence/text-level lessons without one grammar pattern. */
+  studyNote?: string;
+}
+
+export interface BunpoBook {
+  id: "mimi-kara-n2" | "shin-kanzen-n2";
+  label: string;
+  shortLabel: string;
+  unitLabel: string;
+  lessons: BunpoBookLesson[];
 }

@@ -1,12 +1,14 @@
 import { Fragment, useEffect, useState } from "react";
 import { Flag, CheckCircle2, ChevronLeft, ChevronRight, BookOpenText, GraduationCap, Info, X, MessageSquarePlus, GitBranch } from "lucide-react";
-import type { BunpoGrammarPoint, BunpoRelatedKind, BunpoSense, BunpoSource } from "../../types/bunpo.ts";
+import type { BunpoBook, BunpoBookLesson, BunpoGrammarPoint, BunpoRelatedKind, BunpoSense, BunpoSource } from "../../types/bunpo.ts";
 import type { JlptLevel } from "../../types/kanji.ts";
 import {
   ALL_BUNPO,
   AVAILABLE_LEVELS,
   AVAILABLE_SOURCES,
   AVAILABLE_CHAPTERS,
+  BUNPO_N2_BOOKS,
+  bunpoBookLessonCount,
   SOURCE_LABELS,
   TRY_N3_CHAPTERS,
   ALL_BUNPO_SENSES,
@@ -197,22 +199,25 @@ export function BunpoScreen({
     return <DetailView g={current} state={state} onOpenReading={onOpenReading} onOpenQuizBook={onOpenQuizBook} mutate={mutate} />;
   }
 
-  return <ListView state={state} mutate={mutate} onOpenMap={onOpenMap} />;
+  return <ListView state={state} mutate={mutate} onOpenMap={onOpenMap} onOpenQuizBook={onOpenQuizBook} />;
 }
 
 function ListView({
   state,
   mutate,
   onOpenMap,
+  onOpenQuizBook,
 }: {
   state: BunpoViewerState;
   mutate: (partial: Partial<BunpoViewerState>) => void;
   onOpenMap: (level: "N5" | "N3") => void;
+  onOpenQuizBook: (questionId: string) => void;
 }) {
   const [query, setQuery] = useState(state.listSearchQuery);
   const debouncedQuery = useDebouncedValue(query, 150);
   const [progressMap, setProgressMap] = useState<ProgressMap | null>(null);
   const [filterOpen, setFilterOpen] = useState(false);
+  const [quickQuizLesson, setQuickQuizLesson] = useState<BunpoBookLesson | null>(null);
   // See KanjiScreen.tsx's identical field -- local/display-only, narrows the
   // rendered rows without touching state.progressFilter or refetching.
   const [bucketFilter, setBucketFilter] = useState<ProgressBucket | null>(null);
@@ -231,6 +236,8 @@ function ListView({
   const allSourcesChecked = state.selectedSources.length === AVAILABLE_SOURCES.length;
   const theoChuongChecked = state.selectedSources.includes("theo-chuong");
   const allChaptersSelected = state.selectedChapters.length === AVAILABLE_CHAPTERS.length;
+  const selectedBook = BUNPO_N2_BOOKS.find((book) => book.id === state.bunpoBookId) ?? null;
+  const selectedBookLesson = selectedBook?.lessons.find((lesson) => lesson.id === state.bunpoBookLessonId) ?? null;
 
   const visibleSenseItems = progressMap ? getVisibleSenseItems(state, debouncedQuery, progressMap) : [];
   const filtered = progressMap ? getVisibleList(state, debouncedQuery, progressMap) : [];
@@ -273,6 +280,90 @@ function ListView({
           Sơ đồ ngữ pháp N3
         </button>
       </div>
+
+      <section className="mt-4 rounded-2xl border border-sky-100 bg-sky-50/50 p-3.5 sm:p-4" aria-label="Học ngữ pháp N2 theo sách">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <div className="text-sm font-bold text-neutral-800">Học Bunpo N2 theo sách</div>
+            <p className="mt-0.5 text-xs text-neutral-500">Chọn sách và bài để lọc các mẫu đã liên kết; phần giải thích, ví dụ và dịch mở từ thẻ ngữ pháp.</p>
+          </div>
+          {selectedBook ? (
+            <button type="button" onClick={() => mutate({ bunpoBookId: null, bunpoBookLessonId: null, selectedLevels: ["N2"], selectedSources: AVAILABLE_SOURCES })} className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-sky-700 ring-1 ring-sky-100 hover:bg-sky-100">
+              Bỏ lọc sách
+            </button>
+          ) : null}
+        </div>
+
+        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {BUNPO_N2_BOOKS.map((book) => {
+            const active = selectedBook?.id === book.id;
+            const count = bunpoBookLessonCount(book.id);
+            return (
+              <button
+                key={book.id}
+                type="button"
+                onClick={() => mutate({ bunpoBookId: book.id, bunpoBookLessonId: null, selectedLevels: ["N2"], selectedSources: [book.id], currentGrammarId: null, currentSenseId: null })}
+                className={`rounded-xl border bg-white p-3 text-left transition-colors ${active ? "border-sky-300 ring-2 ring-sky-100" : "border-neutral-200 hover:border-sky-200"}`}
+              >
+                <span className="block text-sm font-bold text-neutral-800">{book.label}</span>
+                <span className="mt-1 block text-xs text-neutral-500">{book.lessons.length} bài · {count} thẻ đã liên kết</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {selectedBook ? (
+          <>
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+              <button
+                type="button"
+                onClick={() => mutate({ bunpoBookLessonId: null, selectedLevels: ["N2"], selectedSources: [selectedBook.id], currentGrammarId: null, currentSenseId: null })}
+                className={`rounded-xl border bg-white p-3 text-left transition-colors ${!selectedBookLesson ? "border-sky-300 ring-2 ring-sky-100" : "border-neutral-200 hover:border-sky-200"}`}
+              >
+                <span className="block text-xs font-bold text-sky-700">Tất cả bài</span>
+                <span className="mt-1 block text-[11px] text-neutral-500">{bunpoBookLessonCount(selectedBook.id)} thẻ</span>
+              </button>
+              {selectedBook.lessons.map((lesson) => {
+                const active = selectedBookLesson?.id === lesson.id;
+                const linkedCount = bunpoBookLessonCount(selectedBook.id, lesson.id);
+                const lessonQuiz = lesson.grammarIds
+                  ?.flatMap((grammarId) => {
+                    const grammar = ALL_BUNPO.find((candidate) => candidate.id === grammarId);
+                    return grammar ? findMatchingQuizBookQuestions(grammar) : [];
+                  })
+                  .find((question) => question.category === "bunpou" && question.level === "N2");
+                return (
+                  <div key={lesson.id} className={`rounded-xl border bg-white p-3 transition-colors ${active ? "border-sky-300 ring-2 ring-sky-100" : "border-neutral-200"}`}>
+                    <button
+                      type="button"
+                      disabled={linkedCount === 0}
+                      onClick={() => mutate({ bunpoBookLessonId: lesson.id, selectedLevels: ["N2"], currentGrammarId: null, currentSenseId: null })}
+                      className="w-full text-left disabled:cursor-not-allowed disabled:opacity-55"
+                    >
+                      <span className="block text-xs font-bold text-neutral-800">{lesson.part ? `Phần ${lesson.part} · ` : ""}{selectedBook.unitLabel} {lesson.number}</span>
+                      <span className="mt-1 line-clamp-2 block text-[11px] leading-snug text-neutral-500">{lesson.titleVi}</span>
+                      <span className="mt-2 block text-[10px] font-semibold text-neutral-400">{lesson.moduleType ? `${linkedCount} thẻ liên quan` : `${lesson.patterns.length} mẫu · ${linkedCount} thẻ`} · tr. {lesson.pageStart}</span>
+                    </button>
+                    {lessonQuiz ? (
+                      <button type="button" onClick={() => onOpenQuizBook(lessonQuiz.id)} className="mt-2 mr-1 rounded-full bg-sky-50 px-2.5 py-1 text-[10px] font-semibold text-sky-700 hover:bg-sky-100">Đề JLPT →</button>
+                    ) : null}
+                    <button type="button" disabled={linkedCount === 0} onClick={() => setQuickQuizLesson(lesson)} className="mt-2 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 hover:bg-emerald-100 disabled:opacity-40">Quiz bài →</button>
+                  </div>
+                );
+              })}
+            </div>
+            {selectedBookLesson ? (
+              <div className="mt-3 rounded-xl bg-white px-3 py-2.5 text-xs leading-relaxed text-neutral-600 ring-1 ring-sky-100">
+                <strong className="text-sky-700">{selectedBookLesson.titleJa}</strong> · {selectedBookLesson.titleVi}. Đang hiển thị các thẻ đã ghép với {selectedBook.shortLabel}; mở một thẻ để xem cách dùng, ví dụ và bản dịch.
+                {selectedBookLesson.studyNote ? <span className="mt-1 block">{selectedBookLesson.studyNote}</span> : null}
+                {selectedBookLesson.moduleType ? <span className="mt-1 block text-amber-700">Các thẻ bên dưới liên kết để xem giải thích, ví dụ, bản dịch và quiz cho kỹ năng này.</span> : null}
+              </div>
+            ) : null}
+          </>
+        ) : null}
+      </section>
+
+      {selectedBook && quickQuizLesson ? <BunpoLessonQuiz book={selectedBook} lesson={quickQuizLesson} onClose={() => setQuickQuizLesson(null)} /> : null}
 
       {bucketCounts ? (
         <div className="mt-4 grid grid-cols-2 gap-3">
@@ -546,6 +637,77 @@ function ListView({
   );
 }
 
+function BunpoLessonQuiz({ book, lesson, onClose }: { book: BunpoBook; lesson: BunpoBookLesson; onClose: () => void }) {
+  const questions = [...new Set((lesson.grammarRefs ?? []).map((reference) => `${reference.grammarId}:${reference.senseId}`))]
+    .map((key) => {
+      const [grammarId, senseId] = key.split(":");
+      const grammar = ALL_BUNPO.find((candidate) => candidate.id === grammarId);
+      const sense = grammar?.senses?.find((candidate) => candidate.id === senseId);
+      return grammar && sense ? { grammar, sense } : null;
+    })
+    .filter((question): question is { grammar: BunpoGrammarPoint; sense: BunpoSense } => question !== null);
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [answerIndex, setAnswerIndex] = useState<number | null>(null);
+  const question = questions[questionIndex];
+  if (!question) return null;
+
+  const distractors = [...new Map(ALL_BUNPO.flatMap((grammar) => (grammar.senses ?? []).map((sense) => ({ grammar, sense })))
+    .filter(({ grammar, sense }) => (sense.levels.includes("N2") || sense.sources.includes(book.id)) && sense.meaningVi.trim() &&
+      !(grammar.id === question.grammar.id && sense.id === question.sense.id) && sense.meaningVi !== question.sense.meaningVi)
+    .map((item) => [item.sense.meaningVi, item])).values()];
+  const correctPosition = (questionIndex * 7 + 1) % 4;
+  const wrongOptions = [0, 1, 2].map((offset) => distractors[(questionIndex * 3 + offset) % distractors.length]);
+  const options = [...wrongOptions];
+  options.splice(correctPosition, 0, { grammar: question.grammar, sense: question.sense });
+  const example = question.sense.examples[0];
+  const correct = answerIndex === correctPosition;
+
+  return (
+    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-neutral-950/45 p-3 sm:p-6" role="dialog" aria-modal="true" aria-label={`Quiz ${book.shortLabel} ${lesson.titleJa}`} onClick={onClose}>
+      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl sm:p-6" onClick={(event) => event.stopPropagation()}>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <div className="text-xs font-semibold text-emerald-700">Quiz theo bài · {book.shortLabel}</div>
+            <h2 className="mt-1 text-lg font-bold text-neutral-900">{lesson.titleJa} · {questionIndex + 1}/{questions.length}</h2>
+            <p className="mt-1 text-sm text-neutral-500">Chọn nghĩa phù hợp với mẫu ngữ pháp.</p>
+          </div>
+          <button type="button" aria-label="Đóng quiz" onClick={onClose} className="rounded-full p-2 text-neutral-500 hover:bg-neutral-100"><X size={18} /></button>
+        </div>
+
+        <div className="mt-5 rounded-xl bg-violet-50 p-4">
+          <div className="text-xs text-neutral-500">Mẫu câu</div>
+          <div className="mt-1 text-xl font-bold text-violet-900">{question.grammar.pattern}</div>
+        </div>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          {options.map((option, index) => {
+            const isCorrect = index === correctPosition;
+            const selected = answerIndex === index;
+            const style = answerIndex === null
+              ? "border-neutral-200 bg-white hover:border-emerald-300 hover:bg-emerald-50"
+              : isCorrect
+                ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                : selected ? "border-rose-300 bg-rose-50 text-rose-800" : "border-neutral-100 bg-neutral-50 text-neutral-400";
+            return <button key={`${index}-${option?.sense.id ?? "missing"}`} type="button" disabled={answerIndex !== null} onClick={() => setAnswerIndex(index)} className={`rounded-xl border p-3 text-left text-sm font-medium ${style}`}>{option?.sense.meaningVi ?? "—"}</button>;
+          })}
+        </div>
+
+        {answerIndex !== null ? (
+          <div className={`mt-4 rounded-xl border p-4 text-sm leading-relaxed ${correct ? "border-emerald-200 bg-emerald-50/70" : "border-rose-200 bg-rose-50/70"}`}>
+            <div className={`font-bold ${correct ? "text-emerald-800" : "text-rose-800"}`}>{correct ? "Chính xác" : `Chưa đúng · đáp án: ${question.sense.meaningVi}`}</div>
+            {question.sense.usage ? <p className="mt-2 text-neutral-700">{question.sense.usage}</p> : null}
+            {example ? <div className="mt-3 border-t border-neutral-200/70 pt-3"><p className="font-medium text-neutral-900">{example.jp}</p><p className="mt-1 text-neutral-600">{example.vi}</p></div> : null}
+          </div>
+        ) : null}
+
+        <div className="mt-5 flex justify-end gap-2">
+          <button type="button" onClick={onClose} className="rounded-xl border border-neutral-200 px-4 py-2 text-sm font-semibold text-neutral-600 hover:bg-neutral-50">Đóng</button>
+          {answerIndex !== null ? <button type="button" onClick={() => { setQuestionIndex((current) => (current + 1) % questions.length); setAnswerIndex(null); }} className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">Câu tiếp theo</button> : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function DetailView({
   g: grammar,
   state,
@@ -678,8 +840,7 @@ function DetailView({
       </div>
 
       <div className="mt-1 truncate text-sm text-neutral-400">
-        {g.sources.map((s) => SOURCE_LABELS[s]).join(" · ")}
-        {g.chapter !== undefined ? ` · Chương ${g.chapter}` : ""}
+        {activeSense.sourceDetails.map((detail) => `${SOURCE_LABELS[detail.source]}${detail.chapter !== undefined ? ` · Bài ${detail.chapter}` : ""}`).join(" · ")}
       </div>
 
       <div className="mt-3 hidden items-center gap-2 md:flex">
@@ -940,7 +1101,7 @@ function DetailView({
           <div className="grammar-sections">
             <section className="grammar-section grammar-section--notes">
               <h3 className="grammar-section-title">Ghi chú & nguồn</h3>
-              <div className="grammar-source-line">{g.sources.map((source) => SOURCE_LABELS[source]).join(" · ")}{g.chapter !== undefined ? ` · Chương ${g.chapter}` : ""}</div>
+              <div className="grammar-source-line">{activeSense.sourceDetails.map((detail) => `${SOURCE_LABELS[detail.source]}${detail.chapter !== undefined ? ` · Bài ${detail.chapter}` : ""}`).join(" · ")}</div>
               {g.chapterTitle ? <div className="grammar-section-body">{g.chapterTitle}</div> : null}
               {corrections.length > 0 ? <div className="grammar-correction-list">
                 {corrections.slice(0, 2).map((entry) => (

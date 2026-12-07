@@ -151,8 +151,8 @@ function asSourceDetails(record: BunpoGrammarPoint): BunpoSenseSource[] {
   return (record.sources ?? []).map((source) => ({
     source,
     level: record.level,
-    ...(source === "theo-chuong" && record.chapter !== undefined ? { chapter: record.chapter } : {}),
-    ...(source === "theo-chuong" && record.chapterTitle ? { chapterTitle: record.chapterTitle } : {}),
+    ...(record.chapter !== undefined ? { chapter: record.chapter } : {}),
+    ...(record.chapterTitle ? { chapterTitle: record.chapterTitle } : {}),
     ...(record.formula ? { formula: record.formula } : {}),
     ...(record.usage ? { usage: record.usage } : {}),
     ...(record.examTip ? { examTip: record.examTip } : {}),

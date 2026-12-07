@@ -7,6 +7,7 @@ import tangoN4Raw from "../data/vocab-tango-n4.json";
 import tangoN5Raw from "../data/vocab-tango-n5.json";
 import tangoN2Raw from "../data/vocab-tango-n2.json";
 import tangoN1Raw from "../data/vocab-tango-n1.json";
+import mimikaraGoiN2Raw from "../data/vocab-n2-mimi-kara-goi.json";
 import tuLayRaw from "../data/vocab-tu-lay.json";
 import trangtu91Raw from "../data/vocab-trangtu-91.json";
 import dongtu200Raw from "../data/vocab-dongtu-200.json";
@@ -47,6 +48,7 @@ export type VocabSource =
   | "tinhtu-n3"
   | "dongtu"
   | "mimikara-n3"
+  | "mimikara-n2-goi"
   | "dongnghia-n3"
   | "tango-n3"
   | "tango-n4"
@@ -112,6 +114,7 @@ export const SOURCE_LABELS: Record<VocabSource, string> = {
   "tinhtu-n3": "Tính từ N3",
   dongtu: "Động từ N3-N4",
   "mimikara-n3": "Mimikara N3",
+  "mimikara-n2-goi": "Mimi Kara GoI N2",
   "dongnghia-n3": "Từ đồng nghĩa N3",
   "tango-n3": "Tango N3",
   "tango-n4": "Tango N4",
@@ -134,6 +137,7 @@ export const SOURCE_LABELS: Record<VocabSource, string> = {
 // Order sources are listed/filtered in throughout the vocab screen.
 export const AVAILABLE_SOURCES: VocabSource[] = [
   "mimikara-n3",
+  "mimikara-n2-goi",
   "dongtu",
   "tinhtu-n3",
   "dongnghia-n3",
@@ -206,6 +210,44 @@ const tangoN4Dataset = tangoN4Raw as unknown as TanoshiiVocabDataset;
 const tangoN5Dataset = tangoN5Raw as unknown as TanoshiiVocabDataset;
 const tangoN2Dataset = tangoN2Raw as unknown as TanoshiiVocabDataset;
 const tangoN1Dataset = tangoN1Raw as unknown as TanoshiiVocabDataset;
+export interface MimikaraGoiN2Variant {
+  word: string;
+  reading: string | null;
+}
+
+export interface MimikaraGoiN2Word {
+  bookNo: number;
+  word: string;
+  reading: string | null;
+  printedPage: number;
+  unit: string;
+  sourceHeadword?: string;
+  sourceGloss?: string;
+  variants?: MimikaraGoiN2Variant[];
+  meaningVi?: string;
+  partOfSpeech?: VocabPos;
+  example?: string | null;
+  exampleVi?: string | null;
+}
+
+export interface MimikaraGoiN2Lesson {
+  id: string;
+  titleJa: string;
+  titleVi: string;
+  bookNoStart: number;
+  bookNoEnd: number;
+  pageStart: number;
+  pageEnd: number;
+}
+
+const mimikaraGoiN2Dataset = mimikaraGoiN2Raw as unknown as {
+  meta: { expectedWordCount: number; extractedWordCount: number };
+  lessons: MimikaraGoiN2Lesson[];
+  words: MimikaraGoiN2Word[];
+};
+export const MIMIKARA_N2_GOI_LESSONS = mimikaraGoiN2Dataset.lessons;
+export const MIMIKARA_N2_GOI_WORDS = mimikaraGoiN2Dataset.words;
+
 const tuLayDataset = tuLayRaw as unknown as TanoshiiVocabDataset;
 const trangtu91Dataset = trangtu91Raw as unknown as TanoshiiVocabDataset;
 // "dongtu" gộp 3 nguồn động từ N3-N4 (tanoshii N4, 200 động từ Thu Hương,
@@ -546,23 +588,120 @@ const BASE_VOCAB: VocabCard[] = mergeDuplicateVocab([
   ...fromTanoshiiVocab("jlpt-n3-dethi", jlptN3DethiDataset),
 ]);
 
+const FPT_N3_TANGO_SUPPLEMENTAL = fromTanoshiiVocab("fpt-n3-tango", fptN3TangoMissingDataset);
+
+// Include the already-imported Kanji Look and Learn cards before adding book
+// vocabulary, so a Mimi Kara entry reuses the existing card/id (and study
+// progress) instead of creating a duplicate supplemental card.
+const EXISTING_VOCAB_BEFORE_GOI: VocabCard[] = mergeDuplicateVocab([
+  ...BASE_VOCAB,
+  ...FPT_N3_TANGO_SUPPLEMENTAL,
+  ...fromKanjiLookAndLearnVocab(kanjiLookAndLearnVocabDataset),
+]);
+
 // Link the FPT-N3-Tango study list to existing vocabulary cards by spelling,
 // keeping each card's original id and progress. Supplemental terms already
 // present under the same spelling and reading are merged rather than shown as
 // duplicate cards. Week membership remains in the six source files for weekly
 // study UX.
-const TAGGED_EXISTING_VOCAB = BASE_VOCAB.map((card) => {
+function mimikaraGoiN2Key(word: string, reading: string | null | undefined): string {
+  const cleanedWord = word.trim();
+  const cleanedReading = reading?.trim() ?? "";
+  const isKanaOnly = /^[\u3040-\u30ff\u31f0-\u31ffー・〜～]+$/u.test(cleanedWord);
+  const toHiragana = (value: string) => Array.from(value, (character) => {
+    const code = character.codePointAt(0) ?? 0;
+    return code >= 0x30a1 && code <= 0x30f6 ? String.fromCodePoint(code - 0x60) : character;
+  }).join("");
+  const normalizedReading = isKanaOnly && cleanedReading && toHiragana(cleanedWord) === toHiragana(cleanedReading)
+    ? ""
+    : cleanedReading;
+  return `${cleanedWord}|${normalizedReading}`;
+}
+
+function mimikaraGoiN2Refs(entry: MimikaraGoiN2Word): MimikaraGoiN2Variant[] {
+  return [
+    { word: entry.word, reading: entry.reading },
+    ...(entry.variants ?? []),
+  ].filter((ref, index, refs) =>
+    ref.word.trim().length > 0 &&
+    refs.findIndex((candidate) => mimikaraGoiN2Key(candidate.word, candidate.reading) === mimikaraGoiN2Key(ref.word, ref.reading)) === index,
+  );
+}
+
+function mimikaraGoiN2ReadingMatches(
+  word: string,
+  bookReading: string | null | undefined,
+  cardReading: string | null | undefined,
+): boolean {
+  const normalize = (value: string | null | undefined) => {
+    const cleaned = value?.trim() ?? "";
+    return Array.from(cleaned, (character) => {
+      const code = character.codePointAt(0) ?? 0;
+      return code >= 0x30a1 && code <= 0x30f6 ? String.fromCodePoint(code - 0x60) : character;
+    }).join("");
+  };
+  const book = normalize(bookReading) || (/^[\u3040-\u30ff\u31f0-\u31ffー・〜～]+$/u.test(word) ? normalize(word) : "");
+  const card = normalize(cardReading);
+  if (!card) {
+    return !bookReading && /^[\u3040-\u30ff\u31f0-\u31ffー・〜～]+$/u.test(word);
+  }
+  if (!book) return false;
+  if (book === card) return true;
+
+  // The book records only the kanji portion for words such as 製造する.
+  const kanaEnding = word.match(/[ぁ-ゖァ-ヺー]+$/u)?.[0] ?? "";
+  return !!kanaEnding && normalize(`${book}${kanaEnding}`) === card;
+}
+
+const MIMIKARA_N2_GOI_REF_KEYS = new Set(
+  MIMIKARA_N2_GOI_WORDS.flatMap((entry) => mimikaraGoiN2Refs(entry).map((ref) => mimikaraGoiN2Key(ref.word, ref.reading))),
+);
+const EXISTING_VOCAB_KEYS = new Set(EXISTING_VOCAB_BEFORE_GOI.map((card) => mimikaraGoiN2Key(card.word, card.reading)));
+// Only add a book term as a supplemental card after it has a Vietnamese
+// meaning. Until then, unmatched entries remain visible in the book coverage
+// count instead of creating blank or misleading study cards.
+const MIMIKARA_N2_GOI_SUPPLEMENTAL: VocabCard[] = MIMIKARA_N2_GOI_WORDS.flatMap((entry) =>
+  mimikaraGoiN2Refs(entry)
+    .filter((ref) =>
+      !EXISTING_VOCAB_KEYS.has(mimikaraGoiN2Key(ref.word, ref.reading)) &&
+      !EXISTING_VOCAB_BEFORE_GOI.some((card) =>
+        card.word === ref.word && mimikaraGoiN2ReadingMatches(ref.word, ref.reading, card.reading),
+      ) &&
+      !!entry.meaningVi?.trim(),
+    )
+    .map((ref) => ({
+      id: `mimikara-n2-goi-${entry.bookNo}-${ref.word}`,
+      word: ref.word,
+      reading: ref.reading,
+      level: "N2" as const,
+      partOfSpeech: entry.partOfSpeech,
+      sources: ["mimikara-n2-goi" as const],
+      hanViet: [],
+      meaningVi: entry.meaningVi!.trim(),
+      mnemonic: [],
+      example: entry.example ?? null,
+      exampleVi: entry.exampleVi ?? null,
+      synonym: null,
+      pairVerb: null,
+      english: entry.sourceGloss,
+    })),
+);
+
+const TAGGED_EXISTING_VOCAB = EXISTING_VOCAB_BEFORE_GOI.map((card) => {
   if (!FPT_N3_TANGO_WORDS.has(canonicalizeFptN3TangoWord(card.word))) return card;
   return { ...card, sources: [...new Set([...card.sources, "fpt-n3-tango" as const])] };
 });
 
-const FPT_N3_TANGO_SUPPLEMENTAL = fromTanoshiiVocab("fpt-n3-tango", fptN3TangoMissingDataset);
-
-const MERGED_VOCAB = mergeDuplicateVocab([
+const MERGED_VOCAB_UNTAGGED = mergeDuplicateVocab([
   ...TAGGED_EXISTING_VOCAB,
-  ...FPT_N3_TANGO_SUPPLEMENTAL,
-  ...fromKanjiLookAndLearnVocab(kanjiLookAndLearnVocabDataset),
+  ...MIMIKARA_N2_GOI_SUPPLEMENTAL,
 ]);
+const MERGED_VOCAB = MERGED_VOCAB_UNTAGGED.map((card) => {
+  const exactReference = MIMIKARA_N2_GOI_REF_KEYS.has(mimikaraGoiN2Key(card.word, card.reading));
+  return exactReference
+    ? { ...card, sources: [...new Set([...card.sources, "mimikara-n2-goi" as const])] }
+    : card;
+});
 
 const VOCAB_READING_LABELS_BY_WORD = new Map<string, Set<string>>();
 for (const card of MERGED_VOCAB) {
@@ -728,8 +867,56 @@ export function findVocabById(id: string): VocabCard | undefined {
 // to the VocabCard/id that holds it, so it can be rendered as a jump link
 // instead of inert text -- see resolveJumpState for the actual navigation.
 const VOCAB_BY_WORD_READING = new Map(ALL_VOCAB.map((v) => [`${v.word}|${v.reading ?? ""}`, v]));
+const VOCAB_CARDS_BY_WORD = new Map<string, VocabCard[]>();
+for (const card of ALL_VOCAB) {
+  const cards = VOCAB_CARDS_BY_WORD.get(card.word) ?? [];
+  cards.push(card);
+  VOCAB_CARDS_BY_WORD.set(card.word, cards);
+}
 export function findVocabByWordReading(word: string, reading: string | null): VocabCard | undefined {
   return VOCAB_BY_WORD_READING.get(`${word}|${reading ?? ""}`);
+}
+
+function findMimikaraGoiN2Card(ref: MimikaraGoiN2Variant): VocabCard | undefined {
+  const exact = VOCAB_BY_WORD_READING.get(mimikaraGoiN2Key(ref.word, ref.reading));
+  if (exact) return exact;
+  const sameSpelling = VOCAB_CARDS_BY_WORD.get(ref.word) ?? [];
+  const compatible = sameSpelling.filter((card) =>
+    mimikaraGoiN2ReadingMatches(ref.word, ref.reading, card.reading),
+  );
+  return compatible.length === 1 ? compatible[0] : undefined;
+}
+
+function mimikaraGoiN2LessonWords(lessonId?: string | null): MimikaraGoiN2Word[] {
+  const lesson = lessonId ? MIMIKARA_N2_GOI_LESSONS.find((candidate) => candidate.id === lessonId) : undefined;
+  if (lessonId && lessonId !== "all" && !lesson) return [];
+  return MIMIKARA_N2_GOI_WORDS.filter((entry) =>
+    !lesson || (entry.bookNo >= lesson.bookNoStart && entry.bookNo <= lesson.bookNoEnd),
+  ).sort((a, b) => a.bookNo - b.bookNo);
+}
+
+export function mimikaraGoiN2LessonTermCount(lessonId?: string | null): number {
+  return mimikaraGoiN2LessonWords(lessonId).length;
+}
+
+export function mimikaraGoiN2LessonMatchedTermCount(lessonId?: string | null): number {
+  return mimikaraGoiN2LessonWords(lessonId).filter((entry) =>
+    mimikaraGoiN2Refs(entry).some((ref) => findMimikaraGoiN2Card(ref)),
+  ).length;
+}
+
+export function mimikaraGoiN2LessonCards(lessonId?: string | null): VocabCard[] {
+  const cards: VocabCard[] = [];
+  const seen = new Set<string>();
+  for (const entry of mimikaraGoiN2LessonWords(lessonId)) {
+    for (const ref of mimikaraGoiN2Refs(entry)) {
+      const card = findMimikaraGoiN2Card(ref);
+      if (!card || seen.has(card.id)) continue;
+      seen.add(card.id);
+      cards.push(card);
+    }
+  }
+  return cards;
 }
 
 export interface VocabViewerState {
@@ -739,6 +926,7 @@ export interface VocabViewerState {
   shuffleSeed: number;
   index: number;
   progressFilter: ProgressFilter;
+  mimikaraGoiN2LessonId: string | null;
   // "card": one word at a time (the study flow). "grid": an overview tile
   // per word in the current filter, colored by mastery bucket -- mirrors
   // kanjiState.ts's viewMode.
@@ -755,6 +943,7 @@ export function defaultViewerState(): VocabViewerState {
     shuffleSeed: Date.now(),
     index: 0,
     progressFilter: "all",
+    mimikaraGoiN2LessonId: null,
     viewMode: "card",
   };
 }
@@ -773,6 +962,9 @@ export async function loadViewerState(): Promise<VocabViewerState> {
     shuffleSeed: saved?.shuffleSeed ?? fallback.shuffleSeed,
     index: saved?.index ?? fallback.index,
     progressFilter: saved?.progressFilter ?? fallback.progressFilter,
+    mimikaraGoiN2LessonId: saved?.mimikaraGoiN2LessonId === "all" || MIMIKARA_N2_GOI_LESSONS.some((lesson) => lesson.id === saved?.mimikaraGoiN2LessonId)
+      ? saved!.mimikaraGoiN2LessonId!
+      : null,
     viewMode: saved?.viewMode ?? fallback.viewMode,
   };
 }
@@ -810,7 +1002,9 @@ function matchesFilters(v: VocabCard, state: VocabViewerState): boolean {
 }
 
 export function getOrderedList(state: VocabViewerState): VocabCard[] {
-  const filtered = ALL_VOCAB.filter((v) => matchesFilters(v, state));
+  const filtered = state.mimikaraGoiN2LessonId
+    ? mimikaraGoiN2LessonCards(state.mimikaraGoiN2LessonId)
+    : ALL_VOCAB.filter((v) => matchesFilters(v, state));
   return state.randomOrder ? seededShuffle(filtered, state.shuffleSeed) : filtered;
 }
 
@@ -843,6 +1037,7 @@ export function resolveJumpState(state: VocabViewerState, targetId: string): Voc
     selectedLevels: missingLevel.length === 0 ? state.selectedLevels : [...state.selectedLevels, ...missingLevel],
     progressFilter: "all",
     viewMode: "card",
+    mimikaraGoiN2LessonId: null,
   };
   const list = getOrderedList(newState);
   const index = list.findIndex((v) => v.id === targetId);

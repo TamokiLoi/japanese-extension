@@ -1,0 +1,368 @@
+{
+  "grammarPoints": [
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-01__12",
+      "level": "N2",
+      "pattern": "〜上で",
+      "meaningVi": "Trong phạm vi…; xét về phương diện…",
+      "usage": "Dùng để giới hạn phạm vi đánh giá hoặc hành động theo một lĩnh vực/điều kiện đã nêu. Phân biệt với 〜た上で ‘sau khi làm xong’.",
+      "formula": "N＋の上（で）は",
+      "example": "安全の上で問題がないか、もう一度確認してください。",
+      "exampleVi": "Hãy kiểm tra lại xem có vấn đề gì về mặt an toàn không.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-03__07",
+      "level": "N2",
+      "pattern": "〜の／ものやら",
+      "meaningVi": "Không biết…; tự hỏi…",
+      "usage": "Biểu thị người nói không rõ hoặc băn khoăn về một việc/sự vật; thường đi với từ nghi vấn và sắc thái tự hỏi.",
+      "formula": "疑問詞＋の／ものやら",
+      "example": "彼がどこで道を間違えたものやら、見当がつかない。",
+      "exampleVi": "Tôi không đoán được anh ấy đã rẽ nhầm ở đâu.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-04__05",
+      "level": "N2",
+      "pattern": "〜なんて／とは",
+      "meaningVi": "Thật không ngờ…; đến mức…",
+      "usage": "Đưa ra sự việc khiến người nói ngạc nhiên, bất ngờ hoặc đánh giá mạnh; とは thường trang trọng hơn なんて.",
+      "formula": "普通形＋なんて／とは",
+      "example": "彼が一人で全部準備したとは、思わなかった。",
+      "exampleVi": "Tôi không ngờ anh ấy tự chuẩn bị tất cả một mình.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-05__09",
+      "level": "N2",
+      "pattern": "〜ぬく",
+      "meaningVi": "Làm đến cùng; kiên trì làm hết",
+      "usage": "Gắn với động từ ます bỏ ます, nhấn mạnh hoàn thành hành động dù tốn sức hoặc gặp khó khăn.",
+      "formula": "Vます bỏ ます＋ぬく",
+      "example": "迷ったが、最後まで自分の考えを伝えぬいた。",
+      "exampleVi": "Dù đã phân vân, tôi vẫn kiên trì trình bày suy nghĩ đến cuối.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-05__12",
+      "level": "N2",
+      "pattern": "〜たところで",
+      "meaningVi": "Dù có… thì cũng (không thay đổi kết quả)",
+      "usage": "Nêu một giả định nhưng kết quả sau đó không có ích hoặc không thay đổi; thường đi với phủ định/đánh giá tiêu cực.",
+      "formula": "Vた＋ところで",
+      "example": "今から急いだところで、最終電車には間に合わない。",
+      "exampleVi": "Dù bây giờ có vội thì cũng không kịp chuyến tàu cuối.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-06__05",
+      "level": "N2",
+      "pattern": "〜というものだ／というものではない",
+      "meaningVi": "Đúng là…; không có nghĩa là cứ… thì…",
+      "usage": "というものだ đưa ra nhận định/đánh giá; というものではない／でもない phủ nhận cách khái quát tuyệt đối. Chọn nghĩa theo vế kết thúc.",
+      "formula": "普通形＋というものだ／というものではない",
+      "example": "便利だからといって、使いすぎていいというものではない。",
+      "exampleVi": "Dù tiện cũng không có nghĩa là dùng quá mức thì được.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-06__11",
+      "level": "N2",
+      "pattern": "〜上",
+      "meaningVi": "Về mặt…; xét trên phương diện…",
+      "usage": "Đặt danh từ lĩnh vực trước 上 để giới hạn phạm vi nhìn nhận. Không mang nghĩa trình tự ‘sau khi’ như Vた上で.",
+      "formula": "N＋上（は／も）",
+      "example": "規則の上では、ここに車を止められない。",
+      "exampleVi": "Theo quy định thì không thể đỗ xe ở đây.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-06__12",
+      "level": "N2",
+      "pattern": "〜上（で）",
+      "meaningVi": "Trong phạm vi…; xét về phương diện…",
+      "usage": "Dùng để giới hạn phạm vi đánh giá hoặc hành động theo một lĩnh vực/điều kiện đã nêu. Phân biệt với 〜た上で ‘sau khi làm xong’.",
+      "formula": "N＋の上（で）は",
+      "example": "安全の上で問題がないか、もう一度確認してください。",
+      "exampleVi": "Hãy kiểm tra lại xem có vấn đề gì về mặt an toàn không.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-07__08",
+      "level": "N2",
+      "pattern": "〜ずにすむ",
+      "meaningVi": "Không cần phải…; tránh được việc…",
+      "usage": "Diễn tả kết quả không phải làm điều không mong muốn; động từ ở dạng ない bỏ ない＋ずにすむ (する→せずにすむ).",
+      "formula": "Vない bỏ ない＋ずにすむ",
+      "example": "予約しておいたので、長く待たずにすんだ。",
+      "exampleVi": "Vì đã đặt trước nên tôi không phải chờ lâu.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-07__14",
+      "level": "N2",
+      "pattern": "〜次第だ",
+      "meaningVi": "Tùy thuộc vào…; kết quả do… quyết định",
+      "usage": "Nêu yếu tố quyết định kết quả. Đừng nhầm với Vます＋次第 ‘ngay sau khi’.",
+      "formula": "N／疑問詞＋か＋次第だ",
+      "example": "成功するかどうかは、準備次第だ。",
+      "exampleVi": "Thành công hay không phụ thuộc vào sự chuẩn bị.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-08__03",
+      "level": "N2",
+      "pattern": "〜見えて",
+      "meaningVi": "Trông có vẻ…; nhìn bề ngoài tưởng…",
+      "usage": "Dựa vào vẻ ngoài để phỏng đoán; ngữ cảnh có thể tiếp nối bằng sự thật trái với vẻ bề ngoài.",
+      "formula": "N／普通形＋と見えて",
+      "example": "彼は疲れていると見えて、会議中に何度もあくびをした。",
+      "exampleVi": "Trông có vẻ mệt nên anh ấy ngáp nhiều lần trong cuộc họp.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-08__05",
+      "level": "N2",
+      "pattern": "〜といっても",
+      "meaningVi": "Nói là… nhưng thực ra…",
+      "usage": "Thừa nhận cách gọi/đánh giá ở vế trước rồi giới hạn hoặc điều chỉnh mức độ thực tế ở vế sau.",
+      "formula": "普通形／N＋といっても",
+      "example": "料理ができるといっても、簡単なものだけです。",
+      "exampleVi": "Nói là biết nấu ăn nhưng tôi chỉ làm được món đơn giản.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-08__07",
+      "level": "N2",
+      "pattern": "〜か",
+      "meaningVi": "Lẽ nào… đâu; chắc chắn không…",
+      "usage": "Câu hỏi tu từ thể hiện phủ định hoặc nghi ngờ mạnh; thường dựa vào ngữ cảnh và giọng điệu để hiểu là không thể/không đúng.",
+      "formula": "普通形＋か",
+      "example": "こんな短い時間で全部覚えられるか。",
+      "exampleVi": "Trong thời gian ngắn thế này thì làm sao nhớ hết được.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-09__01",
+      "level": "N2",
+      "pattern": "〜ては…ては…",
+      "meaningVi": "Cứ… rồi lại…",
+      "usage": "Lặp hai hành động/trạng thái nối tiếp nhau, thường thể hiện chu trình lặp lại hoặc chưa giải quyết dứt điểm.",
+      "formula": "Vては＋Vては",
+      "example": "書いては消し、書いては消して、ようやく文が完成した。",
+      "exampleVi": "Tôi viết rồi xóa, viết rồi xóa, cuối cùng cũng hoàn thành câu.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-09__02",
+      "level": "N2",
+      "pattern": "〜矢先に／の",
+      "meaningVi": "Đúng lúc vừa định… thì…",
+      "usage": "Chỉ thời điểm ngay trước/sát khi một sự việc xảy ra; thường một sự việc bất ngờ xen vào.",
+      "formula": "Vる／Vようとした＋矢先（に）",
+      "example": "出かけようとした矢先に、雨が降り始めた。",
+      "exampleVi": "Đúng lúc tôi định ra ngoài thì trời bắt đầu mưa.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-09__03",
+      "level": "N2",
+      "pattern": "〜にとどまらず",
+      "meaningVi": "Không chỉ giới hạn ở… mà còn…",
+      "usage": "Nhấn mạnh phạm vi vượt khỏi mức/danh mục đã nêu và mở rộng sang phần tiếp theo.",
+      "formula": "N＋にとどまらず",
+      "example": "この活動は市内にとどまらず、全国に広がっている。",
+      "exampleVi": "Hoạt động này không chỉ giới hạn trong thành phố mà đang lan rộng cả nước.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-09__08",
+      "level": "N2",
+      "pattern": "〜（よ）うにも〜ない",
+      "meaningVi": "Muốn… cũng không thể…",
+      "usage": "Nêu ý định nhưng hoàn cảnh/phương tiện khiến hành động không thể thực hiện; thường dùng cùng một động từ ở hai vế.",
+      "formula": "Vようにも＋Vない",
+      "example": "鍵をなくして、家に入ろうにも入れなかった。",
+      "exampleVi": "Tôi mất chìa khóa nên muốn vào nhà cũng không vào được.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-09__09",
+      "level": "N2",
+      "pattern": "〜を踏まえて",
+      "meaningVi": "Dựa trên…; cân nhắc… rồi",
+      "usage": "Lấy dữ kiện, kinh nghiệm hoặc kết quả đã có làm căn cứ cho quyết định/hành động tiếp theo.",
+      "formula": "N＋を踏まえて",
+      "example": "利用者の意見を踏まえて、案内方法を変更した。",
+      "exampleVi": "Dựa trên ý kiến người dùng, chúng tôi đã thay đổi cách hướng dẫn.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "mimi-kara-n2__mimi-kara-n2-09__10",
+      "level": "N2",
+      "pattern": "〜は…にかかっている",
+      "meaningVi": "… phụ thuộc vào…",
+      "usage": "Nhấn mạnh kết quả được quyết định bởi yếu tố đứng sau に; thường dùng trong văn viết hoặc phát biểu nhấn mạnh.",
+      "formula": "NはN／疑問詞＋かにかかっている",
+      "example": "計画が成功するかは、全員の協力にかかっている。",
+      "exampleVi": "Kế hoạch thành công hay không phụ thuộc vào sự hợp tác của mọi người.",
+      "sources": [
+        "mimi-kara-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "shin-kanzen-n2__shin-kanzen-n2-p1-02__04",
+      "level": "N2",
+      "pattern": "〜一方だ",
+      "meaningVi": "Càng ngày càng…; cứ tiếp tục theo một chiều hướng",
+      "usage": "Gắn với động từ thể từ điển để diễn tả xu hướng chỉ tăng/giảm hoặc biến đổi theo một chiều, thường kéo dài.",
+      "formula": "Vる＋一方だ",
+      "example": "この町では、人口が減る一方だ。",
+      "exampleVi": "Ở thị trấn này, dân số ngày càng giảm.",
+      "sources": [
+        "shin-kanzen-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "shin-kanzen-n2__shin-kanzen-n2-p1-03__01",
+      "level": "N2",
+      "pattern": "〜てはじめて",
+      "meaningVi": "Chỉ sau khi… mới…",
+      "usage": "Biểu thị chỉ khi trải qua việc trước thì mới nhận ra/đạt được điều ở vế sau.",
+      "formula": "Vて＋はじめて",
+      "example": "一人で暮らしてはじめて、家族のありがたさが分かった。",
+      "exampleVi": "Chỉ sau khi sống một mình tôi mới hiểu sự quý giá của gia đình.",
+      "sources": [
+        "shin-kanzen-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "shin-kanzen-n2__shin-kanzen-n2-p1-03__03",
+      "level": "N2",
+      "pattern": "〜次第",
+      "meaningVi": "Ngay sau khi…",
+      "usage": "Diễn tả sẽ làm việc ở vế sau ngay khi vế trước hoàn tất; thường dùng trong thông báo/lối nói trang trọng.",
+      "formula": "Vます bỏ ます＋次第",
+      "example": "詳細が分かり次第、皆さんにお知らせします。",
+      "exampleVi": "Ngay khi biết chi tiết, tôi sẽ thông báo cho mọi người.",
+      "sources": [
+        "shin-kanzen-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "shin-kanzen-n2__shin-kanzen-n2-p1-08__05",
+      "level": "N2",
+      "pattern": "〜向けだ",
+      "meaningVi": "Dành cho…; hướng tới…",
+      "usage": "Nêu đối tượng/người dùng được sản phẩm, dịch vụ hoặc nội dung thiết kế hướng tới.",
+      "formula": "N＋向け（だ／のN）",
+      "example": "この講座は、初めて日本語を学ぶ人向けです。",
+      "exampleVi": "Khóa học này dành cho người lần đầu học tiếng Nhật.",
+      "sources": [
+        "shin-kanzen-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "shin-kanzen-n2__shin-kanzen-n2-p1-12__05",
+      "level": "N2",
+      "pattern": "〜というものではない／でもない",
+      "meaningVi": "Đúng là…; không có nghĩa là cứ… thì…",
+      "usage": "というものだ đưa ra nhận định/đánh giá; というものではない／でもない phủ nhận cách khái quát tuyệt đối. Chọn nghĩa theo vế kết thúc.",
+      "formula": "普通形＋というものだ／というものではない",
+      "example": "便利だからといって、使いすぎていいというものではない。",
+      "exampleVi": "Dù tiện cũng không có nghĩa là dùng quá mức thì được.",
+      "sources": [
+        "shin-kanzen-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "shin-kanzen-n2__shin-kanzen-n2-p1-13__05",
+      "level": "N2",
+      "pattern": "〜といったら",
+      "meaningVi": "Nói đến… thì…; … thì thật là…",
+      "usage": "Dùng để nêu chủ đề gợi liên tưởng hoặc nhấn mạnh cảm xúc/đánh giá về chủ đề đó.",
+      "formula": "N＋といったら",
+      "example": "この店のケーキのおいしさといったら、忘れられない。",
+      "exampleVi": "Nói đến bánh của cửa hàng này thì ngon đến mức không thể quên.",
+      "sources": [
+        "shin-kanzen-n2"
+      ],
+      "moreExamples": []
+    },
+    {
+      "id": "shin-kanzen-n2__shin-kanzen-n2-p1-21__04",
+      "level": "N2",
+      "pattern": "〜として〜ない",
+      "meaningVi": "Không có lấy một…; chẳng… nào",
+      "usage": "Dùng với từ chỉ số lượng/danh từ để nhấn mạnh hoàn toàn không có đối tượng hoặc trường hợp nào.",
+      "formula": "N＋として＋（mệnh đề phủ định）",
+      "example": "説明を聞いたが、一つとして理解できなかった。",
+      "exampleVi": "Tôi đã nghe giải thích nhưng không hiểu nổi lấy một điều.",
+      "sources": [
+        "shin-kanzen-n2"
+      ],
+      "moreExamples": []
+    }
+  ]
+}
