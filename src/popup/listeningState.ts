@@ -37,6 +37,7 @@ import listeningDethiN1July2024Raw from "../data/listening-dethi-n1-2024-07.json
 import listeningDethiN1Dec2024Raw from "../data/listening-dethi-n1-2024-12.json";
 import listeningDethiN1July2025Raw from "../data/listening-dethi-n1-2025-07.json";
 import listeningDethiN3July2026Raw from "../data/listening-dethi-n3-2026-07.json";
+import listeningDethiN2MogiJuly2026Raw from "../data/listening-dethi-n2-mogi-2026-07.json";
 // listening-cacnam-2020-12.json: Mondai 1 (6 cau) cua phan 聴解 de thi that
 // N3 T12/2020, tu assets/data/de-thi-cac-nam/ -- KHAC listening-dethi-2025-12
 // o cho nguon nay CO dap an in san that cho ca phan nghe (khong phai AI suy
@@ -73,6 +74,7 @@ const dethiN1July2024Dataset = listeningDethiN1July2024Raw as unknown as Listeni
 const dethiN1Dec2024Dataset = listeningDethiN1Dec2024Raw as unknown as ListeningDataset;
 const dethiN1July2025Dataset = listeningDethiN1July2025Raw as unknown as ListeningDataset;
 const dethiN3July2026Dataset = listeningDethiN3July2026Raw as unknown as ListeningDataset;
+const dethiN2MogiJuly2026Dataset = listeningDethiN2MogiJuly2026Raw as unknown as ListeningDataset;
 const cacNam202012Dataset = listeningCacNam202012Raw as unknown as ListeningDataset;
 const kaiwa100cauDataset = listeningKaiwa100cauRaw as unknown as ListeningDataset;
 
@@ -224,6 +226,7 @@ export const ALL_LISTENING: ListeningQuestion[] = [
   ...dethiN1July2023Dataset.questions,
   ...dethiN1July2026Dataset.questions,
   ...dethiN3July2026Dataset.questions,
+  ...dethiN2MogiJuly2026Dataset.questions,
   ...deN3ExamListeningQuestions,
   ...n2BookListeningQuestions,
   // N3 T12/2020 remains a 6/28 pilot and stays out of the book filter until
@@ -287,6 +290,7 @@ export const BOOK_LABELS: Record<string, string> = {
   "dethi-n1-2023-12": "Đề thi thật N1 T12/2023 (30 câu nghe)",
   "dethi-n1-2023-07": "Đề thi thật N1 T7/2023 (30 câu nghe)",
   "dethi-n3-2026-07": "Đề thi thật N3 T7/2026 (28 câu nghe)",
+  "dethi-n2-mogi-2026-07": "Đề mô phỏng N2 T7/2026 (30 câu nghe)",
   "cacnam-2020-12": "Đề thi thật N3 T12/2020 (聴解, 6/28 câu -- Mondai 1)",
   "kaiwa-100cau": "100 câu giao tiếp thường ngày (Kaiwa)",
   ...Object.fromEntries(n2BookListeningSources.map((exam) => [exam.id, `Darakwon N2 · ${exam.examLabel}`])),
@@ -305,6 +309,7 @@ const BOOK_ORDER: string[] = [
   ...n2BookListeningSources.map((exam) => exam.id),
   ...Array.from({ length: 10 }, (_, index) => `de-n3-${String(index + 1).padStart(2, "0")}`),
   "dethi-n3-2026-07",
+  "dethi-n2-mogi-2026-07",
   "dethi-n1-2026-07",
   "dethi-2025-12",
   "dethi-n1-2025-07",

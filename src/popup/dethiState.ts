@@ -15,8 +15,9 @@ export const SOURCE_LABELS: Record<string, string> = {
   "cac-nam": "Đề thi thật từng kỳ",
   "de-n3": "10 đề N3",
   "n2-hankeut": "Thi thử N2 · Darakwon",
+  "n2-mogi": "Đề mô phỏng N2",
 };
-const SOURCE_ORDER: string[] = ["cac-nam", "de-n3", "n2-hankeut"];
+const SOURCE_ORDER: string[] = ["cac-nam", "de-n3", "n2-hankeut", "n2-mogi"];
 export function getAvailableSources(level: JlptLevel): string[] {
   return SOURCE_ORDER.filter((source) => ALL_EXAMS.some((exam) => exam.level === level && exam.source === source));
 }

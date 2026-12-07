@@ -101,7 +101,7 @@ function optionUnderline(
 ): string | undefined {
   const usageQuestion =
     (level === "N1" && paperId === "language-reading" && group === "問題4") ||
-    (level === "N2" && paperId === "language-reading" && group === "問題6") ||
+    (level === "N2" && ["language-reading", "moji-goi"].includes(paperId) && group === "問題6") ||
     (level === "N3" && paperId === "moji-goi" && group === "問題5");
 
   if (usageQuestion) {
@@ -339,6 +339,7 @@ function questionTranslationForQuestion(paper: DeThiPaper, index: number): strin
 }
 
 const LISTENING_REVIEW_BOOK_BY_EXAM: Record<string, string> = {
+  "n2-mogi-2026-07": "dethi-n2-mogi-2026-07",
   "cacnam-n3-2021-07": "dethi-n3-2021-07",
   "cacnam-n3-2022-12": "dethi-n3-2022-12",
   "cacnam-n3-2022-07": "dethi-n3-2022-07",
@@ -1465,6 +1466,7 @@ function TakingView({
   const questions = paper.questions.slice(group.start, group.end)
     .map((question) => withListeningContent(exam.id, paper.id, question));
   const firstQuestion = questions[0];
+  const practiceByQuestion = exam.id === "n2-mogi-2026-07" && paper.id === "choukai";
   const listeningMondaiLabel = paper.id === "choukai" || paper.audioUrl
     ? getJlptListeningMondaiLabel(firstQuestion.problemGroup)
     : undefined;
@@ -1554,7 +1556,12 @@ function TakingView({
               <div className="text-xs font-semibold text-neutral-400">
                 Chế độ ôn tập -- không tính giờ, không lưu vào lịch sử. Tự do dừng/tua/lặp lại/đổi tốc độ.
               </div>
-              <AudioPlayer src={assetUrl(paper.audioUrl)} />
+              <AudioPlayer
+                key={practiceByQuestion ? firstQuestion.number : paper.id}
+                src={assetUrl(paper.audioUrl)}
+                startAtSeconds={practiceByQuestion ? firstQuestion.audioStartSec : undefined}
+                endAtSeconds={practiceByQuestion ? firstQuestion.audioEndSec : undefined}
+              />
             </>
           ) : (
             <>

@@ -4,6 +4,7 @@ import dethiN1CacNamRaw from "../data/dethi-n1-cac-nam.json";
 import dethiN2MockRaw from "../data/dethi-n2-hankeut-mock-01.json";
 import dethiN2Mock02Raw from "../data/dethi-n2-hankeut-mock-02.json";
 import dethiN2BookDrillsRaw from "../data/dethi-n2-hankeut-drills-chapters45.json";
+import dethiN2MogiJuly2026Raw from "../data/dethi-n2-mogi-2026-07.json";
 import deN3SetRaw from "../data/de-n3-set-01.json";
 import deN3Set02Raw from "../data/de-n3-set-02.json";
 import deN3Set03Raw from "../data/de-n3-set-03.json";
@@ -23,6 +24,7 @@ export const JLPT_DATASETS: DeThiDataset[] = [
   dethiN1CacNamRaw as unknown as DeThiDataset,
   dethiN2MockRaw as unknown as DeThiDataset,
   dethiN2Mock02Raw as unknown as DeThiDataset,
+  dethiN2MogiJuly2026Raw as unknown as DeThiDataset,
   deN3SetRaw as unknown as DeThiDataset,
   deN3Set02Raw as unknown as DeThiDataset,
   deN3Set03Raw as unknown as DeThiDataset,
