@@ -1,6 +1,7 @@
 // Content registry only; no storage, lookup, or UI dependencies.
 import dethiCacNamRaw from "../data/dethi-n3-cac-nam.json";
 import dethiN1CacNamRaw from "../data/dethi-n1-cac-nam.json";
+import dethiN2CacNamRaw from "../data/dethi-n2-cac-nam.json";
 import dethiN2MockRaw from "../data/dethi-n2-hankeut-mock-01.json";
 import dethiN2Mock02Raw from "../data/dethi-n2-hankeut-mock-02.json";
 import dethiN2Mock03Raw from "../data/dethi-n2-hankeut-mock-03.json";
@@ -24,6 +25,7 @@ export const N2_BOOK_DRILLS: DeThiDataset[] = [dethiN2BookDrillsRaw as unknown a
 export const JLPT_DATASETS: DeThiDataset[] = [
   dethiCacNamRaw as unknown as DeThiDataset,
   dethiN1CacNamRaw as unknown as DeThiDataset,
+  dethiN2CacNamRaw as unknown as DeThiDataset,
   dethiN2MockRaw as unknown as DeThiDataset,
   dethiN2Mock02Raw as unknown as DeThiDataset,
   dethiN2Mock03Raw as unknown as DeThiDataset,

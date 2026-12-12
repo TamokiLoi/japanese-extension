@@ -13,11 +13,12 @@ export const AVAILABLE_LEVELS: JlptLevel[] = (["N5", "N4", "N3", "N2", "N1"] as 
 // Groups ExamListView's grid by DeThiExam.source instead of one flat list.
 export const SOURCE_LABELS: Record<string, string> = {
   "cac-nam": "Đề thi thật từng kỳ",
+  "n2-collected": "Đề N2 sưu tầm (chưa xác minh)",
   "de-n3": "10 đề N3",
   "n2-hankeut": "Thi thử N2 · Darakwon",
   "n2-mogi": "Đề mô phỏng N2",
 };
-const SOURCE_ORDER: string[] = ["cac-nam", "de-n3", "n2-hankeut", "n2-mogi"];
+const SOURCE_ORDER: string[] = ["cac-nam", "n2-collected", "de-n3", "n2-hankeut", "n2-mogi"];
 export function getAvailableSources(level: JlptLevel): string[] {
   return SOURCE_ORDER.filter((source) => ALL_EXAMS.some((exam) => exam.level === level && exam.source === source));
 }
