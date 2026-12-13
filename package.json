@@ -29,7 +29,7 @@
     "dev:web": "cross-env GH_PAGES=true vite",
     "dev:extension": "vite",
     "build": "vite build",
-    "build:pages": "cross-env GH_PAGES=true vite build",
+    "build:pages": "cross-env NODE_OPTIONS=--max-old-space-size=6144 GH_PAGES=true vite build",
     "preview": "vite preview",
     "preview:pages": "cross-env GH_PAGES=true vite preview --outDir dist-pages"
   },
