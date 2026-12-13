@@ -45,6 +45,7 @@ function SizeOptions({
 export function JlptSessionSetup({
   total,
   correct,
+  resume,
   size,
   reviewSize,
   shuffleQuestions,
@@ -58,11 +59,13 @@ export function JlptSessionSetup({
   onShuffleQuestionsChange,
   onShuffleOptionsChange,
   onRequireAnswerChange,
+  onResume,
   onStart,
   onStartReview,
 }: {
   total: number;
   correct: number;
+  resume?: { answered: number; total: number; current: number };
   size: SessionSize;
   reviewSize: SessionSize;
   shuffleQuestions: boolean;
@@ -76,6 +79,7 @@ export function JlptSessionSetup({
   onShuffleQuestionsChange: (value: boolean) => void;
   onShuffleOptionsChange: (value: boolean) => void;
   onRequireAnswerChange: (value: boolean) => void;
+  onResume?: () => void;
   onStart: () => void;
   onStartReview: () => void;
 }) {
@@ -87,6 +91,24 @@ export function JlptSessionSetup({
     <div className="mt-4 space-y-4">
       <section className="rounded-3xl border border-neutral-200 bg-white p-5 shadow-sm sm:p-6">
         <h2 className="mb-4 text-lg font-bold text-neutral-800">Thiết lập lượt ôn</h2>
+
+        {resume && onResume ? (
+          <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-sky-200 bg-sky-50/70 p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-sky-900">Bạn có lượt ôn đang dở</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-sky-800/80">
+                Đã trả lời {resume.answered}/{resume.total} câu · tiếp tục từ câu {resume.current}.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onResume}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-sky-700"
+            >
+              <Play size={15} fill="currentColor" /> Tiếp tục lượt ôn
+            </button>
+          </div>
+        ) : null}
 
         <div>
           <div className="mb-2.5 flex items-center justify-between gap-3">

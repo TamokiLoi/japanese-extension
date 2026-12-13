@@ -1,4 +1,4 @@
-import { storageGet, storageSet } from "../platform/storage";
+import { storageGet, storageRemove, storageSet } from "../platform/storage";
 import { recordStudyDay } from "./progressState.ts";
 
 export type JlptQuestionPracticeStatus = "correct" | "wrong";
@@ -83,4 +83,42 @@ export async function clearJlptQuestionPracticeAnswer(questionId: string): Promi
     const { [questionId]: _removed, ...remaining } = progress;
     return remaining;
   });
+}
+
+export interface JlptQuestionStudyRound {
+  version: 1;
+  questionIds: string[];
+  currentQuestionId: string;
+  answers: JlptQuestionPracticeProgress;
+  optionOrders: Record<string, number[]>;
+  source: string;
+  questionTypes: string[];
+  examIds: string[];
+  sessionSize: number | "all";
+  requireAnswer: boolean;
+  autoNextOnCorrect: boolean;
+  shuffleQuestions: boolean;
+  shuffleOptions: boolean;
+  updatedAt: number;
+}
+
+const studyRoundKey = (bank: string) => `jlptQuestionStudyRound:${bank}`;
+let studyRoundWriteQueue: Promise<unknown> = Promise.resolve();
+
+function enqueueStudyRoundWrite(write: () => Promise<void>): Promise<void> {
+  const queued = studyRoundWriteQueue.then(write);
+  studyRoundWriteQueue = queued.catch(() => undefined);
+  return queued;
+}
+
+export async function loadJlptQuestionStudyRound(bank: string): Promise<JlptQuestionStudyRound | undefined> {
+  return storageGet<JlptQuestionStudyRound>(studyRoundKey(bank));
+}
+
+export function saveJlptQuestionStudyRound(bank: string, round: JlptQuestionStudyRound): Promise<void> {
+  return enqueueStudyRoundWrite(() => storageSet(studyRoundKey(bank), round));
+}
+
+export function clearJlptQuestionStudyRound(bank: string): Promise<void> {
+  return enqueueStudyRoundWrite(() => storageRemove(studyRoundKey(bank)));
 }

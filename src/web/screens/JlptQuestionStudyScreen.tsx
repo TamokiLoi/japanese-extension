@@ -4,14 +4,18 @@ import { ALL_EXAMS } from "../../popup/dethiCatalog.ts";
 import { N3_PREDICTION_EXAM, N3_PREDICTION_PROGRESS_KEYS, N3_PREDICTION_SOURCE } from "../../popup/n3Prediction2026.ts";
 import {
   clearJlptQuestionPracticeAnswer,
+  clearJlptQuestionStudyRound,
   loadJlptQuestionPracticeProgress,
   loadJlptQuestionPracticeSelection,
+  loadJlptQuestionStudyRound,
   loadJlptQuestionStudyFilters,
   recordJlptQuestionPracticeAnswer,
   saveJlptQuestionPracticeSelection,
+  saveJlptQuestionStudyRound,
   saveJlptQuestionStudyFilters,
   type JlptQuestionPracticeProgress,
   type JlptQuestionPracticeStatus,
+  type JlptQuestionStudyRound,
 } from "../../popup/jlptQuestionPracticeState.ts";
 import type { DeThiExam, DeThiPaper, DeThiQuestion } from "../../types/dethi.ts";
 import type { ReadingBodySegment } from "../../types/reading.ts";
@@ -431,6 +435,8 @@ export function JlptQuestionStudyScreen({
   const [progress, setProgress] = useState<JlptQuestionPracticeProgress | null>(null);
   const [savingQuestionId, setSavingQuestionId] = useState<string | null>(null);
   const [selectionRestored, setSelectionRestored] = useState(Boolean(targetId));
+  const [savedRound, setSavedRound] = useState<JlptQuestionStudyRound | null>(null);
+  const [sessionRestored, setSessionRestored] = useState(!isBank || Boolean(targetId));
   const autoNextTimerRef = useRef<number | null>(null);
 
   useEffect(() => () => {
@@ -443,7 +449,8 @@ export function JlptQuestionStudyScreen({
       loadJlptQuestionPracticeProgress(),
       !isBank ? loadJlptQuestionPracticeSelection() : null,
       isBank && bank && !targetId ? loadJlptQuestionStudyFilters(bank) : null,
-    ]).then(([saved, selection, bankFilters]) => {
+      isBank && bank && !targetId ? loadJlptQuestionStudyRound(bank) : null,
+    ]).then(([saved, selection, bankFilters, storedRound]) => {
       if (cancelled) return;
       setProgress(saved);
       if (isBank && bank && !targetId && bankFilters) {
@@ -486,7 +493,25 @@ export function JlptQuestionStudyScreen({
           setExamId(restoredExam.exam.id);
         }
       }
+      if (isBank && bank && !targetId) {
+        if (storedRound) {
+          const byKey = new Map(catalog.flatMap((set) => set[bankCategory]).map((item) => [item.key, item] as const));
+          const validRound = storedRound.version === 1
+            && storedRound.questionIds.length > 0
+            && storedRound.questionIds.every((id) => byKey.has(id))
+            && storedRound.questionIds.includes(storedRound.currentQuestionId);
+          const answeredCount = storedRound.questionIds.filter((id) => !!storedRound.answers?.[id]).length;
+          if (validRound && answeredCount < storedRound.questionIds.length) setSavedRound(storedRound);
+          else void clearJlptQuestionStudyRound(bank).catch(() => undefined);
+        }
+        setSessionRestored(true);
+      }
       setSelectionRestored(true);
+    }).catch(() => {
+      if (cancelled) return;
+      setProgress({});
+      setSelectionRestored(true);
+      setSessionRestored(true);
     });
     return () => {
       cancelled = true;
@@ -506,7 +531,7 @@ export function JlptQuestionStudyScreen({
     onCurrentItemChange?.(selectedQuestionId ?? undefined);
   }, [selectedQuestionId, onCurrentItemChange]);
 
-  if (progress === null) return <LoadingScreen variant="quiz" title="Luyện câu hỏi JLPT" />;
+  if (progress === null || !selectionRestored || !sessionRestored) return <LoadingScreen variant="quiz" title="Luyện câu hỏi JLPT" />;
 
   const registeredSourceOptions = SOURCE_ORDER
     .filter((id) => catalog.some((set) => set.exam.source === id && set[category].length > 0))
@@ -532,10 +557,72 @@ export function JlptQuestionStudyScreen({
   const sessionQuestions = isBank ? bankSession : questions;
   const selectedQuestion = selectedQuestionId ? sessionQuestions.find((item) => item.key === selectedQuestionId) : undefined;
 
+  function persistStudyRound(
+    items: PracticeQuestion[],
+    currentQuestionId: string,
+    answers: JlptQuestionPracticeProgress | null,
+    orders: Record<string, number[]>,
+    settings: { requireAnswer?: boolean; autoNextOnCorrect?: boolean } = {},
+  ): Promise<void> {
+    if (!isBank || !bank || answers === null || items.length === 0) return Promise.resolve();
+    const questionIds = items.map((item) => item.key);
+    const answeredCount = questionIds.filter((id) => !!answers[id]).length;
+    if (answeredCount >= questionIds.length) {
+      setSavedRound(null);
+      return clearJlptQuestionStudyRound(bank).catch(() => undefined);
+    }
+    const round: JlptQuestionStudyRound = {
+      version: 1,
+      questionIds,
+      currentQuestionId,
+      answers,
+      optionOrders: orders,
+      source,
+      questionTypes: bankTypes,
+      examIds: bankExamIds,
+      sessionSize,
+      requireAnswer: settings.requireAnswer ?? requireAnswer,
+      autoNextOnCorrect: settings.autoNextOnCorrect ?? autoNextOnCorrect,
+      shuffleQuestions,
+      shuffleOptions,
+      updatedAt: Date.now(),
+    };
+    setSavedRound(round);
+    return saveJlptQuestionStudyRound(bank, round).catch(() => undefined);
+  }
+
+  function resumeSavedRound() {
+    if (!bank || !savedRound) return;
+    const byKey = new Map(catalog.flatMap((set) => set[bankCategory]).map((item) => [item.key, item] as const));
+    const items = savedRound.questionIds.map((id) => byKey.get(id)).filter((item): item is PracticeQuestion => !!item);
+    if (items.length !== savedRound.questionIds.length || !savedRound.questionIds.includes(savedRound.currentQuestionId)) {
+      setSavedRound(null);
+      void clearJlptQuestionStudyRound(bank).catch(() => undefined);
+      return;
+    }
+    setSource(savedRound.source);
+    setBankTypes(savedRound.questionTypes);
+    setBankExamIds(savedRound.examIds);
+    setSessionSize(savedRound.sessionSize);
+    setRequireAnswer(savedRound.requireAnswer);
+    setAutoNextOnCorrect(savedRound.autoNextOnCorrect);
+    setShuffleQuestions(savedRound.shuffleQuestions);
+    setShuffleOptions(savedRound.shuffleOptions);
+    setBankSession(items);
+    setRoundAnswers(savedRound.answers);
+    setOptionOrders(savedRound.optionOrders);
+    setStatusFilter("all");
+    setSelectedQuestionId(savedRound.currentQuestionId);
+    window.scrollTo(0, 0);
+  }
+
   function openQuestion(item: PracticeQuestion) {
     if (autoNextTimerRef.current !== null) {
       window.clearTimeout(autoNextTimerRef.current);
       autoNextTimerRef.current = null;
+    }
+    if (roundAnswers !== null && bankSession.some((candidate) => candidate.key === item.key)) {
+      persistStudyRound(bankSession, item.key, roundAnswers, optionOrders);
     }
     setSelectedQuestionId(item.key);
     if (isBank) window.scrollTo(0, 0);
@@ -546,6 +633,7 @@ export function JlptQuestionStudyScreen({
       window.clearTimeout(autoNextTimerRef.current);
       autoNextTimerRef.current = null;
     }
+    if (selectedQuestionId) persistStudyRound(bankSession, selectedQuestionId, roundAnswers, optionOrders);
     setSelectedQuestionId(null);
     if (isBank) window.scrollTo(0, 0);
   }
@@ -558,6 +646,8 @@ export function JlptQuestionStudyScreen({
       const attempt = await recordJlptQuestionPracticeAnswer(item.key, selectedIndex, item.question.correctIndex);
       setProgress((current) => ({ ...(current ?? {}), [item.key]: attempt }));
       setRoundAnswers((current) => current === null ? null : { ...current, [item.key]: attempt });
+      const updatedRoundAnswers = roundAnswers === null ? null : { ...roundAnswers, [item.key]: attempt };
+      if (updatedRoundAnswers !== null) await persistStudyRound(sessionQuestions, item.key, updatedRoundAnswers, optionOrders);
       const currentIndex = sessionQuestions.findIndex((candidate) => candidate.key === item.key);
       let nextItem = sessionQuestions[currentIndex + 1];
       if (isReadingBank) {
@@ -571,11 +661,9 @@ export function JlptQuestionStudyScreen({
       if (autoNextOnCorrect && attempt.status === "correct" && nextItem) {
         autoNextTimerRef.current = window.setTimeout(() => {
           autoNextTimerRef.current = null;
-          setSelectedQuestionId((current) => {
-            if (current !== item.key) return current;
-            if (isBank) window.scrollTo(0, 0);
-            return nextItem.key;
-          });
+          setSelectedQuestionId(nextItem.key);
+          if (isBank) window.scrollTo(0, 0);
+          if (updatedRoundAnswers !== null) persistStudyRound(sessionQuestions, nextItem.key, updatedRoundAnswers, optionOrders);
         }, 2000);
       }
     } finally {
@@ -622,6 +710,7 @@ export function JlptQuestionStudyScreen({
           onAnswer={chooseAnswer}
           onAutoNextOnCorrectChange={(enabled) => {
             setAutoNextOnCorrect(enabled);
+            if (roundAnswers !== null) persistStudyRound(bankSession, selectedQuestion.key, roundAnswers, optionOrders, { autoNextOnCorrect: enabled });
             if (!enabled && autoNextTimerRef.current !== null) {
               window.clearTimeout(autoNextTimerRef.current);
               autoNextTimerRef.current = null;
@@ -655,6 +744,7 @@ export function JlptQuestionStudyScreen({
         autoNextOnCorrect={autoNextOnCorrect}
         onAutoNextOnCorrectChange={(enabled) => {
           setAutoNextOnCorrect(enabled);
+          if (roundAnswers !== null) persistStudyRound(bankSession, selectedQuestion.key, roundAnswers, optionOrders, { autoNextOnCorrect: enabled });
           if (!enabled && autoNextTimerRef.current !== null) {
             window.clearTimeout(autoNextTimerRef.current);
             autoNextTimerRef.current = null;
@@ -696,13 +786,16 @@ export function JlptQuestionStudyScreen({
     }
     if (!items.length) return;
     setRoundAnswers({});
-    setOptionOrders(shuffleOptions && !isListeningBank
+    const nextOptionOrders = shuffleOptions && !isListeningBank
       ? Object.fromEntries(items
         .filter((item) => !isBunpoBank || groupNumber(item.question) !== 2)
         .map((item) => [item.key, shuffled(item.question.options.map((_, index) => index))]))
-      : {});
+      : {};
+    setOptionOrders(nextOptionOrders);
     setBankSession(items);
-    openQuestion(items[0]);
+    setSelectedQuestionId(items[0].key);
+    if (isBank) window.scrollTo(0, 0);
+    persistStudyRound(items, items[0].key, {}, nextOptionOrders);
   }
 
   function openBankReview(item: PracticeQuestion) {
@@ -711,7 +804,7 @@ export function JlptQuestionStudyScreen({
     setBankSession(isReadingBank
       ? readingGroups(questions).find((group) => group.includes(item)) ?? [item]
       : visibleQuestions);
-    openQuestion(item);
+    openQuestion(item, false);
   }
 
   function toggleStatus(value: Exclude<StatusFilter, "all">) {
@@ -845,6 +938,11 @@ export function JlptQuestionStudyScreen({
         <JlptSessionSetup
           total={questions.length}
           correct={correctCount}
+          resume={savedRound ? {
+            answered: savedRound.questionIds.filter((id) => !!savedRound.answers[id]).length,
+            total: savedRound.questionIds.length,
+            current: Math.max(0, savedRound.questionIds.indexOf(savedRound.currentQuestionId)) + 1,
+          } : undefined}
           size={sessionSize}
           reviewSize={reviewSize}
           shuffleQuestions={shuffleQuestions}
@@ -858,6 +956,7 @@ export function JlptQuestionStudyScreen({
           onShuffleQuestionsChange={setShuffleQuestions}
           onShuffleOptionsChange={setShuffleOptions}
           onRequireAnswerChange={setRequireAnswer}
+          onResume={resumeSavedRound}
           onStart={() => startRound(questions, sessionSize)}
           onStartReview={() => startRound(isReadingBank ? questions : questions.filter((item) => progress[item.key]?.status !== "correct"), reviewSize, true)}
         />
