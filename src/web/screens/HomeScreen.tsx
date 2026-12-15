@@ -686,6 +686,7 @@ export function HomeScreen({ onNavigate }: { onNavigate: (screen: Screen, id?: s
   const [plan, setPlan] = useState<DailyPlan | null>(null);
   const [lastActive, setLastActive] = useState<LastActive | null>(null);
   const [hasRoadmap, setHasRoadmap] = useState<boolean | null>(null);
+  const totalDue = stats ? stats.due.kanji + stats.due.vocab + stats.due.bunpo : 0;
 
   useEffect(() => {
     let cancelled = false;
@@ -1026,7 +1027,6 @@ export function HomeScreen({ onNavigate }: { onNavigate: (screen: Screen, id?: s
               <QuoteCard />
             </div>
 
-            {/* Cần ôn ngay -- tạm ẩn, dư thừa (cả desktop và mobile).
             <div>
               <h2 className="text-sm font-semibold uppercase tracking-wide text-neutral-400">Cần ôn ngay</h2>
               {totalDue > 0 ? (
@@ -1051,7 +1051,6 @@ export function HomeScreen({ onNavigate }: { onNavigate: (screen: Screen, id?: s
                 </p>
               )}
             </div>
-            */}
 
             {/* Luyện thi -- tạm ẩn, dư thừa (cả desktop và mobile).
             <div>

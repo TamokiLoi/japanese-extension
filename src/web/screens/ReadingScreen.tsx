@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Shuffle, Undo2, ChevronLeft, ChevronRight, Sparkles, BarChart3, Library, PenSquare, CheckCircle2, Languages, Bookmark, BookmarkCheck, ExternalLink, Pause, Play, Square, Lightbulb } from "lucide-react";
+import { Shuffle, Undo2, ChevronLeft, ChevronRight, Sparkles, BarChart3, Library, PenSquare, CheckCircle2, Languages, Bookmark, BookmarkCheck, ExternalLink, Pause, Play, Square, Lightbulb, Volume2, X } from "lucide-react";
 import type { ReadingBodySegment, ReadingPassage, ReadingLength } from "../../types/reading.ts";
 import { findUniqueTextRanges, type TextRange } from "../../lib/textRanges.ts";
 import { alignTextSegmentsToLineBreaks } from "../../lib/alignTextSegments.ts";
@@ -39,6 +39,8 @@ import {
 import { findVocabInPassage, findBunpoInPassage, bunpoPassageMatchLabel, getVocabReferenceTerms } from "../../popup/readingLinks.ts";
 import { extractMatchChunks } from "../../popup/bunpoLinks.ts";
 import { recordAnswer } from "../../popup/progressState.ts";
+import { isFlagged, loadProgressMap, toggleFlag } from "../../popup/progressState.ts";
+import type { VocabCard } from "../../popup/vocabState.ts";
 import { pruneToggle } from "../../popup/filterUtils.ts";
 import { Card } from "../components/ui/card.tsx";
 import { StudyFeedbackButton } from "../components/StudyFeedbackButton.tsx";
@@ -92,7 +94,29 @@ function leisurePageRanges(body: ReadingBodySegment[], maxSentences = 2): { star
   return pages;
 }
 
-type ReferenceTerm = { text: string; kind: "vocab" | "bunpo" };
+type ReferenceTerm = { text: string; kind: "vocab" | "bunpo"; vocabId?: string };
+type ReferenceRange = TextRange & { term: ReferenceTerm };
+
+// Match against the complete passage so a word can span several ruby segments.
+// Prefer the longest matching form when dictionary entries overlap.
+function findVocabLookupRanges(text: string, terms: ReferenceTerm[]): ReferenceRange[] {
+  const ranges: ReferenceRange[] = [];
+  const occupied = new Uint8Array(text.length);
+  const candidates = terms.filter((term) => term.kind === "vocab" && term.vocabId && term.text.length >= 2 && text.includes(term.text))
+    .sort((a, b) => b.text.length - a.text.length);
+  for (const term of candidates) {
+    let start = text.indexOf(term.text);
+    while (start >= 0) {
+      const end = start + term.text.length;
+      if (!occupied.subarray(start, end).some(Boolean)) {
+        ranges.push({ start, end, term });
+        occupied.fill(1, start, end);
+      }
+      start = text.indexOf(term.text, end);
+    }
+  }
+  return ranges.sort((a, b) => a.start - b.start);
+}
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -104,6 +128,8 @@ function renderTextWithReferences(
   highlightReferences: boolean,
   underlineRanges: TextRange[] = [],
   sourceOffset = 0,
+  onLookupVocab?: (vocabId: string) => void,
+  lookupRanges?: ReferenceRange[],
 ): ReactNode {
   const renderLines = (value: string, keyPrefix: string) =>
     value.split("\n").map((line, lineIndex, lines) => (
@@ -113,15 +139,15 @@ function renderTextWithReferences(
       </span>
     ));
 
-  const uniqueTerms = highlightReferences
-    ? [...new Set(terms.map((term) => term.text).filter((term) => term.length >= 2))].sort((a, b) => b.length - a.length)
-    : [];
-  const referenceRanges: TextRange[] = [];
+  const uniqueTerms = terms
+    .filter((term) => term.text.length >= 2 && (highlightReferences || (!lookupRanges && onLookupVocab && term.kind === "vocab" && term.vocabId)))
+    .sort((a, b) => b.text.length - a.text.length);
+  const referenceRanges: (TextRange & { term: ReferenceTerm })[] = [];
   for (const term of uniqueTerms) {
-    const pattern = new RegExp(escapeRegExp(term), "gu");
+    const pattern = new RegExp(escapeRegExp(term.text), "gu");
     for (const match of text.matchAll(pattern)) {
       const start = match.index ?? 0;
-      referenceRanges.push({ start, end: start + match[0].length });
+      referenceRanges.push({ start, end: start + match[0].length, term });
     }
   }
   const localUnderlineRanges = underlineRanges.flatMap((range) => {
@@ -129,10 +155,15 @@ function renderTextWithReferences(
     const end = Math.min(text.length, range.end - sourceOffset);
     return start < end ? [{ start, end }] : [];
   });
-  if (referenceRanges.length === 0 && localUnderlineRanges.length === 0) return renderLines(text, "plain");
+  const localLookupRanges = onLookupVocab && lookupRanges ? lookupRanges.flatMap((range) => {
+    const start = Math.max(0, range.start - sourceOffset);
+    const end = Math.min(text.length, range.end - sourceOffset);
+    return start < end ? [{ start, end, term: range.term }] : [];
+  }) : [];
+  if (referenceRanges.length === 0 && localUnderlineRanges.length === 0 && localLookupRanges.length === 0) return renderLines(text, "plain");
 
   const boundaries = new Set([0, text.length]);
-  for (const range of [...referenceRanges, ...localUnderlineRanges]) {
+  for (const range of [...referenceRanges, ...localUnderlineRanges, ...localLookupRanges]) {
     boundaries.add(range.start);
     boundaries.add(range.end);
   }
@@ -140,9 +171,14 @@ function renderTextWithReferences(
   return points.slice(0, -1).map((start, index) => {
     const end = points[index + 1];
     const part = text.slice(start, end);
-    const isReference = referenceRanges.some((range) => start >= range.start && end <= range.end);
+    const reference = referenceRanges.find((range) => start >= range.start && end <= range.end);
+    const lookup = localLookupRanges.find((range) => start >= range.start && end <= range.end) ?? reference;
+    const isReference = !!reference;
     const isUnderlined = localUnderlineRanges.some((range) => start >= range.start && end <= range.end);
     const content = renderLines(part, `marked-${index}`);
+    if (lookup?.term.vocabId && onLookupVocab) {
+      return <button key={index} type="button" onClick={() => onLookupVocab(lookup.term.vocabId!)} title="Xem cách đọc, nghĩa và phát âm" className="rounded-sm font-semibold text-sky-800 underline decoration-sky-300 decoration-2 underline-offset-2 hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-sky-500">{content}</button>;
+    }
     return isReference || isUnderlined ? (
       <strong key={index} className={`${isReference ? "font-extrabold text-rose-700 underline decoration-rose-200 decoration-2 underline-offset-2" : "font-bold underline decoration-2 underline-offset-2"}`}>
         {content}
@@ -176,11 +212,15 @@ function ReadingBody({
   showFurigana,
   referenceTerms = [],
   highlightReferences = false,
+  onLookupVocab,
+  lookupRanges,
 }: {
   passage: ReadingPassage;
   showFurigana: boolean;
   referenceTerms?: ReferenceTerm[];
   highlightReferences?: boolean;
+  onLookupVocab?: (vocabId: string) => void;
+  lookupRanges?: ReferenceRange[];
 }) {
   const isArticle = passage.book === "news" || passage.book === "custom" || passage.book === "ai-story";
   const passageText = passage.body.map((segment) => segment.text).join("");
@@ -192,19 +232,21 @@ function ReadingBody({
       if (paragraphs.length === 0 || segment.paragraphStart) paragraphs.push([]);
       paragraphs[paragraphs.length - 1].push(segment);
     }
+    let articleOffset = 0;
     return (
       <div className="space-y-5">
       {paragraphs.map((paragraph, pi) => (
           <p key={pi}>
             {paragraph.map((seg, i) => {
               const text = seg.paragraphStart ? seg.text.replace(/^\n+/u, "") : seg.text;
-              const sourceOffset = passageText.indexOf(seg.text);
+              const sourceOffset = articleOffset + seg.text.length - text.length;
+              articleOffset += seg.text.length;
               return showFurigana && seg.furigana ? (
                 <ruby key={i}>
-                  {renderTextWithReferences(text, referenceTerms, highlightReferences, underlineRanges, Math.max(0, sourceOffset))}
+                  {renderTextWithReferences(text, referenceTerms, highlightReferences, underlineRanges, sourceOffset, onLookupVocab, lookupRanges)}
                   <rt className="text-[10px] text-neutral-400">{seg.furigana}</rt>
                 </ruby>
-              ) : <span key={i}>{renderTextWithReferences(text, referenceTerms, highlightReferences, underlineRanges, Math.max(0, sourceOffset))}</span>;
+              ) : <span key={i}>{renderTextWithReferences(text, referenceTerms, highlightReferences, underlineRanges, sourceOffset, onLookupVocab, lookupRanges)}</span>;
             })}
           </p>
         ))}
@@ -219,13 +261,13 @@ function ReadingBody({
       return { segment, start, end: segmentOffset };
     });
     const renderTextAtOffset = (text: string, sourceOffset: number, keyPrefix: string, renderBreakTags: boolean): ReactNode => {
-      if (!renderBreakTags) return renderTextWithReferences(text, referenceTerms, highlightReferences, underlineRanges, sourceOffset);
+      if (!renderBreakTags) return renderTextWithReferences(text, referenceTerms, highlightReferences, underlineRanges, sourceOffset, onLookupVocab, lookupRanges);
       let localOffset = 0;
       return text.split(/(<br\s*\/?>)/giu).map((part, index) => {
         const partOffset = localOffset;
         localOffset += part.length;
         if (/^<br\s*\/?>$/iu.test(part)) return <br key={`${keyPrefix}-br-${index}`} />;
-        return part ? <span key={`${keyPrefix}-text-${index}`}>{renderTextWithReferences(part, referenceTerms, highlightReferences, underlineRanges, sourceOffset + partOffset)}</span> : null;
+        return part ? <span key={`${keyPrefix}-text-${index}`}>{renderTextWithReferences(part, referenceTerms, highlightReferences, underlineRanges, sourceOffset + partOffset, onLookupVocab, lookupRanges)}</span> : null;
       });
     };
     const renderSourceRange = (start: number, end: number, keyPrefix: string, renderBreakTags = false): ReactNode[] =>
@@ -287,7 +329,7 @@ function ReadingBody({
       {splitPassageParagraphs(passageText).map((paragraph, pi) => (
         <p key={pi}>
           {sliceReadingBody(passage.body, paragraph.start, paragraph.end).map((segment, si) => {
-            const content = renderTextWithReferences(segment.text, referenceTerms, highlightReferences, underlineRanges, segment.offset);
+            const content = renderTextWithReferences(segment.text, referenceTerms, highlightReferences, underlineRanges, segment.offset, onLookupVocab, lookupRanges);
             return showFurigana && segment.furigana
               ? <ruby key={si}>{content}<rt className="text-[10px] text-neutral-400">{segment.furigana}</rt></ruby>
               : <span key={si}>{content}</span>;
@@ -307,11 +349,15 @@ function ReadingBodyInterleaved({
   showFurigana,
   referenceTerms = [],
   highlightReferences = false,
+  onLookupVocab,
+  lookupRanges,
 }: {
   passage: ReadingPassage;
   showFurigana: boolean;
   referenceTerms?: ReferenceTerm[];
   highlightReferences?: boolean;
+  onLookupVocab?: (vocabId: string) => void;
+  lookupRanges?: ReferenceRange[];
 }) {
   const units = translatedReadingUnits(passage.body, passage.sentencesVi ?? []);
   const passageText = passage.body.map((segment) => segment.text).join("");
@@ -328,11 +374,11 @@ function ReadingBodyInterleaved({
               sourceSearchFrom = offset + seg.text.length;
               return showFurigana && seg.furigana ? (
                 <ruby key={si}>
-                  {renderTextWithReferences(seg.text, referenceTerms, highlightReferences, underlineRanges, offset)}
+                  {renderTextWithReferences(seg.text, referenceTerms, highlightReferences, underlineRanges, offset, onLookupVocab, lookupRanges)}
                   <rt className="text-[10px] text-neutral-400">{seg.furigana}</rt>
                 </ruby>
               ) : (
-                <span key={si}>{renderTextWithReferences(seg.text, referenceTerms, highlightReferences, underlineRanges, offset)}</span>
+                <span key={si}>{renderTextWithReferences(seg.text, referenceTerms, highlightReferences, underlineRanges, offset, onLookupVocab, lookupRanges)}</span>
               );
             })}
           </div>
@@ -357,6 +403,8 @@ function AiStoryReadingBody({
   sentenceRange,
   canSpeak,
   onSpeakSentence,
+  onLookupVocab,
+  lookupRanges,
 }: {
   passage: ReadingPassage;
   showFurigana: boolean;
@@ -367,13 +415,15 @@ function AiStoryReadingBody({
   sentenceRange?: { start: number; end: number };
   canSpeak: boolean;
   onSpeakSentence: (index: number) => void;
+  onLookupVocab?: (text: string) => void;
+  lookupRanges?: ReferenceRange[];
 }) {
   const allSentenceGroups = splitBodyIntoSentences(passage.body);
   const sentenceStart = sentenceRange?.start ?? 0;
   const sentenceGroups = allSentenceGroups.slice(sentenceStart, sentenceRange?.end ?? allSentenceGroups.length);
   const passageText = passage.body.map((segment) => segment.text).join("");
   const underlineRanges = findUniqueTextRanges(passageText, passage.underlinedPhrases, passage.underlinedRanges);
-  const sentenceRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const sentenceRefs = useRef<Array<HTMLSpanElement | null>>([]);
 
   useEffect(() => {
     const active = sentenceRefs.current[activeSentenceIndex];
@@ -391,31 +441,41 @@ function AiStoryReadingBody({
   });
 
   let sourceSearchFrom = 0;
+  const segmentOffsets = new Map<ReadingBodySegment, number>();
+  for (const group of allSentenceGroups) {
+    for (const segment of group) {
+      const foundAt = passageText.indexOf(segment.text, sourceSearchFrom);
+      const offset = foundAt >= 0 ? foundAt : sourceSearchFrom;
+      segmentOffsets.set(segment, offset);
+      sourceSearchFrom = offset + segment.text.length;
+    }
+  }
   const renderSentence = (segments: typeof sentenceGroups[number], index: number) => (
-    <button
+    <span
       key={index}
       ref={(element) => { sentenceRefs.current[index] = element; }}
-      type="button"
-      disabled={!canSpeak}
-      title={canSpeak ? "Bấm để nghe từ câu này" : undefined}
-      aria-label={canSpeak ? `Nghe câu ${index + 1}` : undefined}
-      onClick={() => onSpeakSentence(index)}
-      className={`inline rounded px-0.5 py-0.5 align-baseline transition-colors ${
+      className={`inline rounded px-0.5 py-0.5 align-baseline text-left transition-colors ${
         activeSentenceIndex === index ? "bg-amber-100 text-amber-950 ring-1 ring-amber-300" : ""
-      } ${canSpeak ? "cursor-pointer hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-rose-400" : "cursor-text"}`}
-      style={{ font: "inherit", color: "inherit" }}
+      }`}
     >
+      {canSpeak ? (
+        <button
+          type="button"
+          aria-label={`Nghe câu ${index + 1}`}
+          title="Nghe từ câu này"
+          onClick={() => onSpeakSentence(index)}
+          className="mr-1 inline-flex items-center rounded text-xs text-neutral-500 hover:text-amber-700 focus-visible:outline-2 focus-visible:outline-rose-400"
+        >▶</button>
+      ) : null}
       {segments.map((segment, segmentIndex) => {
         const text = segment.paragraphStart ? segment.text.replace(/^\n+/u, "") : segment.text;
-        const foundAt = passageText.indexOf(segment.text, sourceSearchFrom);
-        const sourceOffset = foundAt >= 0 ? foundAt : sourceSearchFrom;
-        sourceSearchFrom = sourceOffset + segment.text.length;
-        const content = renderTextWithReferences(text, referenceTerms, highlightReferences, underlineRanges, sourceOffset);
+        const sourceOffset = segmentOffsets.get(segment) ?? 0;
+        const content = renderTextWithReferences(text, referenceTerms, highlightReferences, underlineRanges, sourceOffset + segment.text.length - text.length, onLookupVocab, lookupRanges);
         return showFurigana && segment.furigana ? (
           <ruby key={segmentIndex}>{content}<rt className="text-[10px] text-neutral-400">{segment.furigana}</rt></ruby>
         ) : <span key={segmentIndex}>{content}</span>;
       })}
-    </button>
+    </span>
   );
 
   if (showTranslation && passage.sentencesVi?.length) {
@@ -1784,12 +1844,23 @@ function PassageView({
   const total = passage.questions.length;
   const allAnswered = answeredCount >= total;
   const correctCount = passage.questions.filter((q, qi) => answers[qi] === q.correctIndex).length;
-  const vocabMatches = findVocabInPassage(passage);
-  const bunpoMatches = findBunpoInPassage(passage);
-  const referenceTerms: ReferenceTerm[] = [
-    ...vocabMatches.flatMap((v) => getVocabReferenceTerms(v).map((text) => ({ text, kind: "vocab" as const }))),
+  const inlineVocabLookupEnabled = ["N3", "N2", "N1"].includes(passage.level);
+  const vocabMatches = useMemo(() => findVocabInPassage(passage), [passage]);
+  const lookupVocabMatches = useMemo(
+    () => inlineVocabLookupEnabled ? findVocabInPassage(passage, Number.POSITIVE_INFINITY) : vocabMatches,
+    [passage, inlineVocabLookupEnabled, vocabMatches],
+  );
+  const bunpoMatches = useMemo(() => findBunpoInPassage(passage), [passage]);
+  const referenceTerms = useMemo<ReferenceTerm[]>(() => [
+    ...vocabMatches.flatMap((v) => getVocabReferenceTerms(v).map((text) => ({ text, kind: "vocab" as const, vocabId: v.id }))),
     ...bunpoMatches.flatMap(({ grammar }) => extractMatchChunks(grammar.pattern).map((text) => ({ text, kind: "bunpo" as const }))),
-  ];
+  ], [vocabMatches, bunpoMatches]);
+  const lookupRanges = useMemo(() => inlineVocabLookupEnabled
+    ? findVocabLookupRanges(passage.body.map((segment) => segment.text).join(""), lookupVocabMatches.flatMap((v) =>
+      getVocabReferenceTerms(v).map((text) => ({ text, kind: "vocab" as const, vocabId: v.id }))))
+    : [], [inlineVocabLookupEnabled, passage.body, lookupVocabMatches]);
+  const [quickVocab, setQuickVocab] = useState<VocabCard | null>(null);
+  const [quickVocabSaved, setQuickVocabSaved] = useState(false);
   const [referenceTab, setReferenceTab] = useState<"questions" | "references" | "vocabulary" | "grammar">("questions");
   const [floatingNavVisible, setFloatingNavVisible] = useState(false);
   const speechSentences = useMemo(
@@ -1823,9 +1894,23 @@ function PassageView({
   const visibleQuestionTranslations = viewOptions.visibleQuestionTranslations ?? {};
   const hasReferences = vocabMatches.length > 0 || bunpoMatches.length > 0;
   const hasMarkdownTable = findMarkdownPipeTables(passage.body.map((segment) => segment.text).join("")).length > 0;
+  async function openQuickVocab(vocabId: string) {
+    const card = lookupVocabMatches.find((item) => item.id === vocabId);
+    if (!card) return;
+    const map = await loadProgressMap();
+    setQuickVocab(card);
+    setQuickVocabSaved(isFlagged(map[card.id]));
+  }
+
+  async function saveQuickVocabForStudy() {
+    if (!quickVocab) return;
+    const progress = await toggleFlag(quickVocab.id);
+    setQuickVocabSaved(isFlagged(progress));
+  }
 
   useEffect(() => {
     setReferenceTab("questions");
+    setQuickVocab(null);
     setShowWholeLeisurePassage(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [passage.id]);
@@ -2070,6 +2155,9 @@ function PassageView({
       ) : null}
 
       {!isLinkOnly ? <Card className="mt-4 gap-0 rounded-2xl border-neutral-200 p-5 ring-0">
+        {inlineVocabLookupEnabled && lookupRanges.length > 0 ? (
+          <p className="mb-3 text-xs font-medium text-sky-700">Chạm từ màu xanh trong đoạn để xem cách đọc, nghĩa và phát âm.</p>
+        ) : null}
         <div className="rounded-lg bg-neutral-50 p-4 text-sm leading-relaxed text-neutral-700">
           {isAiStory || isLeisureJlpt ? (
             <AiStoryReadingBody
@@ -2078,6 +2166,8 @@ function PassageView({
               showTranslation={showTranslation && !hasMarkdownTable}
               referenceTerms={referenceTerms}
               highlightReferences={highlightReferences}
+              onLookupVocab={inlineVocabLookupEnabled ? (id) => void openQuickVocab(id) : undefined}
+              lookupRanges={lookupRanges}
               activeSentenceIndex={activeSpeechSentence}
               sentenceRange={isLeisureJlpt && !showWholeLeisurePassage ? leisurePageRange : undefined}
               canSpeak={speechAvailable}
@@ -2089,6 +2179,8 @@ function PassageView({
               showFurigana={showFurigana}
               referenceTerms={referenceTerms}
               highlightReferences={highlightReferences}
+              onLookupVocab={inlineVocabLookupEnabled ? (id) => void openQuickVocab(id) : undefined}
+              lookupRanges={lookupRanges}
             />
           ) : (
             <ReadingBody
@@ -2096,6 +2188,8 @@ function PassageView({
               showFurigana={showFurigana}
               referenceTerms={referenceTerms}
               highlightReferences={highlightReferences}
+              onLookupVocab={inlineVocabLookupEnabled ? (id) => void openQuickVocab(id) : undefined}
+              lookupRanges={lookupRanges}
             />
           )}
         </div>
@@ -2104,6 +2198,26 @@ function PassageView({
           <p className="text-sm leading-relaxed text-sky-800">Nội dung bài chưa được cấp quyền hiển thị trong ứng dụng. Bạn có thể mở nguồn để đọc trực tiếp.</p>
         </Card>
       )}
+
+      {quickVocab ? (
+        <Card className="fixed inset-x-3 bottom-20 z-40 mx-auto max-w-xl gap-3 rounded-2xl border-sky-200 bg-sky-50 p-4 shadow-xl ring-0 md:static md:mt-3 md:shadow-sm" aria-live="polite">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-lg font-bold text-neutral-900">{quickVocab.word}</p>
+              {quickVocab.reading ? <p className="mt-0.5 text-sm text-neutral-500">{quickVocab.reading}</p> : null}
+              <p className="mt-1 text-sm leading-relaxed text-neutral-700">{quickVocab.meaningVi || "Chưa có nghĩa tiếng Việt."}</p>
+            </div>
+            <button type="button" onClick={() => speakJapanese(quickVocab.reading || quickVocab.word)} aria-label={`Phát âm ${quickVocab.word}`} title="Nghe phát âm" className="flex size-9 shrink-0 items-center justify-center rounded-full border border-sky-200 bg-white text-sky-700 hover:bg-sky-100"><Volume2 size={17} /></button>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" onClick={() => void saveQuickVocabForStudy()} className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-semibold ${quickVocabSaved ? "border-rose-200 bg-rose-50 text-rose-700" : "border-neutral-200 bg-white text-neutral-700 hover:border-rose-200 hover:text-rose-700"}`}>
+              {quickVocabSaved ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
+              {quickVocabSaved ? "Đã lưu cần học lại" : "Lưu vào mục cần học lại"}
+            </button>
+            <button type="button" onClick={() => setQuickVocab(null)} aria-label="Đóng tra từ" className="inline-flex min-h-9 items-center gap-1 rounded-lg px-3 text-sm text-neutral-500 hover:bg-white"><X size={15} /> Đóng</button>
+          </div>
+        </Card>
+      ) : null}
 
       {showTranslation && (!passage.sentencesVi || hasMarkdownTable) ? (
         <div className="mt-3 rounded-xl bg-amber-50 p-4 text-sm leading-relaxed text-amber-800">
