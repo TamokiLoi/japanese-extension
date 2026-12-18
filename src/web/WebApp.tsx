@@ -38,6 +38,7 @@ const BunpoScreen = lazy(() => import("./screens/BunpoScreen.tsx").then((module)
 const BunpoMapScreen = lazy(() => import("./screens/BunpoMapScreen.tsx").then((module) => ({ default: module.BunpoMapScreen })));
 const QuizScreen = lazy(() => import("./screens/QuizScreen.tsx").then((module) => ({ default: module.QuizScreen })));
 const QuizBookScreen = lazy(() => import("./screens/QuizBookScreen.tsx").then((module) => ({ default: module.QuizBookScreen })));
+const TranslationPracticeScreen = lazy(() => import("./screens/TranslationPracticeScreen.tsx").then((module) => ({ default: module.TranslationPracticeScreen })));
 const JlptQuestionStudyPanel = lazy(() => import("./screens/JlptQuestionStudyScreen.tsx").then((module) => ({ default: module.JlptQuestionStudyScreen })));
 const ReadingScreen = lazy(() => import("./screens/ReadingScreen.tsx").then((module) => ({ default: module.ReadingScreen })));
 const StatsScreen = lazy(() => import("./screens/StatsScreen.tsx").then((module) => ({ default: module.StatsScreen })));
@@ -479,6 +480,8 @@ export function WebApp() {
         onOpenBunpo={(bunpoId, senseId) => go("bunpo", bunpoId, { senseId })}
       />
     );
+  } else if (screen === "translationPractice") {
+    content = <TranslationPracticeScreen targetId={targetId} onOpenSet={(id) => go("translationPractice", id, { linking: false })} />;
   } else if (screen === "quizBook") {
     content = quizBookJlptMode ? (
       <JlptQuestionStudyPanel onBack={() => setQuizBookJlptMode(false)} onBackLabel="Luyện đề" />

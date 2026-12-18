@@ -24,6 +24,7 @@ import {
   Settings,
   Lightbulb,
   FileSearch,
+  Languages,
 } from "lucide-react";
 
 export interface NavItem {
@@ -47,9 +48,7 @@ export const NAV_ITEMS: NavItem[] = [
   { screen: "savedStories", label: "Truyện đã lưu", icon: BookmarkCheck },
   { screen: "listening", label: "Luyện nghe", icon: Headphones },
   { screen: "podcast", label: "Podcast", icon: Podcast },
-  // "translationPractice" deliberately not listed here -- feature is on
-  // hold pending reconsideration (see project-translation-practice-poc
-  // memory), hide the nav entry without removing the screen/routing.
+  { screen: "translationPractice", label: "Luyện dịch", icon: Languages },
   { screen: "examTips", label: "Mẹo làm bài thi", icon: Lightbulb },
   { screen: "quizBook", label: "Luyện đề", icon: GraduationCap },
   { screen: "exams", label: "Đề thi JLPT", icon: ClipboardCheck },
@@ -76,7 +75,7 @@ export interface NavGroup {
 
 export const NAV_GROUPS: NavGroup[] = [
   { screens: ["menu", "search"] },
-  { label: "Học", screens: ["kanji", "vocab", "flashcards", "bunpo", "reading", "listening"] },
+  { label: "Học", screens: ["kanji", "vocab", "flashcards", "bunpo", "reading", "translationPractice", "listening"] },
   { label: "Luyện thi", screens: ["examTips", "quizBook", "exams", "jlptPrediction", "quiz", "matchGame"] },
   { label: "IT Book", screens: ["itBookLessons", "itBookVocab"] },
   { label: "Giải trí", screens: ["news", "aiStories", "savedStories", "podcast"] },
