@@ -11,6 +11,7 @@ import { KANJI_STUDY_SETS } from "../../data/kanjiStudySets.ts";
 import gokakuSections from "../../data/gokaku-n1-sections.json";
 import type { Screen } from "../../popup/screens.ts";
 import { materialTarget, sourceBookLevel } from "../lib/materialLinks.ts";
+import { materialCover } from "../lib/materialCovers.ts";
 
 type Action = { label: string; screen: Screen; target: string };
 type Material = { id: string; searchText: string; title: string; level: string; category: string; count: number; unit: string; actions: Action[] };
@@ -96,10 +97,16 @@ export function MaterialLibraryScreen({ onOpen }: { onOpen: (screen: Screen, tar
       Một số dữ liệu N1 còn cần đối chiếu với sách. Gokaku có trang gốc, kịch bản và đáp án nghe. Audio CD chưa có trong ứng dụng.
     </aside>}
     <p className="text-sm text-muted-foreground">{filtered.length} bộ tài liệu</p>
-    <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{filtered.map(m => <article key={m.id} className="space-y-3 rounded-2xl border border-border bg-card p-4">
-      <div className="text-xs font-semibold text-primary">{m.level} · {m.category}</div><h2 className="font-semibold">{m.title}</h2><p className="text-sm text-muted-foreground">{m.count.toLocaleString("vi-VN")} {m.unit}</p>
-      <div className="flex flex-wrap gap-2">{m.actions.map(a => <button key={a.label} className={chip + " text-primary"} onClick={() => onOpen(a.screen, a.target)}>{a.label} →</button>)}</div>
-    </article>)}</section>
+    <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{filtered.map(m => {
+      const cover = materialCover(m.id);
+      return <article key={m.id} className="flex min-w-0 items-center gap-3 rounded-2xl border border-border bg-card p-4">
+        <div className="min-w-0 flex-1 space-y-3">
+          <div className="text-xs font-semibold text-primary">{m.level} · {m.category}</div><h2 className="break-words font-semibold">{m.title}</h2><p className="text-sm text-muted-foreground">{m.count.toLocaleString("vi-VN")} {m.unit}</p>
+          <div className="flex flex-wrap gap-2">{m.actions.map(a => <button key={a.label} className={chip + " text-primary"} onClick={() => onOpen(a.screen, a.target)}>{a.label} →</button>)}</div>
+        </div>
+        {cover && <img src={cover} alt="" loading="lazy" width={300} height={420} className="aspect-[5/7] w-[68px] shrink-0 rounded-md border border-border object-contain shadow-sm sm:w-[76px]" />}
+      </article>;
+    })}</section>
     {!filtered.length && <p>Không tìm thấy tài liệu phù hợp.</p>}
   </main>;
 }
