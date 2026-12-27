@@ -1,3 +1,4 @@
+import { parseMaterialTarget, sourceBookLevel } from "../lib/materialLinks.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { VocabPartOfSpeechTag } from "../../components/vocabpartofspeechtag.tsx";
 import { VocabVerbMetadata } from "../../components/vocabverbmetadata.tsx";
@@ -11,6 +12,7 @@ import { VOCAB_MASTERY_DIRECTIONS, VOCAB_MODE_LABELS, VOCAB_MODE_SHORT_LABELS } 
 import {
   ALL_VOCAB,
   getVocabExamples,
+  getTetteiN1Meaning,
   getVocabMnemonic,
   AVAILABLE_SOURCES,
   AVAILABLE_LEVELS,
@@ -269,7 +271,14 @@ export function VocabScreen({
       // two jump links clicked in quick succession) could resolve after a
       // newer one and clobber the ref with its stale base filter.
       let nextBase: typeof baseFilterRef.current = null;
-      if (jumpToId) {
+      const material = parseMaterialTarget(jumpToId);
+      if (material?.kind === "vocab") {
+        const source = AVAILABLE_SOURCES.find(s => s === material.source);
+        if (source) {
+          s = { ...s, selectedSources: [source], selectedLevels: sourceBookLevel(material.source) === material.level ? [...AVAILABLE_LEVELS] : [material.level as VocabViewerState["selectedLevels"][number]], progressFilter: "all", index: 0, viewMode: "grid" };
+        }
+        l = await getFilteredList(s);
+      } else if (jumpToId) {
         const jumpTarget = ALL_VOCAB.find((v) => v.id === jumpToId || v.word === jumpToId);
         const jumpTargetId = jumpTarget?.id ?? jumpToId;
         const jumped = resolveJumpState(s, jumpTargetId);
@@ -468,7 +477,9 @@ export function VocabScreen({
     const kanjiId = kanjiIdForChar(character);
     return kanjiId ? [{ character, kanjiId }] : [];
   });
-  const displayedMeaning = selectedReadingVariant?.meaningVi || contentCard?.meaningVi || (selectedReading === v?.reading ? v?.meaningVi : "Chưa có nghĩa cho cách đọc này.") || "—";
+  const sourceMeaning = state.selectedSources.length === 1 && state.selectedSources[0] === "tettei-n1"
+    ? getTetteiN1Meaning(displayedCard.word, selectedReading || displayedCard.reading) : undefined;
+  const displayedMeaning = sourceMeaning || selectedReadingVariant?.meaningVi || contentCard?.meaningVi || (selectedReading === v?.reading ? v?.meaningVi : "Chưa có nghĩa cho cách đọc này.") || "—";
   const displayedEnglish = selectedReadingVariant?.jmdictEnglish ?? contentCard?.english ?? displayedCard?.english;
   const vocabExamples = selectedReadingVariant?.examples ?? (contentCard ? getVocabExamples(contentCard) : []);
   const readingContextId = currentListCard && selectedReading

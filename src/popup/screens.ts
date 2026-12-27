@@ -1,4 +1,5 @@
 export type Screen =
+  | "materials"
   | "menu"
   | "kanji"
   | "vocab"
@@ -31,6 +32,7 @@ export type Screen =
   | "settings";
 
 export const VALID_SCREENS: Screen[] = [
+  "materials",
   "menu",
   "kanji",
   "vocab",

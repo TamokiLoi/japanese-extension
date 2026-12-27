@@ -1,3 +1,4 @@
+import { parseMaterialTarget } from "../lib/materialLinks.ts";
 import { useEffect, useState } from "react";
 import { Shuffle, Undo2, ChevronLeft, ChevronRight, RotateCcw, BookOpenText } from "lucide-react";
 import type { QuizBookQuestion } from "../../types/quizBook.ts";
@@ -9,6 +10,7 @@ import {
   AVAILABLE_GROUPS,
   GROUP_LABELS,
   BOOK_GROUP,
+  AVAILABLE_BOOKS,
   booksInGroup,
   CATEGORY_LABELS,
   BOOK_LABELS,
@@ -45,6 +47,7 @@ import { QuestionPalette, type PaletteStatus } from "../components/QuestionPalet
 import { LoadingScreen } from "../components/LoadingScreen.tsx";
 import { useConfirm } from "../components/ConfirmDialog.tsx";
 import { useFloatingNav } from "../WebAppShell.tsx";
+import { GokakuN1Study } from "./GokakuN1Study.tsx";
 
 function furiganaText(text: string, segments: ReadingBodySegment[] | null | undefined, visible: boolean, underline?: string) {
   const alignedSegments = alignTextSegmentsToLineBreaks(segments, text);
@@ -83,14 +86,26 @@ function quizBookOptionUnderline(q: QuizBookQuestion, option: string): string | 
     .sort((a, b) => b.length - a.length)[0];
 }
 
-export function QuizBookScreen({
+export function QuizBookScreen(props: {
+  targetId?: string;
+  onCurrentItemChange?: (id: string | undefined) => void;
+  onOpenJlptPractice?: () => void;
+  onOpenGokaku?: () => void;
+} = {}) {
+  if (props.targetId === "lib~quiz~gokaku-n1~N1") return <GokakuN1Study />;
+  return <QuizBookScreenCore {...props} />;
+}
+
+function QuizBookScreenCore({
   targetId,
   onCurrentItemChange,
   onOpenJlptPractice,
+  onOpenGokaku,
 }: {
   targetId?: string;
   onCurrentItemChange?: (id: string | undefined) => void;
   onOpenJlptPractice?: () => void;
+  onOpenGokaku?: () => void;
 } = {}) {
   const [state, setState] = useState<QuizBookViewerState | null>(null);
   const [error, setError] = useState<string | undefined>(undefined);
@@ -112,7 +127,11 @@ export function QuizBookScreen({
     let cancelled = false;
     (async () => {
       let s = await loadViewerState();
-      const target = targetId ? findQuizBookById(targetId) : undefined;
+      const material = parseMaterialTarget(targetId);
+      if (material?.kind === "quiz" && AVAILABLE_BOOKS.includes(material.source) && BOOK_GROUP[material.source]) {
+        s = { ...s, selectedGroup: BOOK_GROUP[material.source], selectedBooks: [material.source], selectedCategories: [...AVAILABLE_CATEGORIES], currentQuestionId: null, sessionIds: null, sessionIndex: 0, listStatusFilter: "all" };
+      }
+      const target = !material && targetId ? findQuizBookById(targetId) : undefined;
       if (target) {
         // Cross-linked in from another screen (e.g. a Vocab/Bunpo reference)
         // rather than a "Bắt đầu" session -- page through the rest of the
@@ -160,6 +179,7 @@ export function QuizBookScreen({
       progressMap={progressMap}
       onProgressChange={refreshProgressMap}
       onOpenJlptPractice={onOpenJlptPractice}
+      onOpenGokaku={onOpenGokaku}
     />
   );
 }
@@ -172,6 +192,7 @@ function ListView({
   progressMap,
   onProgressChange,
   onOpenJlptPractice,
+  onOpenGokaku,
 }: {
   state: QuizBookViewerState;
   mutate: (partial: Partial<QuizBookViewerState>) => Promise<void>;
@@ -180,6 +201,7 @@ function ListView({
   progressMap: ProgressMap;
   onProgressChange: () => Promise<void>;
   onOpenJlptPractice?: () => void;
+  onOpenGokaku?: () => void;
 }) {
   const confirm = useConfirm();
   const [filterOpen, setFilterOpen] = useState(false);
@@ -250,6 +272,7 @@ function ListView({
   return (
     <div className="mx-auto max-w-6xl px-2.5 py-2 md:px-8 md:py-6">
       <PageHeader title="Luyện đề" subtitle={`${filtered.length} câu`} icon={{ img: "icon-review.png", bg: "#ffe4e6" }} />
+      {onOpenGokaku && <button type="button" onClick={onOpenGokaku} className="my-3 rounded-xl border border-border px-4 py-2 text-sm font-medium text-primary">Gokaku Dekiru N1 · Mở bài luyện theo trang →</button>}
 
       {onOpenJlptPractice ? (
         <button

@@ -1,3 +1,4 @@
+import { parseMaterialTarget, sourceBookLevel } from "../lib/materialLinks.ts";
 import { Fragment, useEffect, useState } from "react";
 import { Flag, CheckCircle2, ChevronLeft, ChevronRight, BookOpenText, GraduationCap, Info, X, MessageSquarePlus, GitBranch } from "lucide-react";
 import type { BunpoBook, BunpoBookLesson, BunpoGrammarPoint, BunpoRelatedKind, BunpoSense, BunpoSource } from "../../types/bunpo.ts";
@@ -151,7 +152,12 @@ export function BunpoScreen({
     let cancelled = false;
     (async () => {
       let s = await loadViewerState();
-      const targetReference = targetId ? resolveBunpoReference(targetId, targetSenseId) : undefined;
+      const material = parseMaterialTarget(targetId);
+      if (material?.kind === "bunpo") {
+        const source = AVAILABLE_SOURCES.find(s => s === material.source);
+        if (source) s = { ...s, selectedSources: [source], selectedLevels: sourceBookLevel(material.source) === material.level ? [...AVAILABLE_LEVELS] : [material.level as BunpoViewerState["selectedLevels"][number]], selectedChapters: [...AVAILABLE_CHAPTERS], tryN3Chapter: null, currentGrammarId: null, currentSenseId: null, listSearchQuery: "", progressFilter: "all" };
+      }
+      const targetReference = !material && targetId ? resolveBunpoReference(targetId, targetSenseId) : undefined;
       const targetGrammar = targetReference
         ? findBunpoById(targetReference.grammarId)
         : targetId

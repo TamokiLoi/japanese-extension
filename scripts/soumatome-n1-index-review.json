@@ -1,0 +1,1028 @@
+{
+  "source": "assets/N1/Nihongo Sou Matome N1 - Kanji.pdf",
+  "method": "Visual review of rendered PDF pages and OCR. PDF pages are zero-based. Pixel coordinates are approximate at 2x PDF scale. Lesson-headword entries identify primary vocabulary words, with the target at the start. Original index references are retained as unverified provenance. Additional visual checks corrected the index glyph 峰 (previously misread as 蜂), and verified the geography supplement and 霞ヶ浦 reference.",
+  "entries": [
+    {
+      "id": "kanji-王",
+      "indexPage": 140,
+      "previousIndexReferencePages": [
+        122
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-匹",
+      "indexPage": 140,
+      "previousIndexReferencePages": [
+        18
+      ],
+      "sourcePage": 116,
+      "targetWeek": 7,
+      "rowText": "匹 / ひき",
+      "approxPixelXY": [
+        189,
+        1118
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-主",
+      "indexPage": 141,
+      "previousIndexReferencePages": [
+        18
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-丘",
+      "indexPage": 141,
+      "previousIndexReferencePages": [
+        138
+      ],
+      "sourcePage": 138,
+      "targetWeek": 8,
+      "rowText": "丘 / 砂丘 / 丘陵",
+      "approxPixelXY": [
+        150,
+        1380
+      ],
+      "evidenceType": "weekly-supplement-column",
+      "section": "weekly-supplement"
+    },
+    {
+      "id": "kanji-玄",
+      "indexPage": 141,
+      "previousIndexReferencePages": [
+        66
+      ],
+      "sourcePage": 66,
+      "targetWeek": 4,
+      "rowText": "玄人",
+      "approxPixelXY": [
+        155,
+        993
+      ],
+      "evidenceType": "lesson-headword",
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-左",
+      "indexPage": 141,
+      "previousIndexReferencePages": [
+        122
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-氷",
+      "indexPage": 141,
+      "previousIndexReferencePages": [
+        109
+      ],
+      "sourcePage": 109,
+      "targetWeek": 7,
+      "rowText": "氷 / 氷山 / 氷河",
+      "approxPixelXY": [
+        95,
+        100
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 1
+    },
+    {
+      "id": "kanji-布",
+      "indexPage": 141,
+      "previousIndexReferencePages": [
+        62
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-礼",
+      "indexPage": 142,
+      "previousIndexReferencePages": [
+        18
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-衣",
+      "indexPage": 142,
+      "previousIndexReferencePages": [
+        68
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-会",
+      "indexPage": 142,
+      "previousIndexReferencePages": [
+        114
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-耳",
+      "indexPage": 142,
+      "previousIndexReferencePages": [
+        112
+      ],
+      "sourcePage": 98,
+      "rowText": "耳を疑う",
+      "approxPixelXY": [
+        205,
+        1147
+      ],
+      "evidenceType": "expression-or-compound",
+      "reason": "The glyph occurs in a main phrase or compound but is not an independently identified target glyph. No assignment made."
+    },
+    {
+      "id": "kanji-旬",
+      "indexPage": 142,
+      "previousIndexReferencePages": [
+        63
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-米",
+      "indexPage": 143,
+      "previousIndexReferencePages": [
+        32
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-朴",
+      "indexPage": 143,
+      "previousIndexReferencePages": [
+        109
+      ],
+      "sourcePage": 109,
+      "targetWeek": 7,
+      "rowText": "朴 / 素朴な",
+      "approxPixelXY": [
+        95,
+        460
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 1
+    },
+    {
+      "id": "kanji-我",
+      "indexPage": 143,
+      "previousIndexReferencePages": [
+        20
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-肝",
+      "indexPage": 143,
+      "previousIndexReferencePages": [
+        15
+      ],
+      "sourcePage": 15,
+      "targetWeek": 1,
+      "rowText": "肝 / 肝心の",
+      "approxPixelXY": [
+        153,
+        207
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 2
+    },
+    {
+      "id": "kanji-汽",
+      "indexPage": 143,
+      "previousIndexReferencePages": [
+        86
+      ],
+      "sourcePage": 86,
+      "targetWeek": 5,
+      "rowText": "汽車",
+      "approxPixelXY": [
+        254,
+        1045
+      ],
+      "evidenceType": "lesson-headword",
+      "targetDay": 6
+    },
+    {
+      "id": "kanji-体",
+      "indexPage": 144,
+      "previousIndexReferencePages": [
+        16
+      ],
+      "sourcePage": 62,
+      "targetWeek": 4,
+      "rowText": "体 / 世間体",
+      "approxPixelXY": [
+        164,
+        1138
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 2
+    },
+    {
+      "id": "kanji-岳",
+      "indexPage": 145,
+      "previousIndexReferencePages": [
+        138
+      ],
+      "sourcePage": 138,
+      "evidenceType": "weekly-supplement-column",
+      "reason": "Visually verified in the Japan geography supplement on PDF page 138.",
+      "targetWeek": 8,
+      "section": "weekly-supplement",
+      "rowText": "岳 / ○○岳 / 山岳"
+    },
+    {
+      "id": "kanji-枠",
+      "indexPage": 146,
+      "previousIndexReferencePages": [
+        21
+      ],
+      "sourcePage": 21,
+      "targetWeek": 1,
+      "rowText": "枠 / 枠組み",
+      "approxPixelXY": [
+        204,
+        329
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-的",
+      "indexPage": 146,
+      "previousIndexReferencePages": [
+        98
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-免",
+      "indexPage": 146,
+      "previousIndexReferencePages": [
+        119
+      ],
+      "sourcePage": 119,
+      "targetWeek": 7,
+      "rowText": "免税品",
+      "approxPixelXY": [
+        113,
+        260
+      ],
+      "evidenceType": "lesson-headword",
+      "targetDay": 6
+    },
+    {
+      "id": "kanji-看",
+      "indexPage": 147,
+      "previousIndexReferencePages": [
+        114
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-室",
+      "indexPage": 147,
+      "previousIndexReferencePages": [
+        114
+      ],
+      "sourcePage": 114,
+      "targetWeek": 7,
+      "rowText": "室 / 会議室 / 休憩室",
+      "approxPixelXY": [
+        190,
+        580
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-点",
+      "indexPage": 148,
+      "previousIndexReferencePages": [
+        16
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-律",
+      "indexPage": 148,
+      "previousIndexReferencePages": [
+        68
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-華",
+      "indexPage": 148,
+      "previousIndexReferencePages": [
+        49
+      ],
+      "sourcePage": 49,
+      "targetWeek": 3,
+      "rowText": "華々しい",
+      "approxPixelXY": [
+        155,
+        482
+      ],
+      "evidenceType": "lesson-headword",
+      "targetDay": 3
+    },
+    {
+      "id": "kanji-座",
+      "indexPage": 149,
+      "previousIndexReferencePages": [
+        34
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-除",
+      "indexPage": 149,
+      "previousIndexReferencePages": [
+        114
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-容",
+      "indexPage": 150,
+      "previousIndexReferencePages": [
+        133
+      ],
+      "sourcePage": 100,
+      "rowText": "寛容な",
+      "approxPixelXY": [
+        163,
+        750
+      ],
+      "evidenceType": "expression-or-compound",
+      "reason": "The glyph occurs in a main phrase or compound but is not an independently identified target glyph. No assignment made."
+    },
+    {
+      "id": "kanji-通",
+      "indexPage": 150,
+      "previousIndexReferencePages": [
+        18
+      ],
+      "sourcePage": 116,
+      "targetWeek": 7,
+      "rowText": "通 / つう",
+      "approxPixelXY": [
+        189,
+        600
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-馬",
+      "indexPage": 150,
+      "previousIndexReferencePages": [
+        69
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-病",
+      "indexPage": 150,
+      "previousIndexReferencePages": [
+        32
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-浜",
+      "indexPage": 150,
+      "previousIndexReferencePages": [
+        64
+      ],
+      "sourcePage": 64,
+      "targetWeek": 4,
+      "rowText": "浜辺",
+      "approxPixelXY": [
+        160,
+        565
+      ],
+      "evidenceType": "lesson-headword",
+      "targetDay": 3
+    },
+    {
+      "id": "kanji-峰",
+      "indexPage": 150,
+      "previousIndexReferencePages": [
+        138
+      ],
+      "sourcePage": 138,
+      "evidenceType": "weekly-supplement-column",
+      "reason": "Visually verified in the Japan geography supplement on PDF page 138. The index glyph is 峰, not 蜂.",
+      "targetWeek": 8,
+      "section": "weekly-supplement",
+      "rowText": "峰 / 峰"
+    },
+    {
+      "id": "kanji-勘",
+      "indexPage": 150,
+      "previousIndexReferencePages": [
+        62
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-採",
+      "indexPage": 151,
+      "previousIndexReferencePages": [
+        15
+      ],
+      "sourcePage": 16,
+      "targetWeek": 1,
+      "rowText": "採 / 採用",
+      "approxPixelXY": [
+        230,
+        1205
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 3
+    },
+    {
+      "id": "kanji-啓",
+      "indexPage": 151,
+      "previousIndexReferencePages": [
+        99
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-現",
+      "indexPage": 151,
+      "previousIndexReferencePages": [
+        77
+      ],
+      "sourcePage": 77,
+      "targetWeek": 5,
+      "rowText": "現 / 現す",
+      "approxPixelXY": [
+        177,
+        293
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 1
+    },
+    {
+      "id": "kanji-祭",
+      "indexPage": 151,
+      "previousIndexReferencePages": [
+        103
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-釈",
+      "indexPage": 151,
+      "previousIndexReferencePages": [
+        133
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-商",
+      "indexPage": 151,
+      "previousIndexReferencePages": [
+        114
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-酔",
+      "indexPage": 151,
+      "previousIndexReferencePages": [
+        20,
+        21
+      ],
+      "sourcePage": 21,
+      "targetWeek": 1,
+      "rowText": "酔 / 麻酔",
+      "approxPixelXY": [
+        170,
+        260
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-据",
+      "indexPage": 151,
+      "previousIndexReferencePages": [
+        21
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-接",
+      "indexPage": 151,
+      "previousIndexReferencePages": [
+        98
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-船",
+      "indexPage": 151,
+      "previousIndexReferencePages": [
+        114
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-添",
+      "indexPage": 152,
+      "previousIndexReferencePages": [
+        38
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-盗",
+      "indexPage": 152,
+      "previousIndexReferencePages": [
+        98
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-動",
+      "indexPage": 152,
+      "previousIndexReferencePages": [
+        133
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-軟",
+      "indexPage": 152,
+      "previousIndexReferencePages": [
+        114
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-猟",
+      "indexPage": 152,
+      "previousIndexReferencePages": [
+        100
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-紫",
+      "indexPage": 153,
+      "previousIndexReferencePages": [
+        90
+      ],
+      "sourcePage": 101,
+      "targetWeek": 6,
+      "rowText": "紫外線",
+      "approxPixelXY": [
+        113,
+        260
+      ],
+      "evidenceType": "lesson-headword",
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-暑",
+      "indexPage": 153,
+      "previousIndexReferencePages": [
+        101
+      ],
+      "sourcePage": 76,
+      "targetWeek": 5,
+      "rowText": "暑 / 暑い日",
+      "approxPixelXY": [
+        218,
+        975
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 1
+    },
+    {
+      "id": "kanji-晶",
+      "indexPage": 153,
+      "previousIndexReferencePages": [
+        76
+      ],
+      "sourcePage": 22,
+      "targetWeek": 1,
+      "rowText": "晶 / 結晶 / 水晶",
+      "approxPixelXY": [
+        215,
+        860
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 6
+    },
+    {
+      "id": "kanji-貯",
+      "indexPage": 153,
+      "previousIndexReferencePages": [
+        22
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-棟",
+      "indexPage": 153,
+      "previousIndexReferencePages": [
+        19
+      ],
+      "sourcePage": 32,
+      "targetWeek": 2,
+      "rowText": "棟 / 病棟",
+      "approxPixelXY": [
+        190,
+        780
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 3
+    },
+    {
+      "id": "kanji-鈍",
+      "indexPage": 153,
+      "previousIndexReferencePages": [
+        32
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-頑",
+      "indexPage": 154,
+      "previousIndexReferencePages": [
+        100
+      ],
+      "sourcePage": 100,
+      "targetWeek": 6,
+      "rowText": "頑固な",
+      "approxPixelXY": [
+        158,
+        710
+      ],
+      "evidenceType": "lesson-headword",
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-傑",
+      "indexPage": 154,
+      "previousIndexReferencePages": [
+        100
+      ],
+      "sourcePage": 100,
+      "targetWeek": 6,
+      "rowText": "傑作",
+      "approxPixelXY": [
+        158,
+        1508
+      ],
+      "evidenceType": "lesson-headword",
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-搬",
+      "indexPage": 155,
+      "previousIndexReferencePages": [
+        100
+      ],
+      "sourcePage": 18,
+      "targetWeek": 1,
+      "rowText": "搬 / 運搬",
+      "approxPixelXY": [
+        220,
+        1527
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-電",
+      "indexPage": 155,
+      "previousIndexReferencePages": [
+        18
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-催",
+      "indexPage": 155,
+      "previousIndexReferencePages": [
+        90
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-辞",
+      "indexPage": 155,
+      "previousIndexReferencePages": [
+        17
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-節",
+      "indexPage": 155,
+      "previousIndexReferencePages": [
+        108
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-腹",
+      "indexPage": 155,
+      "previousIndexReferencePages": [
+        131
+      ],
+      "sourcePage": 98,
+      "rowText": "腹に据えかねる",
+      "approxPixelXY": [
+        220,
+        1188
+      ],
+      "evidenceType": "expression-or-compound",
+      "reason": "The glyph occurs in a main phrase or compound but is not an independently identified target glyph. No assignment made."
+    },
+    {
+      "id": "kanji-読",
+      "indexPage": 156,
+      "previousIndexReferencePages": [
+        112
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-膜",
+      "indexPage": 156,
+      "previousIndexReferencePages": [
+        36
+      ],
+      "sourcePage": 36,
+      "targetWeek": 2,
+      "rowText": "膜 / 角膜",
+      "approxPixelXY": [
+        200,
+        910
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-綿",
+      "indexPage": 156,
+      "previousIndexReferencePages": [
+        66
+      ],
+      "sourcePage": 66,
+      "rowText": "木綿",
+      "approxPixelXY": [
+        162,
+        1395
+      ],
+      "evidenceType": "expression-or-compound",
+      "reason": "The glyph occurs in a main phrase or compound but is not an independently identified target glyph. No assignment made."
+    },
+    {
+      "id": "kanji-積",
+      "indexPage": 157,
+      "previousIndexReferencePages": [
+        19
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-線",
+      "indexPage": 157,
+      "previousIndexReferencePages": [
+        22
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-誕",
+      "indexPage": 157,
+      "previousIndexReferencePages": [
+        34
+      ],
+      "sourcePage": 34,
+      "targetWeek": 2,
+      "rowText": "誕 / 誕生",
+      "approxPixelXY": [
+        190,
+        1238
+      ],
+      "evidenceType": "lesson-column",
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-範",
+      "indexPage": 157,
+      "previousIndexReferencePages": [
+        112
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-賢",
+      "indexPage": 157,
+      "previousIndexReferencePages": [
+        100
+      ],
+      "sourcePage": 100,
+      "targetWeek": 6,
+      "rowText": "賢い",
+      "approxPixelXY": [
+        636,
+        870
+      ],
+      "evidenceType": "lesson-headword",
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-親",
+      "indexPage": 157,
+      "previousIndexReferencePages": [
+        108
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-濁",
+      "indexPage": 157,
+      "previousIndexReferencePages": [
+        101
+      ],
+      "sourcePage": 101,
+      "targetWeek": 6,
+      "rowText": "濁音",
+      "approxPixelXY": [
+        600,
+        302
+      ],
+      "evidenceType": "lesson-headword",
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-濃",
+      "indexPage": 157,
+      "previousIndexReferencePages": [
+        100
+      ],
+      "sourcePage": 100,
+      "targetWeek": 6,
+      "rowText": "濃厚な",
+      "approxPixelXY": [
+        636,
+        820
+      ],
+      "evidenceType": "lesson-headword",
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-擬",
+      "indexPage": 158,
+      "previousIndexReferencePages": [
+        63
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-霞",
+      "indexPage": 158,
+      "previousIndexReferencePages": [
+        12
+      ],
+      "sourcePage": 12,
+      "evidenceType": "expression-or-compound",
+      "reason": "Index lists 霞ヶ浦 on page 12; the lesson glyph in the table is 浦, so this is an occurrence only.",
+      "rowText": "霞ヶ浦"
+    },
+    {
+      "id": "kanji-擦",
+      "indexPage": 158,
+      "previousIndexReferencePages": [
+        20
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-題",
+      "indexPage": 158,
+      "previousIndexReferencePages": [
+        112
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    },
+    {
+      "id": "kanji-臓",
+      "indexPage": 158,
+      "previousIndexReferencePages": [
+        15
+      ],
+      "sourcePage": null,
+      "evidenceType": "unconfirmed",
+      "reason": "Indexed occurrence does not establish an independently taught target glyph; no qualifying lesson row verified."
+    }
+  ]
+}

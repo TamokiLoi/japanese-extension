@@ -1,3 +1,4 @@
+import { parseMaterialTarget } from "../lib/materialLinks.ts";
 import { useEffect, useState } from "react";
 import { Headphones, ChevronLeft, ChevronRight, Info, BookOpenText, RotateCcw, Undo2, X } from "lucide-react";
 import {
@@ -162,12 +163,21 @@ export function ListeningScreen({
   jumpToId?: string;
   onCurrentItemChange?: (id: string | undefined) => void;
 } = {}) {
-  const [currentId, setCurrentId] = useState<string | null>(jumpToId ?? null);
+  const material = parseMaterialTarget(jumpToId);
+  const [currentId, setCurrentId] = useState<string | null>(material ? null : jumpToId ?? null);
   const [state, setState] = useState<ListeningViewerState | null>(null);
 
   useEffect(() => {
-    loadViewerState().then(setState);
-  }, []);
+    let cancelled = false;
+    loadViewerState().then(s => {
+      const target = parseMaterialTarget(jumpToId);
+      if (target?.kind === "listening" && AVAILABLE_BOOKS.includes(target.source)) {
+        s = { ...s, selectedBooks: [target.source], selectedTaskTypes: [...AVAILABLE_TASK_TYPES] };
+      }
+      if (!cancelled) setState(s);
+    });
+    return () => { cancelled = true; };
+  }, [jumpToId]);
 
   useEffect(() => {
     onCurrentItemChange?.(currentId ?? undefined);
@@ -176,7 +186,7 @@ export function ListeningScreen({
   const current = currentId ? findListeningById(currentId) : undefined;
   // Sequencing Trước/Tiếp through the same filtered set the user was
   // browsing in the list, same reasoning as ReadingScreen.tsx/BunpoScreen.tsx.
-  const filtered = state ? getFilteredList(state) : [];
+  const filtered = state ? getFilteredList(state).filter(q => !material || q.level === material.level) : [];
 
   if (current) {
     return (

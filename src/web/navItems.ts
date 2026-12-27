@@ -38,6 +38,7 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { screen: "menu", label: "Trang chủ", icon: Home },
   { screen: "search", label: "Tra cứu", icon: Search },
+  { screen: "materials", label: "Thư viện tài liệu", icon: Library },
   { screen: "kanji", label: "Kanji", icon: BookMarked },
   { screen: "vocab", label: "Từ vựng", icon: Library },
   { screen: "flashcards", label: "Flashcard", icon: Layers },
@@ -75,7 +76,7 @@ export interface NavGroup {
 
 export const NAV_GROUPS: NavGroup[] = [
   { screens: ["menu", "search"] },
-  { label: "Học", screens: ["kanji", "vocab", "flashcards", "bunpo", "reading", "translationPractice", "listening"] },
+  { label: "Học", screens: ["materials", "kanji", "vocab", "flashcards", "bunpo", "reading", "translationPractice", "listening"] },
   { label: "Luyện thi", screens: ["examTips", "quizBook", "exams", "jlptPrediction", "quiz", "matchGame"] },
   { label: "IT Book", screens: ["itBookLessons", "itBookVocab"] },
   { label: "Giải trí", screens: ["news", "aiStories", "savedStories", "podcast"] },

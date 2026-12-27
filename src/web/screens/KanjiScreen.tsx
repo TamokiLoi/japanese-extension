@@ -1,3 +1,4 @@
+import { parseMaterialTarget } from "../lib/materialLinks.ts";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Grid2x2, Layers, Flag, CheckCircle2, Clock, ChevronLeft, ChevronRight, Shuffle, Network, BookOpen } from "lucide-react";
 import type { Kanji } from "../../types/kanji.ts";
@@ -206,7 +207,12 @@ export function KanjiScreen({
       // Only committed to the ref after the `cancelled` check below, so a
       // slower already-superseded jump can't clobber a newer one's base.
       let nextBase: typeof baseFilterRef.current = null;
-      if (jumpToId) {
+      const material = parseMaterialTarget(jumpToId);
+      if (material?.kind === "kanji") {
+        activeStudySetId = isKanjiStudySetId(material.source) ? material.source : null;
+        s = { ...s, selectedLevels: [material.level as KanjiViewerState["selectedLevels"][number]], progressFilter: "all", index: 0, viewMode: "grid", randomOrder: false };
+        l = await getFilteredList(s, activeStudySetId);
+      } else if (jumpToId) {
         const jumpTargetId = ALL_KANJI.find((k) => k.id === jumpToId || k.character === jumpToId)?.id ?? jumpToId;
         const jumped = resolveJumpState(s, jumpTargetId);
         if (jumped) {

@@ -1,0 +1,118 @@
+{
+  "source": "assets/N1/Nihongo Sou Matome N1 - Kanji.pdf",
+  "method": "Additional visual verification of rendered source pages. PDF page indices are zero-based. Lesson headwords occur as primary entries; isolated glyphs are in the lesson glyph column.",
+  "entries": [
+    {
+      "id": "kanji-肪",
+      "sourcePage": 131,
+      "evidenceType": "lesson-column",
+      "rowText": "肪 / 脂肪",
+      "targetWeek": 8,
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-筋",
+      "sourcePage": 131,
+      "evidenceType": "lesson-column",
+      "rowText": "筋 / 筋肉 / 腹筋",
+      "targetWeek": 8,
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-械",
+      "sourcePage": 19,
+      "evidenceType": "lesson-column",
+      "rowText": "械 / 機械",
+      "targetWeek": 1,
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-慢",
+      "sourcePage": 20,
+      "evidenceType": "lesson-column",
+      "rowText": "慢 / 自慢",
+      "targetWeek": 1,
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-邦",
+      "sourcePage": 127,
+      "evidenceType": "lesson-column",
+      "rowText": "邦 / 邦人 / 邦楽",
+      "targetWeek": 8,
+      "targetDay": 2
+    },
+    {
+      "id": "kanji-核",
+      "sourcePage": 127,
+      "evidenceType": "lesson-column",
+      "rowText": "核 / 核兵器 / 核実験",
+      "targetWeek": 8,
+      "targetDay": 2
+    },
+    {
+      "id": "kanji-併",
+      "sourcePage": 128,
+      "evidenceType": "lesson-column",
+      "rowText": "併 / 併合",
+      "targetWeek": 8,
+      "targetDay": 3
+    },
+    {
+      "id": "kanji-好",
+      "sourcePage": 129,
+      "evidenceType": "lesson-headword",
+      "rowText": "好況",
+      "targetWeek": 8,
+      "targetDay": 3
+    },
+    {
+      "id": "kanji-倒",
+      "sourcePage": 129,
+      "evidenceType": "lesson-headword",
+      "rowText": "倒産",
+      "targetWeek": 8,
+      "targetDay": 3
+    },
+    {
+      "id": "kanji-患",
+      "sourcePage": 130,
+      "evidenceType": "lesson-column",
+      "rowText": "患 / 患者",
+      "targetWeek": 8,
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-託",
+      "sourcePage": 131,
+      "evidenceType": "lesson-column",
+      "rowText": "託 / 委託",
+      "targetWeek": 8,
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-寿",
+      "sourcePage": 131,
+      "evidenceType": "lesson-column",
+      "rowText": "寿 / 寿命",
+      "targetWeek": 8,
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-催",
+      "sourcePage": 51,
+      "evidenceType": "lesson-headword",
+      "rowText": "催す",
+      "targetWeek": 3,
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-釈",
+      "sourcePage": 32,
+      "evidenceType": "lesson-column",
+      "rowText": "釈 / 解釈 / 釈明",
+      "targetWeek": 2,
+      "targetDay": 3
+    }
+  ]
+}

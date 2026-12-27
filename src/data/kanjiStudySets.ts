@@ -1,3 +1,4 @@
+import soumatomeN1Index from "./soumatome-n1-kanji-index.json";
 /** Unique kanji from the Japanese Somatome sheet, in first-occurrence row order. */
 export const FPT_SOMATOME_334 = [
   "駐", "無", "満", "向", "禁", "関", "係", "断", "困", "消", "防", "救", "警", "察", "故", "伝",
@@ -48,10 +49,32 @@ export const FPT_SOMATOME_MNEMONICS = {
   難: "Hình dung một con chim 隹 mắc giữa bụi rậm, loay hoay mãi mới thoát ra — thật KHÓ KHĂN.",
 } as const satisfies Partial<Record<FptSomatomeKanjiCharacter, string>>;
 
+function soumatomeWeekIds(week: number) {
+  return soumatomeN1Index.entries.filter(entry => "week" in entry && entry.week === week).map(entry => entry.id);
+}
+
 export const KANJI_STUDY_SETS = {
   "FPT-Soumatome-334": {
+    level: "N3",
     label: "FPT-Soumatome-334",
     ids: getFptStudySetIds(FPT_SOMATOME_334),
+  },
+  "Soumatome-N1-index": {
+    level: "N1",
+    label: "Sou Matome N1 · Kanji (OCR một phần)",
+    ids: soumatomeN1Index.entries.map((entry) => entry.id),
+  },
+  "Soumatome-N1-week1": { level: "N1", label: "Sou Matome N1 · Tuần 1 (OCR)", ids: soumatomeWeekIds(1) },
+  "Soumatome-N1-week2": { level: "N1", label: "Sou Matome N1 · Tuần 2 (OCR)", ids: soumatomeWeekIds(2) },
+  "Soumatome-N1-week3": { level: "N1", label: "Sou Matome N1 · Tuần 3 (OCR)", ids: soumatomeWeekIds(3) },
+  "Soumatome-N1-week4": { level: "N1", label: "Sou Matome N1 · Tuần 4 (OCR)", ids: soumatomeWeekIds(4) },
+  "Soumatome-N1-week5": { level: "N1", label: "Sou Matome N1 · Tuần 5 (OCR)", ids: soumatomeWeekIds(5) },
+  "Soumatome-N1-week6": { level: "N1", label: "Sou Matome N1 · Tuần 6 (OCR)", ids: soumatomeWeekIds(6) },
+  "Soumatome-N1-week7": { level: "N1", label: "Sou Matome N1 · Tuần 7 (OCR)", ids: soumatomeWeekIds(7) },
+  "Soumatome-N1-week8": { level: "N1", label: "Sou Matome N1 · Tuần 8 (OCR)", ids: soumatomeWeekIds(8) },
+  "Soumatome-N1-unassigned": {
+    level: "N1", label: "Sou Matome N1 · Chưa xác định tuần",
+    ids: soumatomeN1Index.entries.filter(entry => !("week" in entry)).map(entry => entry.id),
   },
 } as const;
 

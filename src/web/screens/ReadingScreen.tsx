@@ -1,3 +1,4 @@
+import { parseMaterialTarget } from "../lib/materialLinks.ts";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Shuffle, Undo2, ChevronLeft, ChevronRight, Sparkles, BarChart3, Library, PenSquare, CheckCircle2, Languages, Bookmark, BookmarkCheck, ExternalLink, Pause, Play, Square, Lightbulb, Volume2, X } from "lucide-react";
 import type { ReadingBodySegment, ReadingPassage, ReadingLength } from "../../types/reading.ts";
@@ -609,7 +610,13 @@ export function ReadingScreen({
     let cancelled = false;
     (async () => {
       let s = await loadViewerState();
-      const foundTarget = targetId ? findReadingById(targetId) : undefined;
+      const material = parseMaterialTarget(targetId);
+      if (material?.kind === "reading") {
+        const book = AVAILABLE_BOOKS.find(b => b === material.source);
+        if (book) s = { ...s, selectedLevels: [material.level as ReadingViewerState["selectedLevels"][number]], selectedBooks: [book], selectedExamIds: AVAILABLE_READING_EXAMS.filter(e => e.book === book && e.level === material.level).map(e => e.id), selectedLengths: [...AVAILABLE_LENGTHS], selectedTopics: [...AVAILABLE_TOPICS], currentPassageId: null, savedOnly: false, listStatusFilter: "all" };
+        setLibraryTab("jlpt");
+      }
+      const foundTarget = !material && targetId ? findReadingById(targetId) : undefined;
       const passage = foundTarget && isInCollection(foundTarget, collection) && (!savedOnlyView || s.savedPassageIds.includes(foundTarget.id)) ? foundTarget : undefined;
       if (passage) {
         if (collection === "library") setLibraryTab(passage.book === "ai-story" ? "stories" : "jlpt");

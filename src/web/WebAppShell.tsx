@@ -398,7 +398,10 @@ export function WebAppShell({
           </header>
 
           <main className="flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:px-6 md:py-4">
-            <div className="md:rounded-2xl md:border md:border-neutral-200/50 md:bg-white md:shadow-sm">{children}</div>
+            <div className="md:rounded-2xl md:border md:border-neutral-200/50 md:bg-white md:shadow-sm">
+              {returnTo?.screen === "materials" && <button type="button" onClick={onGoBack} className="m-4 mb-0 inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-rose-600 hover:bg-rose-50"><ArrowLeft size={16} /> Quay lại Thư viện tài liệu</button>}
+              {children}
+            </div>
           </main>
 
           {/* Mobile bottom nav */}
@@ -425,7 +428,7 @@ export function WebAppShell({
             })}
           </nav>
 
-          {returnTo && floatingNavState.present ? (
+          {returnTo && returnTo.screen !== "materials" && floatingNavState.present ? (
             <FloatingBackButton
               mobileBottom={backBottom}
               label={NAV_ITEMS.find((i) => i.screen === returnTo.screen)?.label ?? returnTo.screen}

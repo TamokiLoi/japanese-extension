@@ -8,6 +8,7 @@ import tangoN5Raw from "../data/vocab-tango-n5.json";
 import tangoN2Raw from "../data/vocab-tango-n2.json";
 import tangoN1Raw from "../data/vocab-tango-n1.json";
 import mimikaraGoiN2Raw from "../data/vocab-n2-mimi-kara-goi.json";
+import tetteiN1Raw from "../data/vocab-tettei-n1.json";
 import tuLayRaw from "../data/vocab-tu-lay.json";
 import trangtu91Raw from "../data/vocab-trangtu-91.json";
 import dongtu200Raw from "../data/vocab-dongtu-200.json";
@@ -55,6 +56,7 @@ export type VocabSource =
   | "tango-n5"
   | "tango-n2"
   | "tango-n1"
+  | "tettei-n1"
   | "tu-lay"
   | "trangtu-91"
   | "tu-ghep-dongtu"
@@ -121,6 +123,7 @@ export const SOURCE_LABELS: Record<VocabSource, string> = {
   "tango-n5": "Tango N5",
   "tango-n2": "Tango N2",
   "tango-n1": "Tango N1",
+  "tettei-n1": "Tettei N1",
   "tu-lay": "Từ láy",
   "trangtu-91": "Trạng từ thường dùng",
   "tu-ghep-dongtu": "Động từ ghép",
@@ -146,6 +149,7 @@ export const AVAILABLE_SOURCES: VocabSource[] = [
   "tango-n5",
   "tango-n2",
   "tango-n1",
+  "tettei-n1",
   "tu-lay",
   "trangtu-91",
   "tu-ghep-dongtu",
@@ -248,6 +252,18 @@ const mimikaraGoiN2Dataset = mimikaraGoiN2Raw as unknown as {
 export const MIMIKARA_N2_GOI_LESSONS = mimikaraGoiN2Dataset.lessons;
 export const MIMIKARA_N2_GOI_WORDS = mimikaraGoiN2Dataset.words;
 
+const tetteiN1Dataset = tetteiN1Raw as unknown as TanoshiiVocabDataset;
+const tetteiN1Meanings = new Map<string, Set<string>>();
+for (const word of tetteiN1Dataset.words) {
+  const key = word.word + "|" + (word.reading ?? "");
+  const meanings = tetteiN1Meanings.get(key) ?? new Set<string>();
+  if (word.meaningVi) meanings.add(word.meaningVi);
+  tetteiN1Meanings.set(key, meanings);
+}
+export function getTetteiN1Meaning(word: string, reading: string | null): string | undefined {
+  const meanings = tetteiN1Meanings.get(word + "|" + (reading ?? ""));
+  return meanings?.size ? [...meanings].join("; ") : undefined;
+}
 const tuLayDataset = tuLayRaw as unknown as TanoshiiVocabDataset;
 const trangtu91Dataset = trangtu91Raw as unknown as TanoshiiVocabDataset;
 // "dongtu" gộp 3 nguồn động từ N3-N4 (tanoshii N4, 200 động từ Thu Hương,
@@ -579,6 +595,7 @@ const BASE_VOCAB: VocabCard[] = mergeDuplicateVocab([
   ...fromTanoshiiVocab("tango-n5", tangoN5Dataset),
   ...fromTanoshiiVocab("tango-n2", tangoN2Dataset),
   ...fromTanoshiiVocab("tango-n1", tangoN1Dataset),
+  ...fromTanoshiiVocab("tettei-n1", tetteiN1Dataset),
   ...fromTanoshiiVocab("tu-lay", tuLayDataset),
   ...fromTanoshiiVocab("trangtu-91", trangtu91Dataset),
   ...fromTanoshiiVocab("tu-ghep-dongtu", tuGhepDongtuDataset),

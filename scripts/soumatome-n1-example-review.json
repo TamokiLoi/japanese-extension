@@ -1,0 +1,731 @@
+{
+  "source": "assets/N1/Nihongo Sou Matome N1 - Kanji.pdf",
+  "pageConvention": "zero-based PDF page index",
+  "method": "Compared example occurrences and OCR coordinates with printed lesson tables. Verified isolated glyphs in the main glyph column, including the prefix/suffix and counter tables. Weekly supplement has no regular day. Unconfirmed does not establish absence from the book.",
+  "counts": {
+    "unconfirmed": 72,
+    "verified-head-glyph": 27
+  },
+  "entries": [
+    {
+      "id": "kanji-向",
+      "status": "unconfirmed",
+      "sourcePage": 12,
+      "exampleOCR": "趣向",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-語",
+      "status": "verified-head-glyph",
+      "sourcePage": 12,
+      "rowText": "言語 / 語句",
+      "targetWeek": 1,
+      "targetDay": 1
+    },
+    {
+      "id": "kanji-珠",
+      "status": "verified-head-glyph",
+      "sourcePage": 13,
+      "rowText": "珠算 / 真珠",
+      "targetWeek": 1,
+      "targetDay": 1
+    },
+    {
+      "id": "kanji-旨",
+      "status": "verified-head-glyph",
+      "sourcePage": 14,
+      "rowText": "要旨 / 趣旨",
+      "targetWeek": 1,
+      "targetDay": 2
+    },
+    {
+      "id": "kanji-肪",
+      "status": "unconfirmed",
+      "sourcePage": 14,
+      "exampleOCR": "脂肪",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-汗",
+      "status": "verified-head-glyph",
+      "sourcePage": 15,
+      "rowText": "発汗",
+      "targetWeek": 1,
+      "targetDay": 2
+    },
+    {
+      "id": "kanji-部",
+      "status": "verified-head-glyph",
+      "sourcePage": 116,
+      "rowText": "新聞・書類・冊子のセット (10部)",
+      "targetWeek": 7,
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-入",
+      "status": "unconfirmed",
+      "sourcePage": 16,
+      "exampleOCR": "購入",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-抗",
+      "status": "unconfirmed",
+      "sourcePage": 16,
+      "exampleOCR": "抵抗",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-買",
+      "status": "unconfirmed",
+      "sourcePage": 16,
+      "exampleOCR": "購買",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-懸",
+      "status": "verified-head-glyph",
+      "sourcePage": 16,
+      "rowText": "懸命 / 懸念",
+      "targetWeek": 1,
+      "targetDay": 3
+    },
+    {
+      "id": "kanji-呈",
+      "status": "verified-head-glyph",
+      "sourcePage": 19,
+      "rowText": "進呈 / 贈呈",
+      "targetWeek": 1,
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-程",
+      "status": "verified-head-glyph",
+      "sourcePage": 19,
+      "rowText": "程度 / 日程",
+      "targetWeek": 1,
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-器",
+      "status": "verified-head-glyph",
+      "sourcePage": 114,
+      "rowText": "補聴器 / 聴診器",
+      "targetWeek": 7,
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-粋",
+      "status": "verified-head-glyph",
+      "sourcePage": 21,
+      "rowText": "純粋",
+      "targetWeek": 1,
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-念",
+      "status": "unconfirmed",
+      "sourcePage": 31,
+      "exampleOCR": "概念",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-板",
+      "status": "unconfirmed",
+      "sourcePage": 31,
+      "exampleOCR": "掲示板",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-恐",
+      "status": "unconfirmed",
+      "sourcePage": 31,
+      "exampleOCR": "恐喝",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-喝",
+      "status": "verified-head-glyph",
+      "sourcePage": 31,
+      "rowText": "恐喝",
+      "targetWeek": 2,
+      "targetDay": 2
+    },
+    {
+      "id": "kanji-渇",
+      "status": "verified-head-glyph",
+      "sourcePage": 31,
+      "rowText": "渇水",
+      "targetWeek": 2,
+      "targetDay": 2
+    },
+    {
+      "id": "kanji-堤",
+      "status": "verified-head-glyph",
+      "sourcePage": 31,
+      "rowText": "堤防",
+      "targetWeek": 2,
+      "targetDay": 2
+    },
+    {
+      "id": "kanji-概",
+      "status": "verified-head-glyph",
+      "sourcePage": 31,
+      "rowText": "概念",
+      "targetWeek": 2,
+      "targetDay": 2
+    },
+    {
+      "id": "kanji-惨",
+      "status": "verified-head-glyph",
+      "sourcePage": 36,
+      "rowText": "悲惨 / 惨敗",
+      "targetWeek": 2,
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-労",
+      "status": "unconfirmed",
+      "sourcePage": 40,
+      "exampleOCR": "疲労",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-物",
+      "status": "unconfirmed",
+      "sourcePage": 46,
+      "exampleOCR": "物陰",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-金",
+      "status": "unconfirmed",
+      "sourcePage": 51,
+      "exampleOCR": "金銭",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-横",
+      "status": "unconfirmed",
+      "sourcePage": 61,
+      "exampleOCR": "横柄",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-守",
+      "status": "verified-head-glyph",
+      "sourcePage": 62,
+      "rowText": "留守 / 留守番電話",
+      "targetWeek": 4,
+      "targetDay": 2
+    },
+    {
+      "id": "kanji-否",
+      "status": "unconfirmed",
+      "sourcePage": 72,
+      "exampleOCR": "否定",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-掃",
+      "status": "unconfirmed",
+      "sourcePage": 72,
+      "exampleOCR": "掃除",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-豚",
+      "status": "verified-head-glyph",
+      "sourcePage": 74,
+      "rowText": "豚 / 豚肉",
+      "targetWeek": 4,
+      "section": "weekly-supplement"
+    },
+    {
+      "id": "kanji-議",
+      "status": "verified-head-glyph",
+      "sourcePage": 18,
+      "rowText": "議論 / 議会",
+      "targetWeek": 1,
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-訟",
+      "status": "unconfirmed",
+      "sourcePage": 84,
+      "exampleOCR": "訴訟",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-緊",
+      "status": "unconfirmed",
+      "sourcePage": 84,
+      "exampleOCR": "緊急",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-械",
+      "status": "unconfirmed",
+      "sourcePage": 85,
+      "exampleOCR": "機械",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-機",
+      "status": "verified-head-glyph",
+      "sourcePage": 114,
+      "rowText": "洗濯機 / 扇風機",
+      "targetWeek": 7,
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-肉",
+      "status": "unconfirmed",
+      "sourcePage": 86,
+      "exampleOCR": "筋肉",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-筋",
+      "status": "unconfirmed",
+      "sourcePage": 86,
+      "exampleOCR": "筋肉",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-確",
+      "status": "unconfirmed",
+      "sourcePage": 87,
+      "exampleOCR": "確信",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-就",
+      "status": "unconfirmed",
+      "sourcePage": 98,
+      "exampleOCR": "就職",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-虚",
+      "status": "unconfirmed",
+      "sourcePage": 100,
+      "exampleOCR": "虚偽",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-急",
+      "status": "verified-head-glyph",
+      "sourcePage": 112,
+      "rowText": "急停車 / 急発進",
+      "targetWeek": 7,
+      "targetDay": 3
+    },
+    {
+      "id": "kanji-清",
+      "status": "unconfirmed",
+      "sourcePage": 101,
+      "exampleOCR": "清音",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-慢",
+      "status": "unconfirmed",
+      "sourcePage": 101,
+      "exampleOCR": "慢性",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-優",
+      "status": "unconfirmed",
+      "sourcePage": 101,
+      "exampleOCR": "優越感",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-情",
+      "status": "unconfirmed",
+      "sourcePage": 102,
+      "exampleOCR": "情状酌",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-突",
+      "status": "unconfirmed",
+      "sourcePage": 106,
+      "exampleOCR": "突如",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-死",
+      "status": "unconfirmed",
+      "sourcePage": 108,
+      "exampleOCR": "死刑囚",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-茶",
+      "status": "unconfirmed",
+      "sourcePage": 108,
+      "exampleOCR": "緑茶",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-要",
+      "status": "unconfirmed",
+      "sourcePage": 108,
+      "exampleOCR": "要因",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-脳",
+      "status": "unconfirmed",
+      "sourcePage": 108,
+      "exampleOCR": "脳卒中",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-枚",
+      "status": "verified-head-glyph",
+      "sourcePage": 116,
+      "rowText": "紙・板・皿など (10枚)",
+      "targetWeek": 7,
+      "targetDay": 5
+    },
+    {
+      "id": "kanji-洗",
+      "status": "unconfirmed",
+      "sourcePage": 110,
+      "exampleOCR": "洗剤",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-庫",
+      "status": "unconfirmed",
+      "sourcePage": 110,
+      "exampleOCR": "在庫",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-席",
+      "status": "unconfirmed",
+      "sourcePage": 110,
+      "exampleOCR": "即席",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-象",
+      "status": "unconfirmed",
+      "sourcePage": 110,
+      "exampleOCR": "象徴",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-惑",
+      "status": "verified-head-glyph",
+      "sourcePage": 110,
+      "rowText": "迷惑な / 惑星",
+      "targetWeek": 7,
+      "targetDay": 2
+    },
+    {
+      "id": "kanji-愁",
+      "status": "unconfirmed",
+      "sourcePage": 110,
+      "exampleOCR": "哀愁",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-薬",
+      "status": "unconfirmed",
+      "sourcePage": 110,
+      "exampleOCR": "薬剤",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-受",
+      "status": "unconfirmed",
+      "sourcePage": 111,
+      "exampleOCR": "享受",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-料",
+      "status": "unconfirmed",
+      "sourcePage": 111,
+      "exampleOCR": "料亭",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-決",
+      "status": "unconfirmed",
+      "sourcePage": 112,
+      "exampleOCR": "準決勝",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-超",
+      "status": "verified-head-glyph",
+      "sourcePage": 112,
+      "rowText": "超音波 / 超能力",
+      "targetWeek": 7,
+      "targetDay": 3
+    },
+    {
+      "id": "kanji-棒",
+      "status": "verified-head-glyph",
+      "sourcePage": 112,
+      "rowText": "棒読み / 棒立ち",
+      "targetWeek": 7,
+      "targetDay": 3
+    },
+    {
+      "id": "kanji-曲",
+      "status": "unconfirmed",
+      "sourcePage": 113,
+      "exampleOCR": "序曲",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-序",
+      "status": "unconfirmed",
+      "sourcePage": 113,
+      "exampleOCR": "序曲",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-球",
+      "status": "unconfirmed",
+      "sourcePage": 113,
+      "exampleOCR": "豆電球",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-寒",
+      "status": "unconfirmed",
+      "sourcePage": 113,
+      "exampleOCR": "亜寒帯",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-説",
+      "status": "unconfirmed",
+      "sourcePage": 113,
+      "exampleOCR": "俗説",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-内",
+      "status": "unconfirmed",
+      "sourcePage": 114,
+      "exampleOCR": "内側",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-市",
+      "status": "unconfirmed",
+      "sourcePage": 114,
+      "exampleOCR": "市営住宅",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-集",
+      "status": "unconfirmed",
+      "sourcePage": 114,
+      "exampleOCR": "集中力",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-場",
+      "status": "verified-head-glyph",
+      "sourcePage": 114,
+      "rowText": "駐車場 / 運動場",
+      "targetWeek": 7,
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-銀",
+      "status": "unconfirmed",
+      "sourcePage": 114,
+      "exampleOCR": "銀行員",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-許",
+      "status": "unconfirmed",
+      "sourcePage": 115,
+      "exampleOCR": "許可証",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-再",
+      "status": "verified-head-glyph",
+      "sourcePage": 112,
+      "rowText": "再検査 / 再編成",
+      "targetWeek": 7,
+      "targetDay": 3
+    },
+    {
+      "id": "kanji-族",
+      "status": "unconfirmed",
+      "sourcePage": 120,
+      "exampleOCR": "遺族",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-満",
+      "status": "unconfirmed",
+      "sourcePage": 121,
+      "exampleOCR": "満塁",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-論",
+      "status": "unconfirmed",
+      "sourcePage": 126,
+      "exampleOCR": "議論",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-邦",
+      "status": "unconfirmed",
+      "sourcePage": 127,
+      "exampleOCR": "邦楽",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-兵",
+      "status": "unconfirmed",
+      "sourcePage": 127,
+      "exampleOCR": "核兵器",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-核",
+      "status": "unconfirmed",
+      "sourcePage": 127,
+      "exampleOCR": "核実験",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-国",
+      "status": "unconfirmed",
+      "sourcePage": 128,
+      "exampleOCR": "国債",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-併",
+      "status": "unconfirmed",
+      "sourcePage": 128,
+      "exampleOCR": "合併",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-沸",
+      "status": "unconfirmed",
+      "sourcePage": 128,
+      "exampleOCR": "沸騰",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-界",
+      "status": "verified-head-glyph",
+      "sourcePage": 114,
+      "rowText": "経済界 / 芸能界",
+      "targetWeek": 7,
+      "targetDay": 4
+    },
+    {
+      "id": "kanji-好",
+      "status": "unconfirmed",
+      "sourcePage": 129,
+      "exampleOCR": "好況",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-況",
+      "status": "unconfirmed",
+      "sourcePage": 129,
+      "exampleOCR": "好況",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-倒",
+      "status": "unconfirmed",
+      "sourcePage": 129,
+      "exampleOCR": "倒産",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-患",
+      "status": "unconfirmed",
+      "sourcePage": 130,
+      "exampleOCR": "患者",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-基",
+      "status": "unconfirmed",
+      "sourcePage": 130,
+      "exampleOCR": "基礎",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-託",
+      "status": "unconfirmed",
+      "sourcePage": 130,
+      "exampleOCR": "託児所",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-寿",
+      "status": "unconfirmed",
+      "sourcePage": 131,
+      "exampleOCR": "寿命",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-背",
+      "status": "unconfirmed",
+      "sourcePage": 131,
+      "exampleOCR": "背筋",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-材",
+      "status": "unconfirmed",
+      "sourcePage": 135,
+      "exampleOCR": "取材",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-山",
+      "status": "unconfirmed",
+      "sourcePage": 138,
+      "exampleOCR": "山岳",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-海",
+      "status": "unconfirmed",
+      "sourcePage": 138,
+      "exampleOCR": "海峡",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-峡",
+      "status": "unconfirmed",
+      "sourcePage": 138,
+      "exampleOCR": "海峡",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    },
+    {
+      "id": "kanji-瀬",
+      "status": "unconfirmed",
+      "sourcePage": 138,
+      "exampleOCR": "瀬戸際",
+      "reason": "The indexed occurrence is an example, exercise or phrase; no isolated target glyph was confirmed in the lesson tables during this pass."
+    }
+  ]
+}

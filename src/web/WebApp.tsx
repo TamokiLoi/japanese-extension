@@ -29,6 +29,7 @@ import {
 } from "./lib/themeSettings.ts";
 import "./tailwind.css";
 
+const MaterialLibraryScreen = lazy(() => import("./screens/MaterialLibraryScreen.tsx").then(m => ({ default: m.MaterialLibraryScreen })));
 const HomeScreen = lazy(() => import("./screens/HomeScreen.tsx").then((module) => ({ default: module.HomeScreen })));
 const VocabScreen = lazy(() => import("./screens/VocabScreen.tsx").then((module) => ({ default: module.VocabScreen })));
 const FlashcardScreen = lazy(() => import("./screens/FlashcardScreen.tsx").then((module) => ({ default: module.FlashcardScreen })));
@@ -428,11 +429,13 @@ export function WebApp() {
         onOpenVocab={(vocabId) => go("vocab", vocabId)}
         onOpenOnomatopoeia={() => go("jlptPrediction", "tu-lay")}
         jumpToId={targetId}
-        onCurrentItemChange={syncCurrentItem}
+        onCurrentItemChange={targetId?.startsWith("lib~") ? undefined : syncCurrentItem}
       />
     );
+  } else if (screen === "materials") {
+    content = <MaterialLibraryScreen onOpen={(screen, target) => go(screen, target)} />;
   } else if (screen === "flashcards") {
-    content = <FlashcardScreen onOpenVocab={(vocabId) => go("vocab", vocabId)} />;
+    content = <FlashcardScreen materialTarget={targetId} onOpenVocab={(vocabId) => go("vocab", vocabId)} />;
   } else if (screen === "search") {
     content = (
       <SearchScreen
@@ -449,7 +452,7 @@ export function WebApp() {
         jumpToId={targetId}
         initialMapTab={kanjiMapTab}
         onMapTabChange={updateKanjiMapTab}
-        onCurrentItemChange={syncCurrentItem}
+        onCurrentItemChange={targetId?.startsWith("lib~") ? undefined : syncCurrentItem}
       />
     );
   } else if (screen === "bunpo") {
@@ -460,7 +463,7 @@ export function WebApp() {
         onOpenMap={(level) => go("bunpoMap", level === "N3" ? "N3" : undefined)}
         targetId={targetId}
         targetSenseId={targetSenseId}
-        onCurrentItemChange={syncCurrentItem}
+        onCurrentItemChange={targetId?.startsWith("lib~") ? undefined : syncCurrentItem}
       />
     );
   } else if (screen === "bunpoMap") {
@@ -487,8 +490,9 @@ export function WebApp() {
       <JlptQuestionStudyPanel onBack={() => setQuizBookJlptMode(false)} onBackLabel="Luyện đề" />
     ) : (
       <QuizBookScreen
+        onOpenGokaku={() => go("quizBook", "lib~quiz~gokaku-n1~N1")}
         targetId={targetId}
-        onCurrentItemChange={syncCurrentItem}
+        onCurrentItemChange={targetId?.startsWith("lib~") ? undefined : syncCurrentItem}
         onOpenJlptPractice={() => setQuizBookJlptMode(true)}
       />
     );
@@ -503,7 +507,7 @@ export function WebApp() {
         onOpenExamTips={() => go("examTips", undefined, { examTipsSkill: "reading" })}
         onOpenVocab={(vocabId) => go("vocab", vocabId)}
         onOpenBunpo={(bunpoId, senseId) => go("bunpo", bunpoId, { senseId })}
-        onCurrentItemChange={syncCurrentItem}
+        onCurrentItemChange={targetId?.startsWith("lib~") ? undefined : syncCurrentItem}
       />
     );
   } else if (screen === "stats") {
@@ -524,9 +528,9 @@ export function WebApp() {
   } else if (screen === "backup") {
     content = <BackupScreen />;
   } else if (screen === "listening") {
-    content = <ListeningHubScreen initialTab="listening" jumpToId={targetId} onCurrentItemChange={syncCurrentItem} onOpenExamTips={() => go("examTips", undefined, { examTipsSkill: "listening" })} />;
+    content = <ListeningHubScreen initialTab="listening" jumpToId={targetId} onCurrentItemChange={targetId?.startsWith("lib~") ? undefined : syncCurrentItem} onOpenExamTips={() => go("examTips", undefined, { examTipsSkill: "listening" })} />;
   } else if (screen === "dictation") {
-    content = <ListeningHubScreen initialTab="dictation" jumpToId={targetId} onCurrentItemChange={syncCurrentItem} onOpenExamTips={() => go("examTips", undefined, { examTipsSkill: "listening" })} />;
+    content = <ListeningHubScreen initialTab="dictation" jumpToId={targetId} onCurrentItemChange={targetId?.startsWith("lib~") ? undefined : syncCurrentItem} onOpenExamTips={() => go("examTips", undefined, { examTipsSkill: "listening" })} />;
   } else if (screen === "exams") {
     content = <DeThiScreen targetId={targetId} onNavigate={go} onCurrentItemChange={syncCurrentItem} />;
   } else if (screen === "jlptPrediction") {

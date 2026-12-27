@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
+import { parseMaterialTarget, sourceBookLevel } from "../lib/materialLinks.ts";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -19,6 +20,7 @@ import {
   ALL_VOCAB,
   getVocabExamples,
   getVocabMnemonic,
+  getTetteiN1Meaning,
   AVAILABLE_SOURCES as VOCAB_SOURCES,
   SOURCE_LABELS as VOCAB_SOURCE_LABELS,
   type VocabCard,
@@ -34,6 +36,7 @@ import type { BunpoStudyItem } from "../../popup/bunpoCatalog.ts";
 import type { Kanji, JlptLevel } from "../../types/kanji.ts";
 import { formatHanViet } from "../../hanVietFormat.ts";
 import { FPT_SOMATOME_MNEMONICS, KANJI_STUDY_SETS } from "../../data/kanjiStudySets.ts";
+import soumatomeN1Index from "../../data/soumatome-n1-kanji-index.json";
 import { markViewed } from "../../popup/progressState.ts";
 import { kanjiIdForChar } from "../../popup/kanjiVocabLinks.ts";
 import { speakJapanese } from "../lib/speak.ts";
@@ -285,7 +288,10 @@ function categoryForVocab(): FlashcardCategory {
     .filter((source) => ALL_VOCAB.some((card) => card.sources.includes(source)))
     .sort((left, right) => left === "fpt-n3-tango" ? -1 : right === "fpt-n3-tango" ? 1 : 0)
     .map((source: VocabSource, index) => {
-      const sourceCards = ALL_VOCAB.filter((card) => card.sources.includes(source)).map(toVocabFlashcard);
+      const sourceCards = ALL_VOCAB.filter((card) => card.sources.includes(source)).map(card => {
+        const meaning = source === "tettei-n1" ? getTetteiN1Meaning(card.word, card.reading) : undefined;
+        return toVocabFlashcard(meaning ? { ...card, meaningVi: meaning } : card);
+      });
       if (source === "fpt-n3-tango") {
         const fptWeeks = WEEK_DATASETS.map((week, weekIndex) => ({
           id: "week-" + week.week,
@@ -324,9 +330,34 @@ function categoryForVocab(): FlashcardCategory {
 
 function categoryForKanji(): FlashcardCategory {
   const cards = ALL_KANJI.map(toKanjiFlashcard);
-  const fptSet = KANJI_STUDY_SETS["FPT-Soumatome-334"];
-  const fptIds = new Set<string>(fptSet.ids);
-  const fptCards = ALL_KANJI.filter((kanji) => fptIds.has(kanji.id)).map(toKanjiFlashcard);
+  const kanjiById = new Map(ALL_KANJI.map(kanji => [kanji.id, kanji]));
+  const studyCollections = Object.entries(KANJI_STUDY_SETS)
+    .filter(([id]) => !id.startsWith("Soumatome-N1-") || id === "Soumatome-N1-index")
+    .map(([id, set], index) => {
+    const studyCards = set.ids.flatMap(kanjiId => {
+      const kanji = kanjiById.get(kanjiId);
+      return kanji ? [toKanjiFlashcard(kanji)] : [];
+    });
+    const groups: UnitGroup[] = id === "Soumatome-N1-index"
+      ? [...[1,2,3,4,5,6,7,8].map(week => {
+          const ids = new Set(soumatomeN1Index.entries.filter(e => "week" in e && e.week === week).map(e => e.id));
+          return { id: "week-" + week, title: "Tuần " + week + " (OCR)", description: "Nhóm tuần được nhận dạng từ sách.", cards: studyCards.filter(c => ids.has(c.progressId)) };
+        }), ...[1,2,3,4,5,6,7,8].map(week => {
+          const ids = new Set(soumatomeN1Index.entries.filter(e =>
+            !("week" in e) && "occurrenceWeeks" in e && e.occurrenceWeeks?.includes(week)
+          ).map(e => e.id));
+          return { id: "example-week-" + week, title: "Ví dụ tuần " + week,
+            description: "Chữ xuất hiện trong ví dụ của tuần, chưa xác định bài dạy chính.",
+            cards: studyCards.filter(c => ids.has(c.progressId)) };
+        }), {
+          id: "unassigned", title: "Chưa có trang tham chiếu",
+          description: "Chưa xác định được trang ví dụ hoặc bài học.",
+          cards: studyCards.filter(c => soumatomeN1Index.entries.some(e => e.id === c.progressId
+            && !("week" in e) && !("occurrenceWeeks" in e))),
+        }]
+      : levelGroups(studyCards);
+    return makeCollection("kanji:" + id, set.label, "Danh sách Kanji theo tài liệu " + set.label + ".", studyCards, WEEK_ACCENTS[index % WEEK_ACCENTS.length], groups);
+  });
   const groups = KANJI_LEVELS.map((level) => ({
     id: "level-" + level,
     title: level,
@@ -340,13 +371,7 @@ function categoryForKanji(): FlashcardCategory {
     icon: BookMarked,
     baseCards: cards,
     collections: [
-      makeCollection(
-        "kanji:FPT-Soumatome-334",
-        fptSet.label,
-        "Danh sách Kanji FPT-Soumatome đã có bộ lọc trong màn hình Kanji.",
-        fptCards,
-        "#e11d48",
-      ),
+      ...studyCollections,
       makeCollection(
         "kanji:jlpt",
         "Kanji theo cấp JLPT",
@@ -435,9 +460,10 @@ function shuffleCards(cards: FlashcardItem[]): FlashcardItem[] {
   return result;
 }
 
-export function FlashcardScreen({ onOpenVocab }: { onOpenVocab: (vocabId: string) => void }) {
-  const [categoryId, setCategoryId] = useState<FlashcardCategoryId>("vocab");
-  const [selectedCollectionId, setSelectedCollectionId] = useState<string | null>(null);
+export function FlashcardScreen({ onOpenVocab, materialTarget }: { onOpenVocab: (vocabId: string) => void; materialTarget?: string }) {
+  const material = parseMaterialTarget(materialTarget);
+  const [categoryId, setCategoryId] = useState<FlashcardCategoryId>(material?.kind === "kanji" ? "kanji" : material?.kind === "bunpo" ? "grammar" : "vocab");
+  const [selectedCollectionId, setSelectedCollectionId] = useState<string | null>(material ? (material.kind === "kanji" ? (material.source === material.level ? "kanji:jlpt" : "kanji:" + material.source) : material.kind === "bunpo" ? "grammar:" + material.source : "vocab:" + material.source) : null);
   const [sessionDeck, setSessionDeck] = useState<FlashcardDeck | null>(null);
   const [cards, setCards] = useState<FlashcardItem[]>([]);
   const [index, setIndex] = useState(0);
@@ -482,7 +508,10 @@ export function FlashcardScreen({ onOpenVocab }: { onOpenVocab: (vocabId: string
   }, []);
 
   const category = CATEGORIES.find((item) => item.id === categoryId) ?? CATEGORIES[0];
-  const selectedCollection = category.collections.find((item) => item.id === selectedCollectionId) ?? null;
+  const rawCollection = category.collections.find((item) => item.id === selectedCollectionId) ?? null;
+  const selectedCollection = useMemo(() => rawCollection && material && selectedCollectionId === (material.kind === "kanji" ? (material.source === material.level ? "kanji:jlpt" : "kanji:" + material.source) : material.kind === "bunpo" ? "grammar:" + material.source : "vocab:" + material.source)
+    ? { ...rawCollection, cards: rawCollection.cards.filter(c => (material.kind === "kanji" && material.source !== material.level || sourceBookLevel(material.source) === material.level) || c.levels.includes(material.level as never)), decks: rawCollection.decks.map(d => ({ ...d, cards: d.cards.filter(c => (material.kind === "kanji" && material.source !== material.level || sourceBookLevel(material.source) === material.level) || c.levels.includes(material.level as never)) })).filter(d => d.cards.length) }
+    : rawCollection, [rawCollection, materialTarget, selectedCollectionId]);
   const categoryBaseCards = category.baseCards;
   const categoryCounts = statusCounts(categoryBaseCards, flashcardProgress);
   const selectedCollectionCounts = selectedCollection
