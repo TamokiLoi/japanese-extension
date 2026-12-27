@@ -30,6 +30,9 @@ import {
 import "./tailwind.css";
 
 const MaterialLibraryScreen = lazy(() => import("./screens/MaterialLibraryScreen.tsx").then(m => ({ default: m.MaterialLibraryScreen })));
+const TextbookStudyScreen = lazy(() => import("./screens/TextbookStudyScreen.tsx").then(m => ({ default: m.TextbookStudyScreen })));
+const TextbookLessonItems = lazy(() => import("./screens/TextbookLessonItems.tsx").then(m => ({ default: m.TextbookLessonItems })));
+const AdditionalTextbookSection = lazy(() => import("./screens/AdditionalTextbookStudy.tsx").then(m => ({ default: m.AdditionalTextbookSection })));
 const HomeScreen = lazy(() => import("./screens/HomeScreen.tsx").then((module) => ({ default: module.HomeScreen })));
 const VocabScreen = lazy(() => import("./screens/VocabScreen.tsx").then((module) => ({ default: module.VocabScreen })));
 const FlashcardScreen = lazy(() => import("./screens/FlashcardScreen.tsx").then((module) => ({ default: module.FlashcardScreen })));
@@ -102,6 +105,7 @@ function getLoadingPresentation(screen: Screen): { variant: LoadingVariant; titl
     bunpoMap: "Sơ đồ ngữ pháp",
     review: "Ôn tập",
     backup: "Sao lưu dữ liệu",
+    textbookStudy: "Học theo giáo trình",
     itBookVocab: "Từ vựng IT",
     itBookLessons: "Bài học IT",
     settings: "Cài đặt",
@@ -418,6 +422,10 @@ export function WebApp() {
   let content: React.ReactNode;
   if (screen === "menu") {
     content = <HomeScreen onNavigate={go} />;
+  } else if (targetId?.startsWith("extra~") && ["vocab", "kanji", "bunpo", "reading", "listening", "quizBook"].includes(screen)) {
+    content = <AdditionalTextbookSection target={targetId} onOpen={go} />;
+  } else if ((screen === "vocab" || screen === "kanji") && targetId?.startsWith("study~")) {
+    content = <TextbookLessonItems target={targetId} onOpen={go} />;
   } else if (screen === "vocab") {
     content = (
       <VocabScreen
@@ -434,6 +442,12 @@ export function WebApp() {
     );
   } else if (screen === "materials") {
     content = <MaterialLibraryScreen onOpen={(screen, target) => go(screen, target)} />;
+  } else if (screen === "textbookStudy") {
+    content = <TextbookStudyScreen initialBook={targetId} onSelectBook={syncCurrentItem} onOpen={(next, id, options) => {
+      if (id?.startsWith("study~")) currentItemRef.current = id.slice(6);
+      else if (id?.startsWith("gokaku-section~")) currentItemRef.current = "gokaku";
+      go(next, id, options);
+    }} />;
   } else if (screen === "flashcards") {
     content = <FlashcardScreen materialTarget={targetId} onOpenVocab={(vocabId) => go("vocab", vocabId)} />;
   } else if (screen === "search") {

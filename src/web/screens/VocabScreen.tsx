@@ -275,7 +275,7 @@ export function VocabScreen({
       if (material?.kind === "vocab") {
         const source = AVAILABLE_SOURCES.find(s => s === material.source);
         if (source) {
-          s = { ...s, selectedSources: [source], selectedLevels: sourceBookLevel(material.source) === material.level ? [...AVAILABLE_LEVELS] : [material.level as VocabViewerState["selectedLevels"][number]], progressFilter: "all", index: 0, viewMode: "grid" };
+          s = { ...s, selectedSources: [source], selectedLevels: sourceBookLevel(material.source) === material.level ? [...AVAILABLE_LEVELS] : [material.level as VocabViewerState["selectedLevels"][number]], mimikaraGoiN2LessonId: null, progressFilter: "all", index: 0, viewMode: "grid" };
         }
         l = await getFilteredList(s);
       } else if (jumpToId) {

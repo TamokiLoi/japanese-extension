@@ -9,6 +9,7 @@ import { BOOK_LABELS as readingLabels, ALL_READING } from "../../popup/readingSt
 import { BOOK_LABELS as listeningLabels, ALL_LISTENING } from "../../popup/listeningState.ts";
 import { KANJI_STUDY_SETS } from "../../data/kanjiStudySets.ts";
 import gokakuSections from "../../data/gokaku-n1-sections.json";
+import textbookLinksRaw from "../../data/textbook-book-links.json";
 import type { Screen } from "../../popup/screens.ts";
 import { materialTarget, sourceBookLevel } from "../lib/materialLinks.ts";
 import { materialCover } from "../lib/materialCovers.ts";
@@ -16,6 +17,7 @@ import { materialCover } from "../lib/materialCovers.ts";
 type Action = { label: string; screen: Screen; target: string };
 type Material = { id: string; searchText: string; title: string; level: string; category: string; count: number; unit: string; actions: Action[] };
 const levels = ["N5", "N4", "N3", "N2", "N1"];
+const textbookLinks: Record<string, string> = textbookLinksRaw;
 function catalog(): Material[] {
   const result: Material[] = [];
   function add(title: string, level: string, category: string, source: string, count: number, unit: string, destinations: [string, Screen, string][]) {
@@ -69,6 +71,10 @@ function catalog(): Material[] {
     title: "Gokaku Dekiru N1 · luyện theo trang", level: "N1", category: "Luyện đề",
     count: gokakuSections.reduce((n, s) => n + s.answers.length, 0), unit: "câu",
     actions: [{ label: "Luyện theo trang", screen: "quizBook", target: materialTarget("quiz", "gokaku-n1", "N1") }] });
+  for (const material of result) {
+    const study = material.actions.map(action => textbookLinks[action.target]).find(Boolean);
+    if (study) material.actions.unshift({ label: "Học theo bài", screen: "textbookStudy", target: study });
+  }
   return result;
 }
 function normalize(text: string) {

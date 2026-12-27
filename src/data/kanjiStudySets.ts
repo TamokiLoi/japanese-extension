@@ -1,4 +1,6 @@
 import soumatomeN1Index from "./soumatome-n1-kanji-index.json";
+import kllIndex from "./kanji-look-and-learn-source-index.json";
+import shikenN2Index from "./shiken-n2-kanji-index.json";
 /** Unique kanji from the Japanese Somatome sheet, in first-occurrence row order. */
 export const FPT_SOMATOME_334 = [
   "駐", "無", "満", "向", "禁", "関", "係", "断", "困", "消", "防", "救", "警", "察", "故", "伝",
@@ -54,6 +56,10 @@ function soumatomeWeekIds(week: number) {
 }
 
 export const KANJI_STUDY_SETS = {
+  "KLL-N5N4": { level: "N5", label: "Kanji Look and Learn N5–N4", ids: kllIndex.entries.filter(e => e.book === "b1").map(e => "kanji-" + e.kanji) },
+  "KLL-N3N2": { level: "N3", label: "Kanji Look and Learn N3–N2", ids: kllIndex.entries.filter(e => e.book === "b3").map(e => "kanji-" + e.kanji) },
+  "KLL-N2N1": { level: "N2", label: "Kanji Look and Learn N2–N1", ids: kllIndex.entries.filter(e => e.book === "b2").map(e => "kanji-" + e.kanji) },
+  "Shiken-N2": { level: "N2", label: "Shiken ni Deru Kanji N2", ids: shikenN2Index.map(e => "kanji-" + e.character) },
   "FPT-Soumatome-334": {
     level: "N3",
     label: "FPT-Soumatome-334",

@@ -155,7 +155,7 @@ export function BunpoScreen({
       const material = parseMaterialTarget(targetId);
       if (material?.kind === "bunpo") {
         const source = AVAILABLE_SOURCES.find(s => s === material.source);
-        if (source) s = { ...s, selectedSources: [source], selectedLevels: sourceBookLevel(material.source) === material.level ? [...AVAILABLE_LEVELS] : [material.level as BunpoViewerState["selectedLevels"][number]], selectedChapters: [...AVAILABLE_CHAPTERS], tryN3Chapter: null, currentGrammarId: null, currentSenseId: null, listSearchQuery: "", progressFilter: "all" };
+        if (source) s = { ...s, selectedSources: [source], selectedLevels: sourceBookLevel(material.source) === material.level ? [...AVAILABLE_LEVELS] : [material.level as BunpoViewerState["selectedLevels"][number]], selectedChapters: [...AVAILABLE_CHAPTERS], tryN3Chapter: null, bunpoBookId: source === "mimi-kara-n2" || source === "shin-kanzen-n2" ? source : null, bunpoBookLessonId: null, currentGrammarId: null, currentSenseId: null, listSearchQuery: "", progressFilter: "all" };
       }
       const targetReference = !material && targetId ? resolveBunpoReference(targetId, targetSenseId) : undefined;
       const targetGrammar = targetReference
