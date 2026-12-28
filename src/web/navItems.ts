@@ -77,10 +77,9 @@ export interface NavGroup {
 
 export const NAV_GROUPS: NavGroup[] = [
   { screens: ["menu", "search"] },
-  { label: "Thư viện tài liệu", screens: ["materials", "textbookStudy"] },
   { label: "Học", screens: ["kanji", "vocab", "flashcards", "bunpo", "reading", "translationPractice", "listening"] },
   { label: "Luyện thi", screens: ["examTips", "quizBook", "exams", "jlptPrediction", "quiz", "matchGame"] },
-  { label: "IT Book", screens: ["itBookLessons", "itBookVocab"] },
+  { label: "Thư viện tài liệu", screens: ["materials", "textbookStudy", "itBookLessons", "itBookVocab"] },
   { label: "Giải trí", screens: ["news", "aiStories", "savedStories", "podcast"] },
   { label: "Công cụ", screens: ["stats", "backup", "guide", "settings"] },
 ];

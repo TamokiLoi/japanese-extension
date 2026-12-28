@@ -1842,8 +1842,9 @@ function PassageView({
   savedOnlyView: boolean;
 }) {
   const confirm = useConfirm();
-  const isAiStory = passage.book === "ai-story";
-  const isArticle = passage.book === "news" || passage.book === "custom";
+  const isPracticeNews = passage.book === "news" && passage.id.startsWith("news-original-");
+  const isAiStory = passage.book === "ai-story" || isPracticeNews;
+  const isArticle = (passage.book === "news" && !isPracticeNews) || passage.book === "custom";
   const isLinkOnly = passage.linkOnly === true;
   const isSaved = state.savedPassageIds.includes(passage.id);
   const answers = state.answers[passage.id] ?? passage.questions.map(() => null);
@@ -2147,7 +2148,8 @@ function PassageView({
         ) : null}
       </div> : null}
 
-      {(isAiStory || isLeisureJlpt) && !isLinkOnly ? (
+      {isPracticeNews && <audio className="mt-4 w-full" controls preload="none" aria-label="Nghe bài đọc" src={`${import.meta.env.BASE_URL}audio/news-original/${passage.id}.mp3`} />}
+      {(isAiStory || isLeisureJlpt) && !isPracticeNews && !isLinkOnly ? (
         <StorySpeechControls
           available={speechAvailable}
           status={speechStatus}

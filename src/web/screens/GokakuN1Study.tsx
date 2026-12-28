@@ -34,8 +34,12 @@ function readSaved(sections: Section[], storageKey: string): Saved {
     return { ...value, page: Math.max(s.startPage, Math.min(s.endPage, value.page)), question: Math.max(0, Math.min(s.answers.length - 1, value.question)), answers: value.answers || {} };
   } catch { return initial; }
 }
-export function GokakuN1Study() {
-  const [view, setView] = useState<"written" | "listening">("written");
+export function GokakuN1Study({ sectionTarget, onOpenSection }: {
+  sectionTarget?: string;
+  onOpenSection?: (target: string) => void;
+}) {
+  const [, requestedView, requestedIndex] = sectionTarget?.split("~") ?? [];
+  const [view, setView] = useState<"written" | "listening">(requestedView === "listening" ? "listening" : "written");
   return <div className="mx-auto max-w-5xl px-4 pt-4 md:px-6">
     <nav aria-label="Phần sách Gokaku" className="flex flex-wrap gap-2">
       {(["written", "listening"] as const).map(v => <button key={v} type="button" aria-pressed={view === v}
@@ -43,13 +47,22 @@ export function GokakuN1Study() {
         {v === "written" ? "Chữ và đọc" : "Transcript nghe"}
       </button>)}
     </nav>
-    <GokakuPageStudy key={view} listening={view === "listening"} />
+    <GokakuPageStudy key={view} listening={view === "listening"}
+      initialSection={requestedView === view ? Number(requestedIndex) : undefined} onOpenSection={onOpenSection} />
   </div>;
 }
-function GokakuPageStudy({ listening }: { listening: boolean }) {
+function GokakuPageStudy({ listening, initialSection, onOpenSection }: {
+  listening: boolean;
+  initialSection?: number;
+  onOpenSection?: (target: string) => void;
+}) {
   const sections = listening ? audioNotesSections : writtenSections;
   const storageKey = listening ? "gokaku-n1-listening-v1" : "gokaku-n1-study-v1";
-  const [state, setState] = useState<Saved>(() => readSaved(sections, storageKey));
+  const [state, setState] = useState<Saved>(() => {
+    const saved = readSaved(sections, storageKey);
+    if (initialSection === undefined || !sections[initialSection]) return saved;
+    return { ...saved, section: initialSection, page: sections[initialSection].startPage, question: 0 };
+  });
   const [expanded, setExpanded] = useState(false);
   const [zoomed, setZoomed] = useState(false);
   const [saveError, setSaveError] = useState(false);
@@ -92,6 +105,10 @@ function GokakuPageStudy({ listening }: { listening: boolean }) {
     </>;
   }
   return <main className="mx-auto max-w-5xl space-y-4 p-4 md:p-6">
+    {onOpenSection && <button className="rounded-lg border border-border px-3 py-2 text-sm text-primary"
+      onClick={() => onOpenSection(["gokaku-section", listening ? "listening" : "written", state.section].join("~"))}>
+      {listening ? "Mở phần nghe đang chọn" : "Mở bài luyện đề đang chọn"} →
+    </button>}
     <header><h1 className="text-2xl font-bold">Gokaku Dekiru N1</h1>
       <p className="text-sm text-muted-foreground">{listening ? "Transcript và đáp án nghe · 120 mục" : "Luyện theo trang sách · 289 câu luyện tập và 71 câu tổng ôn"}</p></header>
     <p className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">{listening ? "Xem kịch bản nghe theo trang và đối chiếu đáp án cuối sách. Chưa có audio CD tương ứng." : "Đọc trang gốc, chọn số câu in trên trang rồi chọn đáp án. Đáp án lấy từ cuối sách."}</p>

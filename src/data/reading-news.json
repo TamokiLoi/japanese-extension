@@ -1,3 +1,2110 @@
 {
-  "passages": []
+  "passages": [
+    {
+      "id": "news-original-1",
+      "level": "N5",
+      "length": "short",
+      "book": "news",
+      "topic": "Đời sống & Du lịch",
+      "estimatedMinutes": 2,
+      "title": "Công viên",
+      "source": "Nihongo Nin · Biên soạn",
+      "body": [
+        {
+          "text": "朝",
+          "furigana": "あさ"
+        },
+        {
+          "text": "、ゆきさんは",
+          "furigana": null
+        },
+        {
+          "text": "公園",
+          "furigana": "こうえん"
+        },
+        {
+          "text": "に",
+          "furigana": null
+        },
+        {
+          "text": "行",
+          "furigana": "い"
+        },
+        {
+          "text": "きます。",
+          "furigana": null
+        },
+        {
+          "text": "公園",
+          "furigana": "こうえん"
+        },
+        {
+          "text": "は",
+          "furigana": null
+        },
+        {
+          "text": "静",
+          "furigana": "しず"
+        },
+        {
+          "text": "かなので、ゆきさんはそこで",
+          "furigana": null
+        },
+        {
+          "text": "本",
+          "furigana": "ほん"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "読",
+          "furigana": "よ"
+        },
+        {
+          "text": "みます。",
+          "furigana": null
+        }
+      ],
+      "translationVi": "Buổi sáng Yuki đến công viên. Công viên yên tĩnh nên Yuki đọc sách ở đó.",
+      "questions": [
+        {
+          "question": "ゆきさんはいつ公園に行きますか。",
+          "questionVi": "Yuki đến công viên khi nào?",
+          "options": [
+            "朝",
+            "夜",
+            "昼",
+            "夕方"
+          ],
+          "optionsVi": [
+            "Sáng",
+            "Tối",
+            "Trưa",
+            "Chiều tối"
+          ],
+          "correctIndex": 0,
+          "explanation": "朝 nghĩa là buổi sáng.",
+          "questionType": "detail",
+          "questionFurigana": [
+            {
+              "text": "ゆきさんはいつ",
+              "furigana": null
+            },
+            {
+              "text": "公園",
+              "furigana": "こうえん"
+            },
+            {
+              "text": "に",
+              "furigana": null
+            },
+            {
+              "text": "行",
+              "furigana": "い"
+            },
+            {
+              "text": "きますか。",
+              "furigana": null
+            }
+          ],
+          "optionsFurigana": [
+            [
+              {
+                "text": "朝",
+                "furigana": "あさ"
+              }
+            ],
+            [
+              {
+                "text": "夜",
+                "furigana": "よる"
+              }
+            ],
+            [
+              {
+                "text": "昼",
+                "furigana": "ひる"
+              }
+            ],
+            [
+              {
+                "text": "夕方",
+                "furigana": "ゆうがた"
+              }
+            ]
+          ]
+        }
+      ],
+      "grammarIds": [
+        "bunpo-400-54"
+      ]
+    },
+    {
+      "id": "news-original-2",
+      "level": "N5",
+      "length": "short",
+      "book": "news",
+      "topic": "Xã hội & Giáo dục",
+      "estimatedMinutes": 2,
+      "title": "Thư viện",
+      "source": "Nihongo Nin · Biên soạn",
+      "body": [
+        {
+          "text": "学校",
+          "furigana": "がっこう"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "近",
+          "furigana": "ちか"
+        },
+        {
+          "text": "くに",
+          "furigana": null
+        },
+        {
+          "text": "図書館",
+          "furigana": "としょかん"
+        },
+        {
+          "text": "があります。たけしさんはそこで",
+          "furigana": null
+        },
+        {
+          "text": "本",
+          "furigana": "ほん"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "読",
+          "furigana": "よ"
+        },
+        {
+          "text": "みます。",
+          "furigana": null
+        },
+        {
+          "text": "図書館",
+          "furigana": "としょかん"
+        },
+        {
+          "text": "は",
+          "furigana": null
+        },
+        {
+          "text": "静",
+          "furigana": "しず"
+        },
+        {
+          "text": "かです。",
+          "furigana": null
+        }
+      ],
+      "translationVi": "Gần trường có thư viện. Takeshi đọc sách ở đó. Thư viện yên tĩnh.",
+      "questions": [
+        {
+          "question": "たけしさんは何をしますか。",
+          "questionVi": "Takeshi làm gì?",
+          "options": [
+            "寝ます",
+            "本を読みます",
+            "走ります",
+            "食べます"
+          ],
+          "optionsVi": [
+            "Ngủ",
+            "Đọc sách",
+            "Chạy",
+            "Ăn"
+          ],
+          "correctIndex": 1,
+          "explanation": "本を読みます nghĩa là đọc sách.",
+          "questionType": "detail",
+          "questionFurigana": [
+            {
+              "text": "たけしさんは",
+              "furigana": null
+            },
+            {
+              "text": "何",
+              "furigana": "なに"
+            },
+            {
+              "text": "をしますか。",
+              "furigana": null
+            }
+          ],
+          "optionsFurigana": [
+            [
+              {
+                "text": "寝",
+                "furigana": "ね"
+              },
+              {
+                "text": "ます",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "本",
+                "furigana": "ほん"
+              },
+              {
+                "text": "を",
+                "furigana": null
+              },
+              {
+                "text": "読",
+                "furigana": "よ"
+              },
+              {
+                "text": "みます",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "走",
+                "furigana": "はし"
+              },
+              {
+                "text": "ります",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "食",
+                "furigana": "た"
+              },
+              {
+                "text": "べます",
+                "furigana": null
+              }
+            ]
+          ]
+        }
+      ],
+      "grammarIds": [
+        "bunpo-400-54"
+      ]
+    },
+    {
+      "id": "news-original-3",
+      "level": "N4",
+      "length": "short",
+      "book": "news",
+      "topic": "Văn hóa",
+      "estimatedMinutes": 2,
+      "title": "Lễ hội",
+      "source": "Nihongo Nin · Biên soạn",
+      "body": [
+        {
+          "text": "土曜日",
+          "furigana": "どようび"
+        },
+        {
+          "text": "に",
+          "furigana": null
+        },
+        {
+          "text": "町",
+          "furigana": "まち"
+        },
+        {
+          "text": "でお",
+          "furigana": null
+        },
+        {
+          "text": "祭",
+          "furigana": "まつ"
+        },
+        {
+          "text": "りがありました。",
+          "furigana": null
+        },
+        {
+          "text": "雨",
+          "furigana": "あめ"
+        },
+        {
+          "text": "が",
+          "furigana": null
+        },
+        {
+          "text": "降",
+          "furigana": "ふ"
+        },
+        {
+          "text": "ったので、コンサートは",
+          "furigana": null
+        },
+        {
+          "text": "午後",
+          "furigana": "ごご"
+        },
+        {
+          "text": "に",
+          "furigana": null
+        },
+        {
+          "text": "始",
+          "furigana": "はじ"
+        },
+        {
+          "text": "まりました。",
+          "furigana": null
+        }
+      ],
+      "translationVi": "Thứ Bảy thị trấn có lễ hội. Vì trời mưa nên hòa nhạc bắt đầu vào buổi chiều.",
+      "questions": [
+        {
+          "question": "コンサートはいつ始まりましたか。",
+          "questionVi": "Buổi hòa nhạc bắt đầu lúc nào?",
+          "options": [
+            "朝",
+            "日曜日",
+            "午後",
+            "夜"
+          ],
+          "optionsVi": [
+            "Sáng",
+            "Chủ nhật",
+            "Buổi chiều",
+            "Tối"
+          ],
+          "correctIndex": 2,
+          "explanation": "午後 là buổi chiều; ので nêu nguyên nhân.",
+          "questionType": "detail",
+          "questionFurigana": [
+            {
+              "text": "コンサートはいつ",
+              "furigana": null
+            },
+            {
+              "text": "始",
+              "furigana": "はじ"
+            },
+            {
+              "text": "まりましたか。",
+              "furigana": null
+            }
+          ],
+          "optionsFurigana": [
+            [
+              {
+                "text": "朝",
+                "furigana": "あさ"
+              }
+            ],
+            [
+              {
+                "text": "日曜日",
+                "furigana": "にちようび"
+              }
+            ],
+            [
+              {
+                "text": "午後",
+                "furigana": "ごご"
+              }
+            ],
+            [
+              {
+                "text": "夜",
+                "furigana": "よる"
+              }
+            ]
+          ]
+        }
+      ],
+      "grammarIds": [
+        "bunpo-400-54"
+      ]
+    },
+    {
+      "id": "news-original-4",
+      "level": "N4",
+      "length": "short",
+      "book": "news",
+      "topic": "Sức khỏe",
+      "estimatedMinutes": 2,
+      "title": "Đi bộ",
+      "source": "Nihongo Nin · Biên soạn",
+      "body": [
+        {
+          "text": "山田",
+          "furigana": "やまだ"
+        },
+        {
+          "text": "さんは",
+          "furigana": null
+        },
+        {
+          "text": "健康",
+          "furigana": "けんこう"
+        },
+        {
+          "text": "のために",
+          "furigana": null
+        },
+        {
+          "text": "毎日",
+          "furigana": "まいにち"
+        },
+        {
+          "text": "歩",
+          "furigana": "ある"
+        },
+        {
+          "text": "いています。",
+          "furigana": null
+        },
+        {
+          "text": "忙",
+          "furigana": "いそが"
+        },
+        {
+          "text": "しい",
+          "furigana": null
+        },
+        {
+          "text": "日",
+          "furigana": "ひ"
+        },
+        {
+          "text": "も",
+          "furigana": null
+        },
+        {
+          "text": "駅",
+          "furigana": "えき"
+        },
+        {
+          "text": "まで",
+          "furigana": null
+        },
+        {
+          "text": "歩",
+          "furigana": "ある"
+        },
+        {
+          "text": "くようにしています。",
+          "furigana": null
+        }
+      ],
+      "translationVi": "Yamada đi bộ mỗi ngày để giữ sức khỏe. Ngay cả ngày bận, anh cố đi bộ đến ga.",
+      "questions": [
+        {
+          "question": "忙しい日、山田さんはどうしますか。",
+          "questionVi": "Ngày bận, Yamada làm gì?",
+          "options": [
+            "駅まで歩きます",
+            "家で寝ます",
+            "車で旅行します",
+            "駅で食べます"
+          ],
+          "optionsVi": [
+            "Đi bộ đến ga",
+            "Ngủ ở nhà",
+            "Đi du lịch bằng xe",
+            "Ăn ở ga"
+          ],
+          "correctIndex": 0,
+          "explanation": "ようにしています diễn tả thói quen có ý thức.",
+          "questionType": "detail",
+          "questionFurigana": [
+            {
+              "text": "忙",
+              "furigana": "いそが"
+            },
+            {
+              "text": "しい",
+              "furigana": null
+            },
+            {
+              "text": "日",
+              "furigana": "ひ"
+            },
+            {
+              "text": "、",
+              "furigana": null
+            },
+            {
+              "text": "山田",
+              "furigana": "やまだ"
+            },
+            {
+              "text": "さんはどうしますか。",
+              "furigana": null
+            }
+          ],
+          "optionsFurigana": [
+            [
+              {
+                "text": "駅",
+                "furigana": "えき"
+              },
+              {
+                "text": "まで",
+                "furigana": null
+              },
+              {
+                "text": "歩",
+                "furigana": "ある"
+              },
+              {
+                "text": "きます",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "家",
+                "furigana": "いえ"
+              },
+              {
+                "text": "で",
+                "furigana": null
+              },
+              {
+                "text": "寝",
+                "furigana": "ね"
+              },
+              {
+                "text": "ます",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "車",
+                "furigana": "くるま"
+              },
+              {
+                "text": "で",
+                "furigana": null
+              },
+              {
+                "text": "旅行",
+                "furigana": "りょこう"
+              },
+              {
+                "text": "します",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "駅",
+                "furigana": "えき"
+              },
+              {
+                "text": "で",
+                "furigana": null
+              },
+              {
+                "text": "食",
+                "furigana": "た"
+              },
+              {
+                "text": "べます",
+                "furigana": null
+              }
+            ]
+          ]
+        }
+      ],
+      "grammarIds": [
+        "bunpo-400-164"
+      ]
+    },
+    {
+      "id": "news-original-5",
+      "level": "N3",
+      "length": "short",
+      "book": "news",
+      "topic": "Khoa học & Công nghệ",
+      "estimatedMinutes": 2,
+      "title": "Thông báo thiên tai",
+      "source": "Nihongo Nin · Biên soạn",
+      "body": [
+        {
+          "text": "市",
+          "furigana": "し"
+        },
+        {
+          "text": "は",
+          "furigana": null
+        },
+        {
+          "text": "災害",
+          "furigana": "さいがい"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "情報",
+          "furigana": "じょうほう"
+        },
+        {
+          "text": "をアプリでも",
+          "furigana": null
+        },
+        {
+          "text": "知",
+          "furigana": "し"
+        },
+        {
+          "text": "らせています。ネットが",
+          "furigana": null
+        },
+        {
+          "text": "使",
+          "furigana": "つか"
+        },
+        {
+          "text": "えない",
+          "furigana": null
+        },
+        {
+          "text": "場合",
+          "furigana": "ばあい"
+        },
+        {
+          "text": "に",
+          "furigana": null
+        },
+        {
+          "text": "備",
+          "furigana": "そな"
+        },
+        {
+          "text": "えて、ラジオでも",
+          "furigana": null
+        },
+        {
+          "text": "確認",
+          "furigana": "かくにん"
+        },
+        {
+          "text": "できるようにしています。",
+          "furigana": null
+        }
+      ],
+      "translationVi": "Thành phố cũng báo tin thiên tai qua ứng dụng. Để phòng khi không dùng được mạng, thông tin còn có thể được kiểm tra qua radio.",
+      "questions": [
+        {
+          "question": "ラジオでも知らせるのはなぜですか。",
+          "questionVi": "Vì sao còn thông báo qua radio?",
+          "options": [
+            "アプリが有料だから",
+            "ネットが使えない場合に備えるため",
+            "市役所が閉まるから",
+            "ニュースが少ないから"
+          ],
+          "optionsVi": [
+            "Vì ứng dụng mất phí",
+            "Để phòng khi không dùng được mạng",
+            "Vì tòa thị chính đóng cửa",
+            "Vì ít tin tức"
+          ],
+          "correctIndex": 1,
+          "explanation": "場合に備えて nghĩa là để phòng trường hợp đó.",
+          "questionType": "detail",
+          "questionFurigana": [
+            {
+              "text": "ラジオでも",
+              "furigana": null
+            },
+            {
+              "text": "知らせ",
+              "furigana": "しらせ"
+            },
+            {
+              "text": "るのはなぜですか。",
+              "furigana": null
+            }
+          ],
+          "optionsFurigana": [
+            [
+              {
+                "text": "アプリが",
+                "furigana": null
+              },
+              {
+                "text": "有料",
+                "furigana": "ゆうりょう"
+              },
+              {
+                "text": "だから",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "ネットが",
+                "furigana": null
+              },
+              {
+                "text": "使",
+                "furigana": "つか"
+              },
+              {
+                "text": "えない",
+                "furigana": null
+              },
+              {
+                "text": "場合",
+                "furigana": "ばあい"
+              },
+              {
+                "text": "に",
+                "furigana": null
+              },
+              {
+                "text": "備",
+                "furigana": "そな"
+              },
+              {
+                "text": "えるため",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "市役所",
+                "furigana": "しやくしょ"
+              },
+              {
+                "text": "が",
+                "furigana": null
+              },
+              {
+                "text": "閉",
+                "furigana": "し"
+              },
+              {
+                "text": "まるから",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "ニュースが少ないから",
+                "furigana": null
+              }
+            ]
+          ]
+        }
+      ],
+      "grammarIds": [
+        "bunpo-chuong4-10"
+      ]
+    },
+    {
+      "id": "news-original-6",
+      "level": "N3",
+      "length": "short",
+      "book": "news",
+      "topic": "Kinh tế",
+      "estimatedMinutes": 2,
+      "title": "Chợ nông sản",
+      "source": "Nihongo Nin · Biên soạn",
+      "body": [
+        {
+          "text": "駅前",
+          "furigana": "えきまえ"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "市場",
+          "furigana": "いちば"
+        },
+        {
+          "text": "では、",
+          "furigana": null
+        },
+        {
+          "text": "地元",
+          "furigana": "じもと"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "農家",
+          "furigana": "のうか"
+        },
+        {
+          "text": "が",
+          "furigana": null
+        },
+        {
+          "text": "野菜",
+          "furigana": "やさい"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "売",
+          "furigana": "う"
+        },
+        {
+          "text": "っています。",
+          "furigana": null
+        },
+        {
+          "text": "客",
+          "furigana": "きゃく"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "声",
+          "furigana": "こえ"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "聞",
+          "furigana": "き"
+        },
+        {
+          "text": "いたことから、",
+          "furigana": null
+        },
+        {
+          "text": "小",
+          "furigana": "ちい"
+        },
+        {
+          "text": "さな",
+          "furigana": null
+        },
+        {
+          "text": "袋",
+          "furigana": "ふくろ"
+        },
+        {
+          "text": "でも",
+          "furigana": null
+        },
+        {
+          "text": "売",
+          "furigana": "う"
+        },
+        {
+          "text": "るようになりました。",
+          "furigana": null
+        }
+      ],
+      "translationVi": "Ở chợ trước ga, nông dân địa phương bán rau. Sau khi nghe ý kiến khách hàng, họ bắt đầu bán cả túi nhỏ.",
+      "questions": [
+        {
+          "question": "小さな袋でも売るようになったきっかけは何ですか。",
+          "questionVi": "Điều gì khiến họ bắt đầu bán túi nhỏ?",
+          "options": [
+            "雨が降ったこと",
+            "駅ができたこと",
+            "客の声を聞いたこと",
+            "野菜がなくなったこと"
+          ],
+          "optionsVi": [
+            "Trời mưa",
+            "Có ga mới",
+            "Nghe ý kiến khách hàng",
+            "Hết rau"
+          ],
+          "correctIndex": 2,
+          "explanation": "ことから nêu nguyên nhân dẫn đến thay đổi.",
+          "questionType": "detail",
+          "questionFurigana": [
+            {
+              "text": "小",
+              "furigana": "ちい"
+            },
+            {
+              "text": "さな",
+              "furigana": null
+            },
+            {
+              "text": "袋",
+              "furigana": "ふくろ"
+            },
+            {
+              "text": "でも",
+              "furigana": null
+            },
+            {
+              "text": "売",
+              "furigana": "う"
+            },
+            {
+              "text": "るようになったきっかけは",
+              "furigana": null
+            },
+            {
+              "text": "何",
+              "furigana": "なに"
+            },
+            {
+              "text": "ですか。",
+              "furigana": null
+            }
+          ],
+          "optionsFurigana": [
+            [
+              {
+                "text": "雨",
+                "furigana": "あめ"
+              },
+              {
+                "text": "が",
+                "furigana": null
+              },
+              {
+                "text": "降",
+                "furigana": "ふ"
+              },
+              {
+                "text": "ったこと",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "駅",
+                "furigana": "えき"
+              },
+              {
+                "text": "ができたこと",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "客",
+                "furigana": "きゃく"
+              },
+              {
+                "text": "の",
+                "furigana": null
+              },
+              {
+                "text": "声",
+                "furigana": "こえ"
+              },
+              {
+                "text": "を",
+                "furigana": null
+              },
+              {
+                "text": "聞",
+                "furigana": "き"
+              },
+              {
+                "text": "いたこと",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "野菜",
+                "furigana": "やさい"
+              },
+              {
+                "text": "がなくなったこと",
+                "furigana": null
+              }
+            ]
+          ]
+        }
+      ],
+      "grammarIds": [
+        "bunpo-400-132"
+      ]
+    },
+    {
+      "id": "news-original-7",
+      "level": "N2",
+      "length": "short",
+      "book": "news",
+      "topic": "Xã hội & Giáo dục",
+      "estimatedMinutes": 2,
+      "title": "Thư viện cộng đồng",
+      "source": "Nihongo Nin · Biên soạn",
+      "body": [
+        {
+          "text": "地域",
+          "furigana": "ちいき"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "図書館",
+          "furigana": "としょかん"
+        },
+        {
+          "text": "は、",
+          "furigana": null
+        },
+        {
+          "text": "本",
+          "furigana": "ほん"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "貸",
+          "furigana": "か"
+        },
+        {
+          "text": "し",
+          "furigana": null
+        },
+        {
+          "text": "出",
+          "furigana": "だ"
+        },
+        {
+          "text": "しに",
+          "furigana": null
+        },
+        {
+          "text": "加",
+          "furigana": "くわ"
+        },
+        {
+          "text": "え、",
+          "furigana": null
+        },
+        {
+          "text": "住民",
+          "furigana": "じゅうみん"
+        },
+        {
+          "text": "が",
+          "furigana": null
+        },
+        {
+          "text": "交流",
+          "furigana": "こうりゅう"
+        },
+        {
+          "text": "できる",
+          "furigana": null
+        },
+        {
+          "text": "場",
+          "furigana": "ば"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "設",
+          "furigana": "もう"
+        },
+        {
+          "text": "けている。",
+          "furigana": null
+        },
+        {
+          "text": "利用者",
+          "furigana": "りようしゃ"
+        },
+        {
+          "text": "が",
+          "furigana": null
+        },
+        {
+          "text": "増",
+          "furigana": "ふ"
+        },
+        {
+          "text": "えるにつれて",
+          "furigana": null
+        },
+        {
+          "text": "静",
+          "furigana": "しず"
+        },
+        {
+          "text": "かな",
+          "furigana": null
+        },
+        {
+          "text": "読書",
+          "furigana": "どくしょ"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "場所",
+          "furigana": "ばしょ"
+        },
+        {
+          "text": "も",
+          "furigana": null
+        },
+        {
+          "text": "必要",
+          "furigana": "ひつよう"
+        },
+        {
+          "text": "だという",
+          "furigana": null
+        },
+        {
+          "text": "声",
+          "furigana": "こえ"
+        },
+        {
+          "text": "が",
+          "furigana": null
+        },
+        {
+          "text": "上",
+          "furigana": "あ"
+        },
+        {
+          "text": "がり、",
+          "furigana": null
+        },
+        {
+          "text": "部屋",
+          "furigana": "へや"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "分",
+          "furigana": "わ"
+        },
+        {
+          "text": "けることにした。",
+          "furigana": null
+        }
+      ],
+      "translationVi": "Thư viện địa phương ngoài cho mượn sách còn tạo nơi giao lưu. Khi số người dùng tăng, có ý kiến cần nơi đọc yên tĩnh nên thư viện quyết định chia phòng.",
+      "questions": [
+        {
+          "question": "なぜ部屋を分けることにしたのか。",
+          "questionVi": "Vì sao quyết định chia phòng?",
+          "options": [
+            "貸し出しをやめるため",
+            "静かな読書の場所も必要だから",
+            "交流を禁止するため",
+            "本を減らすため"
+          ],
+          "optionsVi": [
+            "Để ngừng cho mượn sách",
+            "Vì cũng cần nơi đọc yên tĩnh",
+            "Để cấm giao lưu",
+            "Để giảm sách"
+          ],
+          "correctIndex": 1,
+          "explanation": "につれて biểu thị hai thay đổi song song.",
+          "questionType": "detail",
+          "questionFurigana": [
+            {
+              "text": "なぜ",
+              "furigana": null
+            },
+            {
+              "text": "部屋",
+              "furigana": "へや"
+            },
+            {
+              "text": "を",
+              "furigana": null
+            },
+            {
+              "text": "分",
+              "furigana": "わ"
+            },
+            {
+              "text": "けることにしたのか。",
+              "furigana": null
+            }
+          ],
+          "optionsFurigana": [
+            [
+              {
+                "text": "貸し出しをやめるため",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "静",
+                "furigana": "しず"
+              },
+              {
+                "text": "かな",
+                "furigana": null
+              },
+              {
+                "text": "読書",
+                "furigana": "どくしょ"
+              },
+              {
+                "text": "の",
+                "furigana": null
+              },
+              {
+                "text": "場所",
+                "furigana": "ばしょ"
+              },
+              {
+                "text": "も",
+                "furigana": null
+              },
+              {
+                "text": "必要",
+                "furigana": "ひつよう"
+              },
+              {
+                "text": "だから",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "交流",
+                "furigana": "こうりゅう"
+              },
+              {
+                "text": "を",
+                "furigana": null
+              },
+              {
+                "text": "禁止",
+                "furigana": "きんし"
+              },
+              {
+                "text": "するため",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "本",
+                "furigana": "ほん"
+              },
+              {
+                "text": "を",
+                "furigana": null
+              },
+              {
+                "text": "減",
+                "furigana": "へ"
+              },
+              {
+                "text": "らすため",
+                "furigana": null
+              }
+            ]
+          ]
+        }
+      ],
+      "grammarIds": [
+        "bunpo-400-233"
+      ]
+    },
+    {
+      "id": "news-original-8",
+      "level": "N2",
+      "length": "short",
+      "book": "news",
+      "topic": "Khoa học & Công nghệ",
+      "estimatedMinutes": 2,
+      "title": "Tiết kiệm điện",
+      "source": "Nihongo Nin · Biên soạn",
+      "body": [
+        {
+          "text": "工場",
+          "furigana": "こうじょう"
+        },
+        {
+          "text": "では、",
+          "furigana": null
+        },
+        {
+          "text": "電力",
+          "furigana": "でんりょく"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "使用量",
+          "furigana": "しようりょう"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "抑",
+          "furigana": "おさ"
+        },
+        {
+          "text": "えるため、",
+          "furigana": null
+        },
+        {
+          "text": "設備",
+          "furigana": "せつび"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "稼働時間",
+          "furigana": "かどうじかん"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "見直",
+          "furigana": "みなお"
+        },
+        {
+          "text": "した。その",
+          "furigana": null
+        },
+        {
+          "text": "結果",
+          "furigana": "けっか"
+        },
+        {
+          "text": "、",
+          "furigana": null
+        },
+        {
+          "text": "生産量",
+          "furigana": "せいさんりょう"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "維持",
+          "furigana": "いじ"
+        },
+        {
+          "text": "しながら、",
+          "furigana": null
+        },
+        {
+          "text": "電気代",
+          "furigana": "でんきだい"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "減",
+          "furigana": "へ"
+        },
+        {
+          "text": "らすことができた。",
+          "furigana": null
+        }
+      ],
+      "translationVi": "Nhà máy xem lại thời gian vận hành thiết bị để giảm lượng điện sử dụng. Nhờ đó họ giảm được tiền điện trong khi duy trì sản lượng.",
+      "questions": [
+        {
+          "question": "見直しの結果はどうなったか。",
+          "questionVi": "Kết quả xem xét lại là gì?",
+          "options": [
+            "生産を停止した",
+            "電気代が増えた",
+            "生産量を維持して電気代を減らした",
+            "設備をすべて交換した"
+          ],
+          "optionsVi": [
+            "Ngừng sản xuất",
+            "Tiền điện tăng",
+            "Duy trì sản lượng và giảm tiền điện",
+            "Thay toàn bộ thiết bị"
+          ],
+          "correctIndex": 2,
+          "explanation": "ながら nối hai trạng thái cùng tồn tại.",
+          "questionType": "detail",
+          "questionFurigana": [
+            {
+              "text": "見直",
+              "furigana": "みなお"
+            },
+            {
+              "text": "しの",
+              "furigana": null
+            },
+            {
+              "text": "結果",
+              "furigana": "けっか"
+            },
+            {
+              "text": "はどうなったか。",
+              "furigana": null
+            }
+          ],
+          "optionsFurigana": [
+            [
+              {
+                "text": "生産",
+                "furigana": "せいさん"
+              },
+              {
+                "text": "を",
+                "furigana": null
+              },
+              {
+                "text": "停止",
+                "furigana": "ていし"
+              },
+              {
+                "text": "した",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "電気代",
+                "furigana": "でんきだい"
+              },
+              {
+                "text": "が",
+                "furigana": null
+              },
+              {
+                "text": "増",
+                "furigana": "ふ"
+              },
+              {
+                "text": "えた",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "生産量",
+                "furigana": "せいさんりょう"
+              },
+              {
+                "text": "を",
+                "furigana": null
+              },
+              {
+                "text": "維持",
+                "furigana": "いじ"
+              },
+              {
+                "text": "して",
+                "furigana": null
+              },
+              {
+                "text": "電気代",
+                "furigana": "でんきだい"
+              },
+              {
+                "text": "を",
+                "furigana": null
+              },
+              {
+                "text": "減",
+                "furigana": "へ"
+              },
+              {
+                "text": "らした",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "設備",
+                "furigana": "せつび"
+              },
+              {
+                "text": "をすべて",
+                "furigana": null
+              },
+              {
+                "text": "交換",
+                "furigana": "こうかん"
+              },
+              {
+                "text": "した",
+                "furigana": null
+              }
+            ]
+          ]
+        }
+      ],
+      "grammarIds": [
+        "bunpo-400-8"
+      ]
+    },
+    {
+      "id": "news-original-9",
+      "level": "N1",
+      "length": "short",
+      "book": "news",
+      "topic": "Kinh tế",
+      "estimatedMinutes": 2,
+      "title": "Giá trị nghề thủ công",
+      "source": "Nihongo Nin · Biên soạn",
+      "body": [
+        {
+          "text": "伝統産業",
+          "furigana": "でんとうさんぎょう"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "継承",
+          "furigana": "けいしょう"
+        },
+        {
+          "text": "は、",
+          "furigana": null
+        },
+        {
+          "text": "技術",
+          "furigana": "ぎじゅつ"
+        },
+        {
+          "text": "をそのまま",
+          "furigana": null
+        },
+        {
+          "text": "保存",
+          "furigana": "ほぞん"
+        },
+        {
+          "text": "することにとどまらない。",
+          "furigana": null
+        },
+        {
+          "text": "需要",
+          "furigana": "じゅよう"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "変化",
+          "furigana": "へんか"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "見極",
+          "furigana": "みきわ"
+        },
+        {
+          "text": "めつつ、",
+          "furigana": null
+        },
+        {
+          "text": "地域",
+          "furigana": "ちいき"
+        },
+        {
+          "text": "ならではの",
+          "furigana": null
+        },
+        {
+          "text": "価値",
+          "furigana": "かち"
+        },
+        {
+          "text": "をいかに",
+          "furigana": null
+        },
+        {
+          "text": "伝",
+          "furigana": "つた"
+        },
+        {
+          "text": "えるかが",
+          "furigana": null
+        },
+        {
+          "text": "問",
+          "furigana": "と"
+        },
+        {
+          "text": "われている。",
+          "furigana": null
+        }
+      ],
+      "translationVi": "Kế thừa ngành nghề truyền thống còn bao gồm nhiều việc ngoài bảo tồn kỹ thuật. Cần cân nhắc thay đổi nhu cầu và tìm cách truyền tải giá trị riêng của địa phương.",
+      "questions": [
+        {
+          "question": "筆者が重視していることは何か。",
+          "questionVi": "Tác giả coi trọng điều gì?",
+          "options": [
+            "技術を一切変えないこと",
+            "需要を無視すること",
+            "地域の価値を需要に応じて伝えること",
+            "伝統産業を廃止すること"
+          ],
+          "optionsVi": [
+            "Giữ nguyên toàn bộ kỹ thuật",
+            "Phớt lờ nhu cầu",
+            "Truyền tải giá trị địa phương theo nhu cầu",
+            "Bỏ ngành nghề truyền thống"
+          ],
+          "correctIndex": 2,
+          "explanation": "にとどまらない mở rộng phạm vi; つつ diễn tả đồng thời.",
+          "questionType": "detail",
+          "questionFurigana": [
+            {
+              "text": "筆者",
+              "furigana": "ひっしゃ"
+            },
+            {
+              "text": "が",
+              "furigana": null
+            },
+            {
+              "text": "重視",
+              "furigana": "じゅうし"
+            },
+            {
+              "text": "していることは",
+              "furigana": null
+            },
+            {
+              "text": "何",
+              "furigana": "なに"
+            },
+            {
+              "text": "か。",
+              "furigana": null
+            }
+          ],
+          "optionsFurigana": [
+            [
+              {
+                "text": "技術",
+                "furigana": "ぎじゅつ"
+              },
+              {
+                "text": "を",
+                "furigana": null
+              },
+              {
+                "text": "一切",
+                "furigana": "いっさい"
+              },
+              {
+                "text": "変",
+                "furigana": "か"
+              },
+              {
+                "text": "えないこと",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "需要",
+                "furigana": "じゅよう"
+              },
+              {
+                "text": "を",
+                "furigana": null
+              },
+              {
+                "text": "無視",
+                "furigana": "むし"
+              },
+              {
+                "text": "すること",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "地域",
+                "furigana": "ちいき"
+              },
+              {
+                "text": "の",
+                "furigana": null
+              },
+              {
+                "text": "価値",
+                "furigana": "かち"
+              },
+              {
+                "text": "を",
+                "furigana": null
+              },
+              {
+                "text": "需要",
+                "furigana": "じゅよう"
+              },
+              {
+                "text": "に応じて",
+                "furigana": null
+              },
+              {
+                "text": "伝",
+                "furigana": "つた"
+              },
+              {
+                "text": "えること",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "伝統産業",
+                "furigana": "でんとうさんぎょう"
+              },
+              {
+                "text": "を",
+                "furigana": null
+              },
+              {
+                "text": "廃止",
+                "furigana": "はいし"
+              },
+              {
+                "text": "すること",
+                "furigana": null
+              }
+            ]
+          ]
+        }
+      ],
+      "grammarIds": [
+        "bunpo-400-251"
+      ]
+    },
+    {
+      "id": "news-original-10",
+      "level": "N1",
+      "length": "short",
+      "book": "news",
+      "topic": "Xã hội & Giáo dục",
+      "estimatedMinutes": 2,
+      "title": "Kiểm chứng thông tin",
+      "source": "Nihongo Nin · Biên soạn",
+      "body": [
+        {
+          "text": "情報",
+          "furigana": "じょうほう"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "迅速",
+          "furigana": "じんそく"
+        },
+        {
+          "text": "に",
+          "furigana": null
+        },
+        {
+          "text": "共有",
+          "furigana": "きょうゆう"
+        },
+        {
+          "text": "できることは、",
+          "furigana": null
+        },
+        {
+          "text": "災害時",
+          "furigana": "さいがいじ"
+        },
+        {
+          "text": "には",
+          "furigana": null
+        },
+        {
+          "text": "大",
+          "furigana": "おお"
+        },
+        {
+          "text": "きな",
+          "furigana": null
+        },
+        {
+          "text": "利点",
+          "furigana": "りてん"
+        },
+        {
+          "text": "となる。もっとも、",
+          "furigana": null
+        },
+        {
+          "text": "確認",
+          "furigana": "かくにん"
+        },
+        {
+          "text": "を",
+          "furigana": null
+        },
+        {
+          "text": "欠",
+          "furigana": "か"
+        },
+        {
+          "text": "いた",
+          "furigana": null
+        },
+        {
+          "text": "情報",
+          "furigana": "じょうほう"
+        },
+        {
+          "text": "が",
+          "furigana": null
+        },
+        {
+          "text": "拡散",
+          "furigana": "かくさん"
+        },
+        {
+          "text": "すれば、かえって",
+          "furigana": null
+        },
+        {
+          "text": "避難",
+          "furigana": "ひなん"
+        },
+        {
+          "text": "の",
+          "furigana": null
+        },
+        {
+          "text": "妨",
+          "furigana": "さまた"
+        },
+        {
+          "text": "げにもなりかねない。",
+          "furigana": null
+        }
+      ],
+      "translationVi": "Chia sẻ thông tin nhanh là lợi thế lớn khi có thiên tai. Tuy nhiên, thông tin chưa kiểm chứng lan truyền có thể cản trở sơ tán.",
+      "questions": [
+        {
+          "question": "筆者が注意を促しているのは何か。",
+          "questionVi": "Tác giả cảnh báo điều gì?",
+          "options": [
+            "情報共有を速くすることだけ",
+            "未確認の情報が避難を妨げる可能性",
+            "避難情報を一切共有しないこと",
+            "災害時に情報が不要なこと"
+          ],
+          "optionsVi": [
+            "Chỉ tăng tốc chia sẻ",
+            "Thông tin chưa xác minh cản trở sơ tán",
+            "Không chia sẻ tin sơ tán",
+            "Không cần thông tin khi có thiên tai"
+          ],
+          "correctIndex": 1,
+          "explanation": "かねない diễn tả khả năng xảy ra kết quả tiêu cực.",
+          "questionType": "detail",
+          "questionFurigana": [
+            {
+              "text": "筆者",
+              "furigana": "ひっしゃ"
+            },
+            {
+              "text": "が",
+              "furigana": null
+            },
+            {
+              "text": "注意",
+              "furigana": "ちゅうい"
+            },
+            {
+              "text": "を",
+              "furigana": null
+            },
+            {
+              "text": "促",
+              "furigana": "うなが"
+            },
+            {
+              "text": "しているのは",
+              "furigana": null
+            },
+            {
+              "text": "何",
+              "furigana": "なに"
+            },
+            {
+              "text": "か。",
+              "furigana": null
+            }
+          ],
+          "optionsFurigana": [
+            [
+              {
+                "text": "情報共有",
+                "furigana": "じょうほうきょうゆう"
+              },
+              {
+                "text": "を",
+                "furigana": null
+              },
+              {
+                "text": "速",
+                "furigana": "はや"
+              },
+              {
+                "text": "くすることだけ",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "未確認",
+                "furigana": "みかくにん"
+              },
+              {
+                "text": "の",
+                "furigana": null
+              },
+              {
+                "text": "情報",
+                "furigana": "じょうほう"
+              },
+              {
+                "text": "が",
+                "furigana": null
+              },
+              {
+                "text": "避難",
+                "furigana": "ひなん"
+              },
+              {
+                "text": "を",
+                "furigana": null
+              },
+              {
+                "text": "妨",
+                "furigana": "さまた"
+              },
+              {
+                "text": "げる",
+                "furigana": null
+              },
+              {
+                "text": "可能性",
+                "furigana": "かのうせい"
+              }
+            ],
+            [
+              {
+                "text": "避難",
+                "furigana": "ひなん"
+              },
+              {
+                "text": "情報",
+                "furigana": "じょうほう"
+              },
+              {
+                "text": "を",
+                "furigana": null
+              },
+              {
+                "text": "一切",
+                "furigana": "いっさい"
+              },
+              {
+                "text": "共有",
+                "furigana": "きょうゆう"
+              },
+              {
+                "text": "しないこと",
+                "furigana": null
+              }
+            ],
+            [
+              {
+                "text": "災害時",
+                "furigana": "さいがいじ"
+              },
+              {
+                "text": "に",
+                "furigana": null
+              },
+              {
+                "text": "情報",
+                "furigana": "じょうほう"
+              },
+              {
+                "text": "が",
+                "furigana": null
+              },
+              {
+                "text": "不要",
+                "furigana": "ふよう"
+              },
+              {
+                "text": "なこと",
+                "furigana": null
+              }
+            ]
+          ]
+        }
+      ],
+      "grammarIds": [
+        "bunpo-400-326"
+      ]
+    }
+  ]
 }

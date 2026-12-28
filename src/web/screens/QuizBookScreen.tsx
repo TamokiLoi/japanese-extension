@@ -93,6 +93,7 @@ export function QuizBookScreen(props: {
   onOpenGokaku?: () => void;
 } = {}) {
   if (props.targetId === "lib~quiz~gokaku-n1~N1") return <GokakuN1Study />;
+  if (props.targetId?.startsWith("gokaku-section~")) return <GokakuN1Study key={props.targetId} sectionTarget={props.targetId} />;
   return <QuizBookScreenCore {...props} />;
 }
 

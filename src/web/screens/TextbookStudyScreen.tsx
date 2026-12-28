@@ -124,7 +124,7 @@ export function TextbookStudyScreen({ initialBook, onOpen, onSelectBook }: {
       if (id?.startsWith("extra~")) onOpen(screen, id);
       else onOpen(screen, id);
     }} />}
-    {!extra && visibleBooks.includes(book) && book === "gokaku" && <GokakuN1Study onOpenSection={target => onOpen("quizBook", target)} />}
+    {!extra && visibleBooks.includes(book) && book === "gokaku" && <GokakuN1Study key={initialBook} sectionTarget={initialBook?.startsWith("gokaku~") ? initialBook.replace(/^gokaku~/, "gokaku-section~") : undefined} onOpenSection={target => onOpen("quizBook", target)} />}
     {!extra && visibleBooks.includes(book) && book !== "gokaku" && <section className="space-y-3 rounded-2xl border border-border bg-card p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-xl font-semibold">{books[book]}</h2>
