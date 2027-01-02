@@ -106,6 +106,8 @@ export interface ReadingPassage {
   // instead of one dense translated block. Optional: older/not-yet-processed
   // passages fall back to translationVi as a single block.
   sentencesVi?: string[];
+  // Source translations aligned to the article's paragraphStart boundaries.
+  paragraphsVi?: string[];
   questions: ReadingQuestion[];
   // Optional worked-analysis note (Vietnamese) adapted from the source
   // book's own "how to think through this" walkthrough -- e.g. Taisaku

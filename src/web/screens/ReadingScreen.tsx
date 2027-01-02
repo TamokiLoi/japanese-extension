@@ -59,6 +59,8 @@ import { FilterSheet, FilterGroup, FilterChipOption } from "../components/Filter
 import { LoadingScreen } from "../components/LoadingScreen.tsx";
 import { hasJapaneseVoice, onVoicesChanged, speakJapanese } from "../lib/speak.ts";
 import { JLPT_LEISURE_BY_ID } from "../data/jlptLeisurePilot.ts";
+import { newsIllustration } from "../data/newsIllustrations.ts";
+import { NEWS_TITLE_JA } from "../data/newsTitlesJa.ts";
 
 function timelineLabel(passage: ReadingPassage): string {
   const min = passage.estimatedMinutes;
@@ -211,6 +213,7 @@ function renderAnnotatedText(
 function ReadingBody({
   passage,
   showFurigana,
+  showParagraphTranslation = false,
   referenceTerms = [],
   highlightReferences = false,
   onLookupVocab,
@@ -218,6 +221,7 @@ function ReadingBody({
 }: {
   passage: ReadingPassage;
   showFurigana: boolean;
+  showParagraphTranslation?: boolean;
   referenceTerms?: ReferenceTerm[];
   highlightReferences?: boolean;
   onLookupVocab?: (vocabId: string) => void;
@@ -237,7 +241,8 @@ function ReadingBody({
     return (
       <div className="space-y-5">
       {paragraphs.map((paragraph, pi) => (
-          <p key={pi}>
+          <div key={pi}>
+            <p>
             {paragraph.map((seg, i) => {
               const text = seg.paragraphStart ? seg.text.replace(/^\n+/u, "") : seg.text;
               const sourceOffset = articleOffset + seg.text.length - text.length;
@@ -249,7 +254,11 @@ function ReadingBody({
                 </ruby>
               ) : <span key={i}>{renderTextWithReferences(text, referenceTerms, highlightReferences, underlineRanges, sourceOffset, onLookupVocab, lookupRanges)}</span>;
             })}
-          </p>
+            </p>
+            {showParagraphTranslation && passage.paragraphsVi?.[pi] ? (
+              <p className="mt-2 border-l-2 border-amber-300 pl-3 text-sm leading-relaxed text-neutral-500">{passage.paragraphsVi[pi]}</p>
+            ) : null}
+          </div>
         ))}
       </div>
     );
@@ -512,6 +521,7 @@ function AiStoryReadingBody({
 
 function StorySpeechControls({
   available,
+  playLabel = "Nghe truyện",
   status,
   activeSentenceIndex,
   sentenceCount,
@@ -522,6 +532,7 @@ function StorySpeechControls({
   onRateChange,
 }: {
   available: boolean;
+  playLabel?: string;
   status: "idle" | "playing" | "paused";
   activeSentenceIndex: number;
   sentenceCount: number;
@@ -541,7 +552,7 @@ function StorySpeechControls({
           className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:bg-neutral-300"
         >
           {status === "playing" ? <Pause size={14} /> : <Play size={14} />}
-          {status === "playing" ? "Tạm dừng" : status === "paused" ? "Tiếp tục" : "Nghe truyện"}
+          {status === "playing" ? "Tạm dừng" : status === "paused" ? "Tiếp tục" : playLabel}
         </button>
         {status !== "idle" ? (
           <button
@@ -691,7 +702,7 @@ export function ReadingScreen({
   const visiblePassages = filtered.filter((p) => {
     if (collection === "library") return true;
     if (state.savedOnly && !state.savedPassageIds.includes(p.id)) return false;
-    if (state.listStatusFilter === "all") return true;
+    if (collection === "news" || state.listStatusFilter === "all") return true;
     const progress = getPassageProgress(p, state.answers);
     if (state.listStatusFilter === "needs-review") return progress.status === "done" && progress.correct < progress.total;
     return progress.status === state.listStatusFilter;
@@ -1391,7 +1402,7 @@ function ListView({
         </p>
       ) : null}
 
-      {!savedOnlyView && collection !== "library" ? (
+      {!savedOnlyView && collection !== "library" && collection !== "news" ? (
         <div className="mt-4 grid grid-cols-2 gap-3">
           <StatCard
             label="Đã hoàn thành"
@@ -1731,7 +1742,7 @@ function ListView({
           </p>
         )
       ) : (
-        <div className={`mt-4 ${libraryShowsJlpt ? "grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" : "flex flex-col gap-2"}`}>
+        <div className={`mt-4 ${libraryShowsJlpt || collection === "news" ? "grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" : "flex flex-col gap-2"}`}>
           {visiblePassages.map((p, i) => {
             const isArticle = p.book === "news" || p.book === "custom";
             const leisureEntry = JLPT_LEISURE_BY_ID.get(p.id);
@@ -1765,6 +1776,30 @@ function ListView({
                       <span>{p.examLabel}</span><span>·</span><span>{timelineLabel(p)}</span><span>·</span><span>{leisureEntry.scenes.length} ảnh</span>
                     </div>
                     <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-neutral-100"><div className={`h-full rounded-full ${leisureComplete ? "bg-emerald-500" : "bg-rose-400"}`} style={{ width: leisureComplete ? "100%" : leisureReadPage > 0 ? `${Math.min(95, (leisureReadPage / leisurePageCount) * 100)}%` : "0%" }} /></div>
+                  </div>
+                </button>
+              );
+            }
+            if (collection === "news") {
+              const art = p.illustration ?? newsIllustration(p.title);
+              const titleJa = NEWS_TITLE_JA[p.id];
+              const hasBody = !p.linkOnly && p.body.length > 0;
+              const hasAudio = hasBody && p.id.startsWith("news-trumjlpt-");
+              const status = progress.status === "done" ? `✓ ${progress.correct}/${progress.total}` : progress.status === "in-progress" ? "Đang làm" : state.lastPassageId === p.id ? "Đọc tiếp" : isSaved ? "Đã lưu" : null;
+              return (
+                <button key={p.id} onClick={() => openPassage(p)} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-neutral-100">
+                    {art ? <img loading="lazy" src={`${import.meta.env.BASE_URL}${art.path}`} alt={art.alt} className="h-full w-full object-cover" /> : null}
+                    {status ? <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-rose-700">{status}</span> : null}
+                    {hasAudio ? <span className="absolute bottom-3 right-3 rounded-md bg-slate-900/85 px-2 py-1 text-[11px] font-bold text-white">♪ AUDIO</span> : null}
+                  </div>
+                  <div className="flex w-full flex-1 flex-col p-4">
+                    <h2 lang={titleJa ? "ja" : "vi"} className="line-clamp-2 font-bold text-neutral-800 transition-colors group-hover:text-primary group-focus-visible:text-primary" title={titleJa ?? p.title}>{titleJa ?? p.title}</h2>
+                    {titleJa ? <p className="mt-1.5 line-clamp-2 text-sm text-neutral-500">{p.title}</p> : null}
+                    <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-3 text-xs font-semibold">
+                      <span className="rounded-md border border-sky-300 bg-sky-100 px-2 py-0.5 text-sky-800">{p.level}</span>
+                      {p.topic ? <span className="rounded-md border border-pink-300 bg-pink-100 px-2 py-0.5 text-pink-800">{p.topic}</span> : null}
+                    </div>
                   </div>
                 </button>
               );
@@ -1843,6 +1878,7 @@ function PassageView({
 }) {
   const confirm = useConfirm();
   const isPracticeNews = passage.book === "news" && passage.id.startsWith("news-original-");
+  const isImportedNews = passage.book === "news" && passage.id.startsWith("news-trumjlpt-");
   const isAiStory = passage.book === "ai-story" || isPracticeNews;
   const isArticle = (passage.book === "news" && !isPracticeNews) || passage.book === "custom";
   const isLinkOnly = passage.linkOnly === true;
@@ -1850,6 +1886,7 @@ function PassageView({
   const answers = state.answers[passage.id] ?? passage.questions.map(() => null);
   const answeredCount = answers.filter((a) => a !== null).length;
   const total = passage.questions.length;
+  const showQuiz = !isArticle || (isImportedNews && total > 0);
   const allAnswered = answeredCount >= total;
   const correctCount = passage.questions.filter((q, qi) => answers[qi] === q.correctIndex).length;
   const inlineVocabLookupEnabled = ["N3", "N2", "N1"].includes(passage.level);
@@ -1884,6 +1921,7 @@ function PassageView({
   const speechRateRef = useRef(speechRate);
   speechRateRef.current = speechRate;
   const leisureEntry = JLPT_LEISURE_BY_ID.get(passage.id);
+  const articleArt = passage.illustration ?? (passage.book === "news" ? newsIllustration(passage.title) : undefined);
   const isLeisureJlpt = !!leisureEntry;
   const leisureRanges = useMemo(() => leisureEntry ? leisurePageRanges(passage.body) : [], [passage.id]);
   const savedLeisurePage = state.leisurePageByPassage[passage.id] ?? 0;
@@ -2092,11 +2130,11 @@ function PassageView({
         <Card className="mt-4 overflow-hidden gap-0 rounded-2xl border-neutral-200 p-2 ring-0">
           <img src={`${import.meta.env.BASE_URL}${leisureScene.path}`} alt={leisureScene.alt} className="max-h-[min(62vw,420px)] w-full rounded-xl object-cover" />
         </Card>
-      ) : passage.illustration ? (
+      ) : articleArt ? (
         <Card className="mt-4 overflow-hidden gap-0 rounded-2xl border-neutral-200 p-2 ring-0">
           <img
-            src={`${import.meta.env.BASE_URL}${passage.illustration.path}`}
-            alt={passage.illustration.alt}
+            src={`${import.meta.env.BASE_URL}${articleArt.path}`}
+            alt={articleArt.alt}
             className="max-h-[min(62vw,420px)] w-full rounded-xl object-cover"
           />
         </Card>
@@ -2109,7 +2147,7 @@ function PassageView({
         </div>
       ) : null}
 
-      {!isArticle ? <div className="mt-4 flex items-center gap-3">
+      {showQuiz ? <div className="mt-4 flex items-center gap-3">
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-neutral-100">
           <div className="h-full rounded-full bg-rose-400" style={{ width: `${total ? (answeredCount / total) * 100 : 0}%` }} />
         </div>
@@ -2149,9 +2187,10 @@ function PassageView({
       </div> : null}
 
       {isPracticeNews && <audio className="mt-4 w-full" controls preload="none" aria-label="Nghe bài đọc" src={`${import.meta.env.BASE_URL}audio/news-original/${passage.id}.mp3`} />}
-      {(isAiStory || isLeisureJlpt) && !isPracticeNews && !isLinkOnly ? (
+      {(isAiStory || isLeisureJlpt || isImportedNews) && !isPracticeNews && !isLinkOnly ? (
         <StorySpeechControls
           available={speechAvailable}
+          playLabel={isImportedNews ? "Nghe bài đọc" : undefined}
           status={speechStatus}
           activeSentenceIndex={activeSpeechSentence}
           sentenceCount={speechSentences.length}
@@ -2195,6 +2234,7 @@ function PassageView({
             <ReadingBody
               passage={passage}
               showFurigana={showFurigana}
+              showParagraphTranslation={showTranslation && !hasMarkdownTable}
               referenceTerms={referenceTerms}
               highlightReferences={highlightReferences}
               onLookupVocab={inlineVocabLookupEnabled ? (id) => void openQuickVocab(id) : undefined}
@@ -2228,7 +2268,7 @@ function PassageView({
         </Card>
       ) : null}
 
-      {showTranslation && (!passage.sentencesVi || hasMarkdownTable) ? (
+      {showTranslation && ((!passage.sentencesVi && !passage.paragraphsVi) || hasMarkdownTable) ? (
         <div className="mt-3 rounded-xl bg-amber-50 p-4 text-sm leading-relaxed text-amber-800">
           {hasMarkdownTable ? <MarkdownTableText text={passage.translationVi} /> : passage.translationVi.split("\n").map((line, i, arr) => (
             <span key={i}>
@@ -2270,7 +2310,7 @@ function PassageView({
         </div>
       ) : null}
 
-      {!isArticle ? <div className="mt-5 flex rounded-xl border border-neutral-200 bg-neutral-50 p-1" role="tablist" aria-label="Nội dung bài đọc">
+      {showQuiz ? <div className="mt-5 flex rounded-xl border border-neutral-200 bg-neutral-50 p-1" role="tablist" aria-label="Nội dung bài đọc">
         <button
           role="tab"
           aria-selected={referenceTab === "questions"}
@@ -2318,7 +2358,7 @@ function PassageView({
         ) : null}
       </div> : null}
 
-      {isArticle ? (hasReferences ? (
+      {!showQuiz ? (hasReferences ? (
         <Card className="mt-5 gap-4 rounded-2xl border-neutral-200 p-4 ring-0">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>

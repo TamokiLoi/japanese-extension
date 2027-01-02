@@ -7,6 +7,7 @@ import readingN3Dokkai115Raw from "../data/reading-n3-dokkai115.json";
 import { JLPT_DATASETS, N2_BOOK_DRILLS } from "./dethiCatalog.ts";
 import { collectJlptReading } from "../lib/jlptReading.ts";
 import readingNewsRaw from "../data/reading-news.json";
+import { NEWS_LEVELS } from "../data/newsLevels.ts";
 import readingAiStoriesRaw from "../data/reading-ai-stories.json";
 import type { ReadingDataset, ReadingPassage, ReadingLength, ReadingBook, ReadingQuestionType } from "../types/reading.ts";
 import type { JlptLevel } from "../types/kanji.ts";
@@ -29,7 +30,8 @@ export const ALL_READING: ReadingPassage[] = [
   ...dokkai55Dataset.passages,
   ...dokkai115Dataset.passages,
   ...jlptExamsDataset.passages,
-  ...readingNewsDataset.passages,
+  // The short "Biên soạn" samples have no outside source, so they are hidden; remove the filter to show them again.
+  ...readingNewsDataset.passages.filter((p) => !p.id.startsWith("news-original-")).map((p) => ({ ...p, level: NEWS_LEVELS[p.id] ?? p.level })),
   ...readingAiStoriesDataset.passages,
 ];
 
